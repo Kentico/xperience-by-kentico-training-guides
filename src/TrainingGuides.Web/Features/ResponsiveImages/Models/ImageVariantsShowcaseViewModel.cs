@@ -1,4 +1,4 @@
-namespace TrainingGuides.Web.Features.ResponsiveImages;
+namespace TrainingGuides.Web.Features.ResponsiveImages.Models;
 
 /// <summary>
 /// View model for the image variants showcase component.

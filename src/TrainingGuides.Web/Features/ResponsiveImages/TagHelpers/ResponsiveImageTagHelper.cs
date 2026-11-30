@@ -1,13 +1,12 @@
 using System.Diagnostics.CodeAnalysis;
 using CMS.ContentEngine;
 using CMS.Helpers;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 
-namespace TrainingGuides.Web.Features.ResponsiveImages;
+namespace TrainingGuides.Web.Features.ResponsiveImages.TagHelpers;
 
 /// <summary>
 /// Renders an <c>img</c> element for a <see cref="ContentItemAsset"/> using the responsive
@@ -112,7 +111,8 @@ public class ResponsiveImageTagHelper(IUrlHelperFactory urlHelperFactory) : TagH
 
         foreach (string variant in ImageVariants.WidthSeries)
         {
-            if (!TryGetVariant(asset, variant, out string? url, out var metadata) || metadata.Width is not int width)
+            if (!TryGetVariant(asset, variant, out string? url, out var metadata)
+                || metadata.Width is not int width)
             {
                 continue;
             }

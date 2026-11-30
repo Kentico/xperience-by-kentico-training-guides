@@ -1,8 +1,8 @@
 using CMS.ContentEngine;
-using TrainingGuides.Web.Features.ResponsiveImages;
+using TrainingGuides.Web.Features.ResponsiveImages.Models;
 using Xunit;
 
-namespace TrainingGuides.Web.Tests.Features.ResponsiveImages;
+namespace TrainingGuides.Web.Tests.Features.ResponsiveImages.Models;
 
 public class ImageViewModelTests
 {

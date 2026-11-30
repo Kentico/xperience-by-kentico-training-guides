@@ -1,11 +1,11 @@
 using CMS.ContentEngine;
 using Microsoft.AspNetCore.Mvc.ViewComponents;
 using Moq;
-using TrainingGuides.Web.Features.ResponsiveImages.ImageWidget;
+using TrainingGuides.Web.Features.ResponsiveImages.Widgets.ImageWidget;
 using TrainingGuides.Web.Features.Shared.Services;
 using Xunit;
 
-namespace TrainingGuides.Web.Tests.Features.ResponsiveImages;
+namespace TrainingGuides.Web.Tests.Features.ResponsiveImages.Widgets.ImageWidget;
 
 [Collection(ServiceContainerCollection.NAME)]
 public class ImageWidgetViewComponentTests
@@ -34,11 +34,13 @@ public class ImageWidgetViewComponentTests
                 It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<string?>()))
             .ReturnsAsync(asset);
 
-    private ImageWidgetProperties BuildProperties(string? imageVariant = null) => new()
-    {
-        Image = [new ContentItemReference { Identifier = assetGuid }],
-        ImageVariant = imageVariant
-    };
+    private ImageWidgetProperties BuildProperties(
+        string sizeMode = ImageWidgetProperties.RESPONSIVE, string? imageVariant = null) => new()
+        {
+            Image = [new ContentItemReference { Identifier = assetGuid }],
+            SizeMode = sizeMode,
+            ImageVariant = imageVariant
+        };
 
     private async Task<ImageWidgetViewModel> InvokeAndGetModel(
         ImageWidgetProperties properties)
@@ -65,16 +67,31 @@ public class ImageWidgetViewComponentTests
     }
 
     [Fact]
-    public async Task Invoke_PassesPickedVariant()
+    public async Task Invoke_PassesPickedVariant_WhenSizeModeIsFixed()
     {
         // Arrange
         SetupAsset(new Asset { AssetFile = CreateAssetFile(), AssetAltText = ALT_TEXT });
 
         // Act
-        var model = await InvokeAndGetModel(BuildProperties(VARIANT));
+        var model = await InvokeAndGetModel(
+            BuildProperties(ImageWidgetProperties.FIXED, VARIANT));
 
         // Assert
         Assert.Equal(VARIANT, model.ImageVariant);
+    }
+
+    [Fact]
+    public async Task Invoke_IgnoresStoredVariant_WhenSizeModeIsResponsive()
+    {
+        // Arrange
+        SetupAsset(new Asset { AssetFile = CreateAssetFile(), AssetAltText = ALT_TEXT });
+
+        // Act
+        var model = await InvokeAndGetModel(
+            BuildProperties(ImageWidgetProperties.RESPONSIVE, VARIANT));
+
+        // Assert
+        Assert.Null(model.ImageVariant);
     }
 
     [Fact]

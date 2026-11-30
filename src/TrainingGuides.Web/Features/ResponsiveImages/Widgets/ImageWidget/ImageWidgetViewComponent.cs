@@ -1,6 +1,7 @@
 using Kentico.PageBuilder.Web.Mvc;
 using Microsoft.AspNetCore.Mvc;
-using TrainingGuides.Web.Features.ResponsiveImages.ImageWidget;
+using TrainingGuides.Web.Features.ResponsiveImages.Models;
+using TrainingGuides.Web.Features.ResponsiveImages.Widgets.ImageWidget;
 using TrainingGuides.Web.Features.Shared.Services;
 
 [assembly: RegisterWidget(
@@ -11,7 +12,7 @@ using TrainingGuides.Web.Features.Shared.Services;
     Description = "Displays an image as a responsive image or in a picked image variant.",
     IconClass = "icon-picture")]
 
-namespace TrainingGuides.Web.Features.ResponsiveImages.ImageWidget;
+namespace TrainingGuides.Web.Features.ResponsiveImages.Widgets.ImageWidget;
 
 /// <summary>
 /// Retrieves the selected image asset and passes it to the widget view with the chosen variant.
@@ -41,12 +42,15 @@ public class ImageWidgetViewComponent(
             ? null
             : await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(assetGuid);
 
+        bool isFixed = string.Equals(properties.SizeMode, ImageWidgetProperties.FIXED,
+            StringComparison.OrdinalIgnoreCase);
+
         var model = new ImageWidgetViewModel
         {
             Image = ImageViewModel.GetViewModel(asset),
-            ImageVariant = properties.ImageVariant
+            ImageVariant = isFixed ? properties.ImageVariant : null
         };
 
-        return View("~/Features/ResponsiveImages/ImageWidget/ImageWidget.cshtml", model);
+        return View("~/Features/ResponsiveImages/Widgets/ImageWidget/ImageWidget.cshtml", model);
     }
 }

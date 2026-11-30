@@ -1,6 +1,6 @@
 using CMS.ContentEngine;
 
-namespace TrainingGuides.Web.Features.ResponsiveImages;
+namespace TrainingGuides.Web.Features.ResponsiveImages.Models;
 
 /// <summary>
 /// Pairs an image asset with its alternative text for rendering in views.

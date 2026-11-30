@@ -1,11 +1,12 @@
 using CMS.ContentEngine;
 using Microsoft.AspNetCore.Mvc.ViewComponents;
 using Moq;
-using TrainingGuides.Web.Features.ResponsiveImages;
+using TrainingGuides.Web.Features.ResponsiveImages.Models;
+using TrainingGuides.Web.Features.ResponsiveImages.ViewComponents;
 using TrainingGuides.Web.Features.Shared.Services;
 using Xunit;
 
-namespace TrainingGuides.Web.Tests.Features.ResponsiveImages;
+namespace TrainingGuides.Web.Tests.Features.ResponsiveImages.ViewComponents;
 
 public class ImageVariantsShowcaseViewComponentTests
 {

@@ -1,8 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
 using CMS.Helpers;
+using TrainingGuides.Web.Features.ResponsiveImages.Models;
 using TrainingGuides.Web.Features.Shared.Models;
 
-namespace TrainingGuides.Web.Features.ResponsiveImages.ImageWidget;
+namespace TrainingGuides.Web.Features.ResponsiveImages.Widgets.ImageWidget;
 
 /// <summary>
 /// View model for the "Image" widget.

@@ -7,9 +7,10 @@ using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Moq;
 using TrainingGuides.Web.Features.ResponsiveImages;
+using TrainingGuides.Web.Features.ResponsiveImages.TagHelpers;
 using Xunit;
 
-namespace TrainingGuides.Web.Tests.Features.ResponsiveImages;
+namespace TrainingGuides.Web.Tests.Features.ResponsiveImages.TagHelpers;
 
 [Collection(ServiceContainerCollection.NAME)]
 public class ResponsiveImageTagHelperTests

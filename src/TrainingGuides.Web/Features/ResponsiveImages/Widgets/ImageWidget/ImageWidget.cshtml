@@ -1,4 +1,4 @@
-@using TrainingGuides.Web.Features.ResponsiveImages.ImageWidget
+@using TrainingGuides.Web.Features.ResponsiveImages.Widgets.ImageWidget
 
 @model ImageWidgetViewModel
 
@@ -12,6 +12,9 @@
 }
 else
 {
+    // These widths assume the widget uses the full available parent container width.
+    // You can add manual layout selection or automatic container width detection
+    // to the widget to further optimize bandwidth usage.
     string sizes = "(min-width: 1400px) 1296px, (min-width: 1200px) 1116px, "
         + "(min-width: 992px) 936px, (min-width: 768px) 696px, "
         + "(min-width: 576px) 516px, calc(100vw - 24px)";
