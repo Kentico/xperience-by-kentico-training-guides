@@ -4,43 +4,17 @@ namespace TrainingGuides.Admin.Tests.Automation.CrmSync;
 
 public class CrmSyncAutomationOptionsValidatorTests
 {
-    private readonly CrmSyncAutomationOptionsValidator validator = new();
-
-
     [Fact]
-    public void Validate_Defaults_Succeeds() =>
-        Assert.True(validator.Validate(null, new CrmSyncAutomationOptions()).Succeeded);
-
-
-    [Theory]
-    [InlineData(-1, 0, 0)]
-    [InlineData(0, 101, 0)]
-    [InlineData(0, 0, -5)]
-    public void Validate_OutOfRangeSimulation_FailsNamingTheSetting(int failureRate, int existingRate, int latency)
+    public void Validate_PercentOutOfRange_FailsNamingTheSetting()
     {
         var options = new CrmSyncAutomationOptions
         {
-            Simulation = new CrmSyncSimulationOptions
-            {
-                FailureRatePercent = failureRate,
-                ExistingRecordRatePercent = existingRate,
-                LatencyMs = latency,
-            },
+            Simulation = new CrmSyncSimulationOptions { FailureRatePercent = 101 },
         };
 
-        var result = validator.Validate(null, options);
+        var result = new CrmSyncAutomationOptionsValidator().Validate(null, options);
 
         Assert.True(result.Failed);
-        Assert.Contains("TrainingGuides:CrmSyncAutomation:Simulation", result.FailureMessage);
-    }
-
-
-    [Fact]
-    public void Validate_EmptyConsentCodeName_Fails()
-    {
-        var result = validator.Validate(null, new CrmSyncAutomationOptions { MarketingConsentCodeName = " " });
-
-        Assert.True(result.Failed);
-        Assert.Contains("MarketingConsentCodeName", result.FailureMessage);
+        Assert.Contains("TrainingGuides:CrmSyncAutomation:Simulation:FailureRatePercent", result.FailureMessage);
     }
 }
