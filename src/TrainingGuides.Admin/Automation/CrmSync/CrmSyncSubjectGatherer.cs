@@ -23,7 +23,6 @@ namespace TrainingGuides.Admin.Automation.CrmSync;
 public class CrmSyncSubjectGatherer(
     IInfoProvider<ActivityInfo> activityInfoProvider,
     IInfoProvider<BizFormInfo> bizFormInfoProvider,
-    IInfoProvider<DataClassInfo> dataClassInfoProvider,
     IInfoProvider<ConsentInfo> consentInfoProvider,
     IConsentAgreementService consentAgreementService,
     IContactFieldCatalog contactFieldCatalog,
@@ -124,13 +123,11 @@ public class CrmSyncSubjectGatherer(
             return (null, null, null);
         }
 
-        // Query through the injected provider rather than the static DataClassInfoProvider, so the lookup goes through
-        // dependency injection and runs asynchronously. IInfoProvider<DataClassInfo> has no GetAsync(id) overload.
-        var formClass = (await dataClassInfoProvider.Get()
-            .WhereEquals(nameof(DataClassInfo.ClassID), form.FormClassID)
-            .TopN(1)
-            .GetEnumerableTypedResultAsync(cancellationToken: cancellationToken))
-            .FirstOrDefault();
+        // Static and synchronous, because this project runs Xperience 31.9.1, which does not register
+        // IInfoProvider<DataClassInfo>. A later refresh adds it ("Injectable provider for data classes",
+        // https://docs.kentico.com/changelog); after updating, inject IInfoProvider<DataClassInfo> and call
+        // GetAsync(form.FormClassID, cancellationToken) instead.
+        var formClass = DataClassInfoProvider.GetDataClassInfo(form.FormClassID);
 
         // BizFormItemProvider is the documented API for reading form records, and the docs show no asynchronous or
         // injectable alternative, so this one call stays static and synchronous
