@@ -85,15 +85,14 @@ public class SimulatedDynamicsCrmClient(
 
     private static int Roll() => Random.Shared.Next(100);
 
-    // MD5 below only turns a value into stable demo numbers. It protects nothing, so its known weaknesses do not
-    // matter here - never use it for passwords, signatures or anything security related.
-
     /// <summary>
     /// The identifier the pretend CRM hands back for a given person and table. Deterministic so that a
     /// contact re-synced next week updates the record it created last week, which is what makes
     /// <c>ContactCrmRecordId</c> worth storing. Derived from the first match key (the e-mail address), so adding a phone
     /// number to the match does not move the person to a different record.
     /// </summary>
+    // MD5 only turns a value into stable demo numbers here. It protects nothing, so its known weaknesses do not
+    // matter - never use it for passwords, signatures or anything security related.
     private static Guid DeterministicId(CrmSyncRequest request) =>
         new(MD5.HashData(Encoding.UTF8.GetBytes($"{request.Record.EntityLogicalName}:{request.MatchKeys[0].Value.ToLowerInvariant()}")));
 

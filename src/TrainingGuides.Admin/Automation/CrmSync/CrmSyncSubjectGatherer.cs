@@ -31,6 +31,9 @@ public class CrmSyncSubjectGatherer(
     TimeProvider timeProvider,
     ILogger<CrmSyncSubjectGatherer> logger)
 {
+    /// <summary>System column every form record has, holding when it was submitted.</summary>
+    private const string FORM_INSERTED_COLUMN = "FormInserted";
+
     /// <summary>Window the optional activity summary counts over.</summary>
     private const int ACTIVITY_SUMMARY_DAYS = 30;
 
@@ -53,6 +56,7 @@ public class CrmSyncSubjectGatherer(
             return false;
         }
 
+        // Synchronous: the consent API documents no asynchronous variant (see https://docs.kentico.com/api/configuration/consents)
         return consentAgreementService.IsAgreed(contact, consent);
     }
 
@@ -72,7 +76,7 @@ public class CrmSyncSubjectGatherer(
         return new CrmSyncSubject(
             Contact: CrmContactProfile.From(contact),
             FormDisplayName: form?.FormDisplayName,
-            SubmittedOn: formItem?.GetDateTimeValue("FormInserted", DateTime.MinValue) is { } inserted
+            SubmittedOn: formItem?.GetDateTimeValue(FORM_INSERTED_COLUMN, DateTime.MinValue) is { } inserted
                 && inserted != DateTime.MinValue ? inserted : null,
             FormAnswers: properties.IncludeFormAnswers && formClass is not null && formItem is not null
                 ? Answers(formClass, formItem)
@@ -120,15 +124,16 @@ public class CrmSyncSubjectGatherer(
             return (null, null, null);
         }
 
-        // Query through the injected provider rather than the static DataClassInfoProvider, so the lookup is
-        // asynchronous and goes through dependency injection
+        // Query through the injected provider rather than the static DataClassInfoProvider, so the lookup goes through
+        // dependency injection and runs asynchronously. IInfoProvider<DataClassInfo> has no GetAsync(id) overload.
         var formClass = (await dataClassInfoProvider.Get()
             .WhereEquals(nameof(DataClassInfo.ClassID), form.FormClassID)
             .TopN(1)
             .GetEnumerableTypedResultAsync(cancellationToken: cancellationToken))
             .FirstOrDefault();
 
-        // BizFormItemProvider is the documented API for reading form records
+        // BizFormItemProvider is the documented API for reading form records, and the docs show no asynchronous or
+        // injectable alternative, so this one call stays static and synchronous
         // (see https://docs.kentico.com/documentation/developers-and-admins/development/content-retrieval#retrieve-form-data)
         var item = formClass is not null
             ? BizFormItemProvider.GetItem(triggerData.BizFormItemId, formClass.ClassName)

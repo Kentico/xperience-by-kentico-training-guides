@@ -64,7 +64,7 @@ public class CrmSyncActivityLogger(
             ActivityCreated = timeProvider.GetLocalNow().DateTime,
         };
 
-        await activityInfoProvider.SetAsync(activity);
+        await activityInfoProvider.SetAsync(activity, cancellationToken);
     }
 
     private static string Title(string recordType, CrmSyncOutcome outcome) => outcome.Result switch

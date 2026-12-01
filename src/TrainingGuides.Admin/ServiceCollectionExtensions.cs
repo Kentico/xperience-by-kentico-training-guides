@@ -23,7 +23,9 @@ public static class ServiceCollectionExtensions
         services.ConfigureOptions<CrmSyncAutomationOptionsSetup>();
 
         // Fails application startup on invalid settings instead of failing the first sync step
-        services.AddSingleton<IValidateOptions<CrmSyncAutomationOptions>, CrmSyncAutomationOptionsValidator>();
+        // TryAddEnumerable, because IValidateOptions supports several validators: registering this method twice
+        // must not run the same validator twice
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<CrmSyncAutomationOptions>, CrmSyncAutomationOptionsValidator>());
         services.AddOptions<CrmSyncAutomationOptions>().ValidateOnStart();
 
         // The only place that decides which CRM the step talks to - swap the simulator for a real client here

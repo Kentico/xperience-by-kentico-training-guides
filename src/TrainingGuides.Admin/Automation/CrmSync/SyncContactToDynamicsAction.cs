@@ -106,6 +106,8 @@ public class SyncContactToDynamicsAction(
         SyncContactToDynamicsActionProperties properties,
         CancellationToken cancellationToken)
     {
+        // With DUPLICATE_CREATE, a retry after a CrmClientException can create a second record if the first call
+        // reached the CRM before failing (for example a timeout on the response). The option's help text warns about it.
         var request = new CrmSyncRequest(record, matchKeys, properties.DuplicateHandling);
 
         try
@@ -146,15 +148,26 @@ public class SyncContactToDynamicsAction(
         }, cancellationToken);
 
         // Loaded again rather than saving the copy read at the start of the step: the CRM call in between can take
-        // seconds, and the docs do not say whether saving writes only the changed columns. A fresh copy keeps
-        // changes other processes made to the contact meanwhile.
-        var current = await contactInfoProvider.GetAsync(contact.ContactID, cancellationToken) ?? contact;
+        // seconds, and the docs do not say whether saving writes only the changed columns. A fresh copy narrows the
+        // window in which a change another process made to the contact could be overwritten; it does not close it.
+        var current = await contactInfoProvider.GetAsync(contact.ContactID, cancellationToken);
+
+        if (current is null)
+        {
+            // Deleted while the step ran (for example by a data erasure request). Saving the old copy would bring
+            // personal data back, so only the process data and the log keep the outcome.
+            logger.LogWarning(
+                "Contact {ContactID} no longer exists, so the CRM sync outcome was not stored on the contact.",
+                contact.ContactID);
+
+            return;
+        }
 
         WriteContactFields(current, outcome);
 
         if (current.HasChanged)
         {
-            await contactInfoProvider.SetAsync(current);
+            await contactInfoProvider.SetAsync(current, cancellationToken);
         }
 
         if (CrmSyncResults.IsSuccess(outcome.Result))
@@ -172,7 +185,7 @@ public class SyncContactToDynamicsAction(
 
         if (properties.LogActivity)
         {
-            await activityLogger.Log(contact, properties.RecordType, outcome, cancellationToken);
+            await activityLogger.Log(current, properties.RecordType, outcome, cancellationToken);
         }
     }
 
