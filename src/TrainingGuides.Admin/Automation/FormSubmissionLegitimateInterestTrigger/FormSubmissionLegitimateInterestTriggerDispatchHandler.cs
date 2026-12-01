@@ -11,15 +11,19 @@ namespace TrainingGuides.Admin.Automation.FormSubmissionLegitimateInterestTrigge
 /// Fires <see cref="FormSubmissionLegitimateInterestTrigger"/> for every form submission activity in a batch of logged activities.
 /// </summary>
 /// <remarks>
-/// The handler is created by <see cref="FormSubmissionLegitimateInterestTriggerModule"/>, outside the dependency injection
-/// container, so services are resolved with <see cref="CMS.Core.Service.Resolve{TService}()"/> instead of constructor injection.
-/// The name is fully qualified because the generated TrainingGuides.Service content type hides CMS.Core.Service.
+/// <see cref="FormSubmissionLegitimateInterestTriggerModule"/> creates one instance when the application starts, with its
+/// services taken from the application's service container. One instance, because the throttle has to remember earlier
+/// dispatches.
 /// </remarks>
-internal sealed class FormSubmissionLegitimateInterestTriggerDispatchHandler
+internal sealed class FormSubmissionLegitimateInterestTriggerDispatchHandler(
+    IAutomationTriggerDispatcher dispatcher,
+    IInfoProvider<ContactInfo> contactInfoProvider,
+    TimeProvider timeProvider,
+    ILogger<FormSubmissionLegitimateInterestTriggerDispatchHandler> logger)
 {
     private static readonly TimeSpan throttleWindow = TimeSpan.FromSeconds(10);
 
-    private readonly TriggerDispatchThrottle<(int ContactID, int FormID)> throttle = new(throttleWindow);
+    private readonly TriggerDispatchThrottle<(int ContactID, int FormID)> throttle = new(throttleWindow, timeProvider);
 
 
     public void Handle(object? sender, CMSEventArgs<IList<IActivityInfo>> e)
@@ -31,8 +35,7 @@ internal sealed class FormSubmissionLegitimateInterestTriggerDispatchHandler
         catch (Exception exception)
         {
             // An exception here would break activity logging for the whole site, so it is only logged
-            CMS.Core.Service.Resolve<ILogger<FormSubmissionLegitimateInterestTriggerDispatchHandler>>()
-                .LogError(exception, "Dispatching the '{Trigger}' automation trigger failed.", FormSubmissionLegitimateInterestTrigger.IDENTIFIER);
+            logger.LogError(exception, "Dispatching the '{Trigger}' automation trigger failed.", FormSubmissionLegitimateInterestTrigger.IDENTIFIER);
         }
     }
 
@@ -61,7 +64,6 @@ internal sealed class FormSubmissionLegitimateInterestTriggerDispatchHandler
         }
 
         var contacts = GetContacts(candidates);
-        var dispatcher = CMS.Core.Service.Resolve<IAutomationTriggerDispatcher>();
 
         foreach (var activity in candidates)
         {
@@ -78,8 +80,9 @@ internal sealed class FormSubmissionLegitimateInterestTriggerDispatchHandler
                 Occurred = activity.ActivityCreated
             };
 
-            // FireTrigger only adds the trigger to a queue that is processed in the background, so waiting for it
-            // synchronously inside the event handler does not block activity logging for long
+            // The event handler is synchronous, so it waits for the async call - the same pattern the docs use for synchronous
+            // event handlers. FireTrigger only enqueues the trigger and returns immediately, so this does not block for long
+            // (see https://docs.kentico.com/documentation/developers-and-admins/digital-marketing-setup/automation-customization/automation-custom-triggers#trigger-firing-behavior)
             dispatcher
                 .FireTrigger<FormSubmissionLegitimateInterestTrigger>(new AutomationTriggerDispatch(contact, triggerData), CancellationToken.None)
                 .GetAwaiter()
@@ -89,8 +92,8 @@ internal sealed class FormSubmissionLegitimateInterestTriggerDispatchHandler
 
 
     // Loads all contacts of the batch in one query instead of one query per activity
-    private static Dictionary<int, ContactInfo> GetContacts(IEnumerable<IActivityInfo> activities) =>
-        CMS.Core.Service.Resolve<IInfoProvider<ContactInfo>>()
+    private Dictionary<int, ContactInfo> GetContacts(IEnumerable<IActivityInfo> activities) =>
+        contactInfoProvider
             .Get()
             .WhereIn(nameof(ContactInfo.ContactID), activities.Select(activity => activity.ActivityContactID).Distinct().ToList())
             .ToDictionary(contact => contact.ContactID);

@@ -11,6 +11,8 @@ public static class ServiceCollectionExtensions
     public static void AddTrainingGuidesAdminServices(this IServiceCollection services) =>
         services.AddTransient<IProductMetadataRetriever, ProductMetadataRetriever>()
                 .AddTransient<IDefaultContentLanguageRetriever, DefaultContentLanguageRetriever>()
+                // The clock as a dependency, so time-dependent code can be tested with a fake TimeProvider
+                .AddSingleton(TimeProvider.System)
                 .AddCrmSyncAutomation();
 
 
@@ -30,9 +32,6 @@ public static class ServiceCollectionExtensions
 
         // The only place that decides which CRM the step talks to - swap the simulator for a real client here
         services.AddTransient<ICrmClient, SimulatedDynamicsCrmClient>();
-
-        // The clock as a dependency, so time-dependent code can be tested with a fake TimeProvider
-        services.TryAddSingleton(TimeProvider.System);
 
         services.AddTransient<CrmSyncActivityLogger>();
         services.AddTransient<CrmSyncSubjectGatherer>();

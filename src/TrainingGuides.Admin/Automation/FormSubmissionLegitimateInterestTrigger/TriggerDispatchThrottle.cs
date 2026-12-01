@@ -11,7 +11,9 @@ namespace TrainingGuides.Admin.Automation.FormSubmissionLegitimateInterestTrigge
 /// per application instance and is reset when the application restarts.
 /// </remarks>
 /// <typeparam name="TKey">Type identifying what is being throttled.</typeparam>
-internal sealed class TriggerDispatchThrottle<TKey>(TimeSpan window)
+/// <param name="window">How long after a dispatch the same key is rejected.</param>
+/// <param name="timeProvider">The clock. Injected so tests can move time forward instead of waiting.</param>
+internal sealed class TriggerDispatchThrottle<TKey>(TimeSpan window, TimeProvider timeProvider)
     where TKey : notnull
 {
     // Old entries are only cleaned up above this size, so small sites never pay for the cleanup
@@ -23,16 +25,34 @@ internal sealed class TriggerDispatchThrottle<TKey>(TimeSpan window)
     /// <summary>
     /// Returns <c>true</c> when nothing was fired for <paramref name="key"/> within the throttling window.
     /// </summary>
+    /// <remarks>
+    /// Safe to call from several threads at once: of concurrent calls for the same key, exactly one returns <c>true</c>.
+    /// A separate read and write (<c>TryGetValue</c>, then the indexer) would let two threads both pass the check.
+    /// </remarks>
     public bool TryEnter(TKey key)
     {
-        var now = DateTime.UtcNow;
+        var now = timeProvider.GetUtcNow().UtcDateTime;
 
-        if (lastDispatches.TryGetValue(key, out var lastDispatch) && now - lastDispatch < window)
+        // Compare-and-swap loop: TryAdd and TryUpdate only succeed if no other thread changed the entry in between
+        while (true)
         {
-            return false;
-        }
+            if (lastDispatches.TryGetValue(key, out var lastDispatch))
+            {
+                if (now - lastDispatch < window)
+                {
+                    return false;
+                }
 
-        lastDispatches[key] = now;
+                if (lastDispatches.TryUpdate(key, now, lastDispatch))
+                {
+                    break;
+                }
+            }
+            else if (lastDispatches.TryAdd(key, now))
+            {
+                break;
+            }
+        }
 
         Prune(now);
 
