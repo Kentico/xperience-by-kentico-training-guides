@@ -5,11 +5,16 @@ namespace TrainingGuides.Admin.Automation.CrmSync;
 /// <c>TrainingGuides:CrmSyncAutomation</c> configuration section.
 /// </summary>
 /// <remarks>
-/// Bound by <see cref="CrmSyncAutomationOptionsSetup"/>. This section belongs to the automation step only.
+/// Bound by <see cref="CrmSyncAutomationOptionsSetup"/> and checked at startup by
+/// <see cref="CrmSyncAutomationOptionsValidator"/>. This section belongs to the automation step only.
 /// <para>
-/// Everything here is a deployment concern - credentials, the organization URL, which sales teams exist -
-/// so none of it appears in the step's properties, where it would be copied into every process and end up
-/// in continuous integration files.
+/// Everything here is a deployment concern - the organization URL, which sales teams exist - so none of it
+/// appears in the step's properties, where it would be copied into every process and end up in continuous
+/// integration files.
+/// </para>
+/// <para>
+/// The simulator needs no credentials, so there are none here. A real Dataverse client adds its own (tenant,
+/// client id, client secret) and reads the secret from user secrets or a key vault, never from appsettings.json.
 /// </para>
 /// </remarks>
 public class CrmSyncAutomationOptions
@@ -24,15 +29,6 @@ public class CrmSyncAutomationOptions
 
     /// <summary>The Dataverse environment URL, recorded in logs so a demo shows where records would land.</summary>
     public string OrganizationUrl { get; set; } = string.Empty;
-
-    /// <summary>Entra tenant of the Dataverse environment. Never read by the simulator.</summary>
-    public string TenantId { get; set; } = string.Empty;
-
-    /// <summary>Application (client) id of the Entra app registration used for server-to-server auth.</summary>
-    public string ClientId { get; set; } = string.Empty;
-
-    /// <summary>Client secret for <see cref="ClientId"/>. Belongs in user secrets or a key vault, not here.</summary>
-    public string ClientSecret { get; set; } = string.Empty;
 
     /// <summary>
     /// The owning teams a marketer can route a record to, offered by
@@ -58,12 +54,6 @@ public class CrmSyncAutomationOptions
 /// </summary>
 public class CrmSyncSimulationOptions
 {
-    /// <summary>
-    /// Always true in this project - there is no other <see cref="ICrmClient"/> implementation. Kept as a
-    /// switch so the seam is visible: a real client would be selected here.
-    /// </summary>
-    public bool Enabled { get; set; } = true;
-
     /// <summary>Pretend round-trip time, so a demo does not look implausibly instant.</summary>
     public int LatencyMs { get; set; } = 250;
 
