@@ -88,7 +88,7 @@ public class SimulatedDynamicsCrmClient(
     /// <summary>
     /// The identifier the pretend CRM hands back for a given person and table. Deterministic so that a
     /// contact re-synced next week updates the record it created last week, which is what makes
-    /// <c>ContactCrmRecordId</c> worth storing. Derived from the first match key (the e-mail address), so adding a phone
+    /// <c>TrainingGuidesContactCrmRecordId</c> worth storing. Derived from the first match key (the e-mail address), so adding a phone
     /// number to the match does not move the person to a different record.
     /// </summary>
     // MD5 only turns a value into stable demo numbers here. It protects nothing, so its known weaknesses do not

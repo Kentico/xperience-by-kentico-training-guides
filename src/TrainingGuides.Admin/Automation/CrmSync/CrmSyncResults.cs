@@ -16,13 +16,13 @@ public static class CrmSyncResults
     /// Custom columns on the Contact class. Addressed by name because system classes have no generated
     /// property for custom fields.
     /// </summary>
-    public const string CONTACT_STATUS_FIELD_NAME = "ContactCrmSyncStatus";
+    public const string CONTACT_STATUS_FIELD_NAME = "TrainingGuidesContactCrmSyncStatus";
 
     /// <inheritdoc cref="CONTACT_STATUS_FIELD_NAME"/>
-    public const string CONTACT_RECORD_ID_FIELD_NAME = "ContactCrmRecordId";
+    public const string CONTACT_RECORD_ID_FIELD_NAME = "TrainingGuidesContactCrmRecordId";
 
     /// <inheritdoc cref="CONTACT_STATUS_FIELD_NAME"/>
-    public const string CONTACT_SYNCED_ON_FIELD_NAME = "ContactCrmSyncedOn";
+    public const string CONTACT_SYNCED_ON_FIELD_NAME = "TrainingGuidesContactCrmSyncedOn";
 
     /// <summary>Matches the status column's size.</summary>
     public const int MAX_STATUS_LENGTH = 20;
