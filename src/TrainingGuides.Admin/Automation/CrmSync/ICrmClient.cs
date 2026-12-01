@@ -3,7 +3,7 @@ namespace TrainingGuides.Admin.Automation.CrmSync;
 /// <summary>What to send to the CRM, and how it should behave when a matching record already exists.</summary>
 /// <param name="Record">The attributes to write.</param>
 /// <param name="MatchKeys">
-/// Attribute logical names and values duplicate detection matches on, the e-mail address first
+/// The attributes duplicate detection matches on, the e-mail address first
 /// (see <see cref="DynamicsRecordBuilder.MatchKeys"/>). A record matching any of them counts as the same person.
 /// Values are never logged.
 /// </param>
@@ -12,7 +12,7 @@ namespace TrainingGuides.Admin.Automation.CrmSync;
 /// </param>
 public record CrmSyncRequest(
     DynamicsRecord Record,
-    IReadOnlyList<KeyValuePair<string, string>> MatchKeys,
+    IReadOnlyList<CrmMatchKey> MatchKeys,
     string DuplicateHandling);
 
 /// <summary>What the CRM answered.</summary>

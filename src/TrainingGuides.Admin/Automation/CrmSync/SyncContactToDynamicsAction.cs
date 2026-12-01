@@ -38,6 +38,7 @@ public class SyncContactToDynamicsAction(
     IInfoProvider<ContactInfo> contactInfoProvider,
     CrmSyncSubjectGatherer gatherer,
     IOptions<CrmSyncAutomationOptions> options,
+    TimeProvider timeProvider,
     ILogger<SyncContactToDynamicsAction> logger) : AutomationAction<SyncContactToDynamicsActionProperties>
 {
     public const string IDENTIFIER = "TrainingGuides.SyncContactToDynamics";
@@ -100,7 +101,7 @@ public class SyncContactToDynamicsAction(
 
     private async Task<CrmSyncOutcome> Send(
         DynamicsRecord record,
-        IReadOnlyList<KeyValuePair<string, string>> matchKeys,
+        IReadOnlyList<CrmMatchKey> matchKeys,
         ContactInfo contact,
         SyncContactToDynamicsActionProperties properties,
         CancellationToken cancellationToken)
@@ -140,13 +141,21 @@ public class SyncContactToDynamicsAction(
             Result = outcome.Result,
             RecordId = outcome.RecordId,
             RecordType = properties.RecordType,
-            AttemptedOn = DateTime.UtcNow,
+            AttemptedOn = timeProvider.GetUtcNow().UtcDateTime,
             Reason = outcome.Reason,
         }, cancellationToken);
 
-        WriteContactFields(contact, outcome);
+        // Loaded again rather than saving the copy read at the start of the step: the CRM call in between can take
+        // seconds, and the docs do not say whether saving writes only the changed columns. A fresh copy keeps
+        // changes other processes made to the contact meanwhile.
+        var current = await contactInfoProvider.GetAsync(contact.ContactID, cancellationToken) ?? contact;
 
-        await contactInfoProvider.SetAsync(contact);
+        WriteContactFields(current, outcome);
+
+        if (current.HasChanged)
+        {
+            await contactInfoProvider.SetAsync(current);
+        }
 
         if (CrmSyncResults.IsSuccess(outcome.Result))
         {
@@ -200,8 +209,8 @@ public class SyncContactToDynamicsAction(
         {
             // Server local time, like the system's own contact columns (ContactCreated, ContactLastModified), so the
             // admin UI shows it next to them consistently. Process data is different: Xperience stores its DateTime
-            // values as UTC, which is why CrmSyncResultData.AttemptedOn uses DateTime.UtcNow.
-            contact.SetValue(CrmSyncResults.CONTACT_SYNCED_ON_FIELD_NAME, DateTime.Now);
+            // values as UTC, which is why CrmSyncResultData.AttemptedOn uses the UTC time.
+            contact.SetValue(CrmSyncResults.CONTACT_SYNCED_ON_FIELD_NAME, timeProvider.GetLocalNow().DateTime);
         }
     }
 }

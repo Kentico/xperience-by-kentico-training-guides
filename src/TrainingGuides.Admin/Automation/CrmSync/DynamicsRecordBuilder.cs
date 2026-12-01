@@ -19,7 +19,7 @@ public record CrmSyncSubject(
     CrmContactProfile Contact,
     string? FormDisplayName,
     DateTime? SubmittedOn,
-    IReadOnlyList<KeyValuePair<string, string>> FormAnswers,
+    IReadOnlyList<LabelledValue> FormAnswers,
     string? ActivitySummary,
     bool HasMarketingConsent)
 {
@@ -27,7 +27,13 @@ public record CrmSyncSubject(
     /// Labels and values of the contact fields the step was asked to include, for example a value an earlier
     /// <c>Set contact field value</c> step stored. Empty when the step includes none.
     /// </summary>
-    public IReadOnlyList<KeyValuePair<string, string>> ContactFields { get; init; } = [];
+    public IReadOnlyList<LabelledValue> ContactFields { get; init; } = [];
+
+    /// <summary>
+    /// When the subject was gathered, in server local time. Stands in for <see cref="SubmittedOn"/> when the process
+    /// was not started by a form. Passed in rather than read from the clock, so the builder stays a pure function.
+    /// </summary>
+    public required DateTime PreparedOn { get; init; }
 }
 
 /// <summary>
@@ -78,8 +84,10 @@ public record CrmContactProfile(
 /// </remarks>
 public static class DynamicsRecordBuilder
 {
-    private const int RECENT_FORM_ANSWER_LIMIT = 25;
+    /// <summary>Most <c>Label: value</c> lines written into one text attribute.</summary>
+    private const int MAX_LABELLED_LINES = 25;
 
+    // Takes the step's properties class directly: a separate "mapping options" type would only copy the same values
     public static DynamicsRecord Build(CrmSyncSubject subject, SyncContactToDynamicsActionProperties properties)
     {
         bool isLead = properties.RecordType != SyncContactToDynamicsActionProperties.RECORD_TYPE_CONTACT;
@@ -167,11 +175,11 @@ public static class DynamicsRecordBuilder
 
         if (properties.IncludeFormAnswers)
         {
-            Add(DynamicsSchema.TG_FORM_ANSWERS, FormAnswers(subject.FormAnswers));
+            Add(DynamicsSchema.TG_FORM_ANSWERS, LabelledLines(subject.FormAnswers));
         }
 
         // One text column for any selection, so a marketer can add a contact field without a matching Dataverse column
-        Add(DynamicsSchema.TG_CONTACT_DETAILS, FormAnswers(subject.ContactFields));
+        Add(DynamicsSchema.TG_CONTACT_DETAILS, LabelledLines(subject.ContactFields));
 
         Add(DynamicsSchema.DESCRIPTION, Resolve(properties.Note, subject, properties));
 
@@ -188,11 +196,11 @@ public static class DynamicsRecordBuilder
     /// The e-mail address always comes first, because the action never syncs a contact without one. The mobile
     /// number is formatted the same way <see cref="Build"/> formats it, so the CRM matches on the value it stores.
     /// </remarks>
-    public static IReadOnlyList<KeyValuePair<string, string>> MatchKeys(
+    public static IReadOnlyList<CrmMatchKey> MatchKeys(
         CrmContactProfile contact,
         SyncContactToDynamicsActionProperties properties)
     {
-        var keys = new List<KeyValuePair<string, string>>
+        var keys = new List<CrmMatchKey>
         {
             new(DynamicsSchema.EMAIL, Clean(contact.ContactEmail).ToLowerInvariant()),
         };
@@ -227,7 +235,7 @@ public static class DynamicsRecordBuilder
         return template
             .Replace("{FormName}", subject.FormDisplayName ?? "the website", StringComparison.OrdinalIgnoreCase)
             .Replace("{ContactName}", ContactName(contact, properties.TidyUpValues), StringComparison.OrdinalIgnoreCase)
-            .Replace("{SubmittedOn}", (subject.SubmittedOn ?? DateTime.Now).ToString("d MMMM yyyy", CultureInfo.InvariantCulture), StringComparison.OrdinalIgnoreCase)
+            .Replace("{SubmittedOn}", (subject.SubmittedOn ?? subject.PreparedOn).ToString("d MMMM yyyy", CultureInfo.InvariantCulture), StringComparison.OrdinalIgnoreCase)
             .Trim();
     }
 
@@ -293,7 +301,7 @@ public static class DynamicsRecordBuilder
         string.Join(", ", Clean(value)
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
 
-    private static string FormAnswers(IReadOnlyList<KeyValuePair<string, string>> answers)
+    private static string LabelledLines(IReadOnlyList<LabelledValue> answers)
     {
         if (answers.Count == 0)
         {
@@ -302,9 +310,9 @@ public static class DynamicsRecordBuilder
 
         var text = new StringBuilder();
 
-        foreach (var answer in answers.Take(RECENT_FORM_ANSWER_LIMIT))
+        foreach (var answer in answers.Take(MAX_LABELLED_LINES))
         {
-            text.Append(answer.Key).Append(": ").AppendLine(answer.Value);
+            text.Append(answer.Label).Append(": ").AppendLine(answer.Value);
         }
 
         return text.ToString().TrimEnd();

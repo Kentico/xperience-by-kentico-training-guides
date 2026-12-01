@@ -17,9 +17,16 @@ namespace TrainingGuides.Admin.Automation.CrmSync;
 /// form-triggered process is the submission that started it. An activity has to belong to a channel, and
 /// inventing one would put the sync in the wrong place in the reporting.
 /// </para>
+/// <para>
+/// The activity is for the contact's timeline. The docs do not say whether an activity inserted this way starts
+/// automation processes, so do not chain processes on it: to start another process after the sync, use the built-in
+/// <i>Log custom activity</i> step together with the <i>Custom activity</i> trigger
+/// (see https://docs.kentico.com/documentation/developers-and-admins/digital-marketing-setup/set-up-activities/custom-activities).
+/// </para>
 /// </remarks>
 public class CrmSyncActivityLogger(
     IInfoProvider<ActivityInfo> activityInfoProvider,
+    TimeProvider timeProvider,
     ILogger<CrmSyncActivityLogger> logger)
 {
     /// <summary>
@@ -54,7 +61,7 @@ public class CrmSyncActivityLogger(
             ActivityContactID = contact.ContactID,
             ActivityChannelID = source.ActivityChannelID,
             ActivityLanguageID = source.ActivityLanguageID,
-            ActivityCreated = DateTime.Now,
+            ActivityCreated = timeProvider.GetLocalNow().DateTime,
         };
 
         await activityInfoProvider.SetAsync(activity);

@@ -105,7 +105,8 @@ public class SyncContactToDynamicsActionProperties : IAutomationActionProperties
             $"{DUPLICATE_SKIP};Leave it alone and do nothing\n" +
             $"{DUPLICATE_CREATE};Create a second record anyway",
         ExplanationText = "Updating is almost always right. Creating a second record is for campaigns " +
-            "that sales wants tracked separately.")]
+            "that sales wants tracked separately. With this option, a retry after a failed attempt can " +
+            "create the record twice if the first attempt reached Dynamics after all.")]
     public string DuplicateHandling { get; set; } = DUPLICATE_UPDATE;
 
     [DropDownComponent(Label = "Recognize them by", Order = 320,
@@ -174,7 +175,7 @@ public class SyncContactToDynamicsActionProperties : IAutomationActionProperties
     // Record keeping
 
     [CheckBoxComponent(Label = "Record this sync in the contact's activity log", Order = 710,
-        ExplanationText = "Adds a CRM sync activity next to their page views and form submissions. Other " +
-            "automation processes can start from it.")]
+        ExplanationText = "Adds a CRM sync activity next to their page views and form submissions. To start " +
+            "another process after the sync, use the Log custom activity step instead.")]
     public bool LogActivity { get; set; } = true;
 }

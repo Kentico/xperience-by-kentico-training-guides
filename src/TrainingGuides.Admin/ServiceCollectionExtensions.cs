@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using TrainingGuides.Admin.Automation.CrmSync;
 using TrainingGuides.Admin.ProductStock;
@@ -17,16 +18,26 @@ public static class ServiceCollectionExtensions
     /// Registers the services of the Sync to Dynamics 365 automation step. The step, its condition and the consent
     /// installer register themselves through assembly attributes.
     /// </summary>
-    private static IServiceCollection AddCrmSyncAutomation(this IServiceCollection services) =>
-        services.ConfigureOptions<CrmSyncAutomationOptionsSetup>()
-                // Fails application startup on invalid settings instead of failing the first sync step
-                .AddSingleton<IValidateOptions<CrmSyncAutomationOptions>, CrmSyncAutomationOptionsValidator>()
-                .AddOptions<CrmSyncAutomationOptions>().ValidateOnStart().Services
-                // The only place that decides which CRM the step talks to - swap the simulator for a real client here
-                .AddTransient<ICrmClient, SimulatedDynamicsCrmClient>()
-                .AddTransient<CrmSyncActivityLogger>()
-                .AddTransient<CrmSyncSubjectGatherer>()
-                .AddSingleton<IContactFieldCatalog, ContactFieldCatalog>()
-                .AddTransient<DynamicsOwningTeamOptionsProvider>()
-                .AddTransient<ContactFieldSelectorDataProvider>();
+    private static IServiceCollection AddCrmSyncAutomation(this IServiceCollection services)
+    {
+        services.ConfigureOptions<CrmSyncAutomationOptionsSetup>();
+
+        // Fails application startup on invalid settings instead of failing the first sync step
+        services.AddSingleton<IValidateOptions<CrmSyncAutomationOptions>, CrmSyncAutomationOptionsValidator>();
+        services.AddOptions<CrmSyncAutomationOptions>().ValidateOnStart();
+
+        // The only place that decides which CRM the step talks to - swap the simulator for a real client here
+        services.AddTransient<ICrmClient, SimulatedDynamicsCrmClient>();
+
+        // The clock as a dependency, so time-dependent code can be tested with a fake TimeProvider
+        services.TryAddSingleton(TimeProvider.System);
+
+        services.AddTransient<CrmSyncActivityLogger>();
+        services.AddTransient<CrmSyncSubjectGatherer>();
+        services.AddSingleton<IContactFieldCatalog, ContactFieldCatalog>();
+        services.AddTransient<DynamicsOwningTeamOptionsProvider>();
+        services.AddTransient<ContactFieldSelectorDataProvider>();
+
+        return services;
+    }
 }

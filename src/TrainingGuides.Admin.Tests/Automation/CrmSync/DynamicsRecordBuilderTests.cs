@@ -52,7 +52,7 @@ public class DynamicsRecordBuilderTests
             new SyncContactToDynamicsActionProperties { MatchOn = SyncContactToDynamicsActionProperties.MATCH_ON_EMAIL });
 
         var key = Assert.Single(keys);
-        Assert.Equal(new KeyValuePair<string, string>("emailaddress1", "jane@example.com"), key);
+        Assert.Equal(new CrmMatchKey("emailaddress1", "jane@example.com"), key);
     }
 
 
@@ -65,8 +65,8 @@ public class DynamicsRecordBuilderTests
 
         Assert.Equal(
             [
-                new KeyValuePair<string, string>("emailaddress1", "jane@example.com"),
-                new KeyValuePair<string, string>("mobilephone", "+1 (555) 123-4567"),
+                new CrmMatchKey("emailaddress1", "jane@example.com"),
+                new CrmMatchKey("mobilephone", "+1 (555) 123-4567"),
             ],
             keys);
     }
@@ -126,11 +126,28 @@ public class DynamicsRecordBuilderTests
     }
 
 
+    [Fact]
+    public void Build_SubmittedOnPlaceholderWithoutSubmission_UsesPreparedOn()
+    {
+        var subject = Subject(new CrmContactProfile("Jane", "Doe", "jane@example.com")) with
+        {
+            PreparedOn = new DateTime(2026, 12, 1),
+        };
+
+        var record = DynamicsRecordBuilder.Build(subject, new SyncContactToDynamicsActionProperties { Topic = "Enquiry of {SubmittedOn}" });
+
+        Assert.Equal("Enquiry of 1 December 2026", record.Attributes["subject"]);
+    }
+
+
     private static CrmSyncSubject Subject(CrmContactProfile contact) => new(
         Contact: contact,
         FormDisplayName: "Nature spotlight",
         SubmittedOn: null,
         FormAnswers: [],
         ActivitySummary: null,
-        HasMarketingConsent: true);
+        HasMarketingConsent: true)
+    {
+        PreparedOn = new DateTime(2026, 11, 30),
+    };
 }

@@ -67,7 +67,7 @@ public class SimulatedDynamicsCrmClientTests
         string duplicateHandling = SyncContactToDynamicsActionProperties.DUPLICATE_UPDATE,
         string? phone = null)
     {
-        var keys = new List<KeyValuePair<string, string>> { new(DynamicsSchema.EMAIL, email) };
+        var keys = new List<CrmMatchKey> { new(DynamicsSchema.EMAIL, email) };
 
         if (phone is not null)
         {

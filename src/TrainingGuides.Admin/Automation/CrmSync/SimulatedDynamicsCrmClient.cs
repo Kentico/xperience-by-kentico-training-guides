@@ -71,7 +71,7 @@ public class SimulatedDynamicsCrmClient(
 
     private static CrmSyncOutcome Skipped(CrmSyncRequest request) =>
         CrmSyncOutcome.Skipped(
-            $"A {request.Record.EntityLogicalName} matching on {string.Join(" or ", request.MatchKeys.Select(key => key.Key))} already exists and " +
+            $"A {request.Record.EntityLogicalName} matching on {string.Join(" or ", request.MatchKeys.Select(key => key.Attribute))} already exists and " +
             "the step is configured to leave existing records alone.");
 
     private void Log(CrmSyncRequest request, string verb, Guid id) =>
@@ -84,6 +84,9 @@ public class SimulatedDynamicsCrmClient(
             string.IsNullOrWhiteSpace(options.Value.OrganizationUrl) ? "(no organization URL configured)" : options.Value.OrganizationUrl);
 
     private static int Roll() => Random.Shared.Next(100);
+
+    // MD5 below only turns a value into stable demo numbers. It protects nothing, so its known weaknesses do not
+    // matter here - never use it for passwords, signatures or anything security related.
 
     /// <summary>
     /// The identifier the pretend CRM hands back for a given person and table. Deterministic so that a

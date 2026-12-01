@@ -28,6 +28,7 @@ public class CrmSyncSubjectGatherer(
     IConsentAgreementService consentAgreementService,
     IContactFieldCatalog contactFieldCatalog,
     IOptions<CrmSyncAutomationOptions> options,
+    TimeProvider timeProvider,
     ILogger<CrmSyncSubjectGatherer> logger)
 {
     /// <summary>Window the optional activity summary counts over.</summary>
@@ -82,6 +83,7 @@ public class CrmSyncSubjectGatherer(
             HasMarketingConsent: hasConsent)
         {
             ContactFields = ContactFields(contact, properties.IncludedContactFields),
+            PreparedOn = timeProvider.GetLocalNow().DateTime,
         };
     }
 
@@ -140,12 +142,12 @@ public class CrmSyncSubjectGatherer(
     /// The submitted answers, labelled the way the marketer labelled them in the form builder rather than
     /// by database column, because a salesperson reading the record in Dynamics has never seen this form.
     /// </summary>
-    private static List<KeyValuePair<string, string>> Answers(DataClassInfo formClass, BizFormItem item)
+    private static List<LabelledValue> Answers(DataClassInfo formClass, BizFormItem item)
     {
         var fields = new FormInfo(formClass.ClassFormDefinition)
             .GetFields(visible: true, invisible: false, includeSystem: false, onlyPrimaryKeys: false, includeDummyFields: false);
 
-        var answers = new List<KeyValuePair<string, string>>();
+        var answers = new List<LabelledValue>();
 
         foreach (var field in fields)
         {
@@ -156,7 +158,7 @@ public class CrmSyncSubjectGatherer(
                 continue;
             }
 
-            answers.Add(new KeyValuePair<string, string>(field.GetDisplayName(null) ?? field.Name, value));
+            answers.Add(new LabelledValue(field.GetDisplayName(null) ?? field.Name, value));
         }
 
         return answers;
@@ -175,7 +177,7 @@ public class CrmSyncSubjectGatherer(
             // Only the two counted types, so a busy contact's other activities are never loaded
             .WhereIn(nameof(ActivityInfo.ActivityType), [PredefinedActivityType.PAGE_VISIT, PredefinedActivityType.BIZFORM_SUBMIT])
             // Server local time, like ActivityCreated itself (see CrmSyncActivityLogger)
-            .WhereGreaterOrEquals(nameof(ActivityInfo.ActivityCreated), DateTime.Now.AddDays(-ACTIVITY_SUMMARY_DAYS))
+            .WhereGreaterOrEquals(nameof(ActivityInfo.ActivityCreated), timeProvider.GetLocalNow().DateTime.AddDays(-ACTIVITY_SUMMARY_DAYS))
             .GetEnumerableTypedResultAsync(cancellationToken: cancellationToken);
 
         int pageViews = activities.Count(activity => activity.ActivityType == PredefinedActivityType.PAGE_VISIT);
@@ -189,9 +191,9 @@ public class CrmSyncSubjectGatherer(
     /// The contact fields the marketer picked, labelled with their captions. A field deleted from the Contact class
     /// since the step was saved is skipped with a warning: the rest of the record is still worth sending.
     /// </summary>
-    private List<KeyValuePair<string, string>> ContactFields(ContactInfo contact, IEnumerable<string>? fieldNames)
+    private List<LabelledValue> ContactFields(ContactInfo contact, IEnumerable<string>? fieldNames)
     {
-        var fields = new List<KeyValuePair<string, string>>();
+        var fields = new List<LabelledValue>();
         var selected = fieldNames?.ToList() ?? [];
 
         if (selected.Count == 0)
