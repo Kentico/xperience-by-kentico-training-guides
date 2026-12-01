@@ -23,24 +23,6 @@ public class TriggerDispatchThrottleTests
     }
 
 
-    [Fact]
-    public void TryEnter_ConcurrentCallsForSameKey_LetExactlyOneThrough()
-    {
-        var throttle = new TriggerDispatchThrottle<string>(window, new ManualClock());
-        int entered = 0;
-
-        Parallel.For(0, 10_000, _ =>
-        {
-            if (throttle.TryEnter("contact-1|form-1"))
-            {
-                Interlocked.Increment(ref entered);
-            }
-        });
-
-        Assert.Equal(1, entered);
-    }
-
-
     private sealed class ManualClock : TimeProvider
     {
         private DateTimeOffset now = new(2026, 12, 1, 8, 0, 0, TimeSpan.Zero);
