@@ -36,8 +36,9 @@ public class SimulatedDynamicsCrmClient(
         if (Roll() < settings.FailureRatePercent)
         {
             // Shaped like the Dataverse Web API's own error payload, so the failure branch of a process is
-            // demonstrated against something recognisable.
-            return CrmSyncOutcome.Failed(
+            // demonstrated against something recognisable. Thrown, not returned, because that is what a real
+            // client does with a throttled (HTTP 429) response - see CrmClientException.
+            throw new CrmClientException(
                 "0x80072322 Service Protection API limit exceeded: too many requests in the sliding window.");
         }
 

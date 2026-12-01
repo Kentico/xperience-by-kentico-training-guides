@@ -45,12 +45,9 @@ public class SimulatedDynamicsCrmClientTests
 
 
     [Fact]
-    public async Task Upsert_FailureRate100_Fails()
-    {
-        var outcome = await Client(existingRate: 0, failureRate: 100).Upsert(Request("jane@example.com"), CancellationToken.None);
-
-        Assert.Equal(CrmSyncResults.FAILED, outcome.Result);
-    }
+    public async Task Upsert_FailureRate100_ThrowsCrmClientException() =>
+        await Assert.ThrowsAsync<CrmClientException>(() =>
+            Client(existingRate: 0, failureRate: 100).Upsert(Request("jane@example.com"), CancellationToken.None));
 
 
     [Fact]

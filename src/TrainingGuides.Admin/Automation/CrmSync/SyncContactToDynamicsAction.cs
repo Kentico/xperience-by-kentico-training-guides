@@ -50,6 +50,9 @@ public class SyncContactToDynamicsAction(
 {
     public const string IDENTIFIER = "TrainingGuides.SyncContactToDynamics";
 
+    /// <summary>Reason stored when the CRM call fails. The details are in the event log.</summary>
+    private const string FAILED_REASON = "The CRM call failed. See the event log for details.";
+
     /// <summary>Window the optional activity summary counts over.</summary>
     private const int ACTIVITY_SUMMARY_DAYS = 30;
 
@@ -119,14 +122,17 @@ public class SyncContactToDynamicsAction(
         {
             return await crmClient.Upsert(request, cancellationToken);
         }
-        catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
+        catch (CrmClientException exception)
         {
             // An expected outcome rather than a broken step: the CRM is a system this application does not
             // control. The process branches on it, so it has to come back as a result and not as a throw.
+            // Any other exception is a bug and is left to propagate (see CrmClientException).
             logger.LogError(exception,
                 "Sync to Dynamics 365 failed for contact {ContactID}.", contact.ContactID);
 
-            return CrmSyncOutcome.Failed(exception.Message);
+            // Process data is kept as long as the process instance and must not hold personal data. An exception
+            // message can contain anything (URLs, request content), so it goes to the event log only.
+            return CrmSyncOutcome.Failed(FAILED_REASON);
         }
     }
 

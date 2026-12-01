@@ -31,11 +31,29 @@ public record CrmSyncOutcome(string Result, string? RecordId, string? Reason)
 /// </summary>
 /// <remarks>
 /// The seam that makes this demo honest: <see cref="SimulatedDynamicsCrmClient"/> is the only
-/// implementation, and a real one - a Dataverse <c>ServiceClient</c>, or the
-/// <c>Kentico.Xperience.CRM.Dynamics</c> package this project already references - would be registered in
-/// its place without the action, its properties or the process changing at all.
+/// implementation, and a real one - for example built on the Dataverse <c>ServiceClient</c> - would be registered
+/// in its place without the action, its properties or the process changing at all.
 /// </remarks>
 public interface ICrmClient
 {
+    /// <summary>
+    /// Creates or updates the record, or leaves it alone, as <see cref="CrmSyncRequest.DuplicateHandling"/> says.
+    /// </summary>
+    /// <exception cref="CrmClientException">
+    /// The CRM could not be reached or refused the call. Implementations wrap their transport errors
+    /// (HTTP failures, timeouts, throttling) in this type and let anything else - a bug - propagate.
+    /// </exception>
     Task<CrmSyncOutcome> Upsert(CrmSyncRequest request, CancellationToken cancellationToken);
 }
+
+
+/// <summary>
+/// The CRM could not be reached or refused the call. This is the only exception the sync step treats as an expected
+/// result; it records <see cref="CrmSyncResults.FAILED"/> so the process can retry.
+/// </summary>
+/// <remarks>
+/// A dedicated type rather than <c>catch (Exception)</c>, so a bug in our own code is not reported as a CRM outage and
+/// retried every hour. An unexpected exception ends the step instead: Xperience logs it and moves the contact on,
+/// and the result condition, which then finds no result from this attempt, follows its false branch.
+/// </remarks>
+public class CrmClientException(string message, Exception? innerException = null) : Exception(message, innerException);
