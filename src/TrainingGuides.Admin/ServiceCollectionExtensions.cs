@@ -21,6 +21,7 @@ public static class ServiceCollectionExtensions
                 // The only place that decides which CRM the step talks to - swap the simulator for a real client here
                 .AddTransient<ICrmClient, SimulatedDynamicsCrmClient>()
                 .AddTransient<CrmSyncActivityLogger>()
+                .AddTransient<CrmSyncSubjectGatherer>()
                 .AddSingleton<IContactFieldCatalog, ContactFieldCatalog>()
                 .AddTransient<DynamicsOwningTeamOptionsProvider>()
                 .AddTransient<ContactFieldSelectorDataProvider>();
