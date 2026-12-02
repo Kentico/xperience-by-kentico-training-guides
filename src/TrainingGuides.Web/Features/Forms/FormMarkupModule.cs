@@ -28,9 +28,15 @@ public class FormMarkupModule : Module
     private static void AdaptFieldMarkup(object? sender, GetFormFieldRenderingConfigurationEventArgs e)
     {
         // Checks the field type first, because reading e.Configuration creates this field's own copy of the configuration
-        if (CheckboxFieldMarkup.AppliesTo(e.FormComponent.Definition.Identifier))
+        string componentIdentifier = e.FormComponent.Definition.Identifier;
+
+        // Checks the field type first, because reading e.Configuration creates this field's own copy of the configuration
+        if (FormCheckFieldMarkup.AppliesTo(componentIdentifier))
         {
-            CheckboxFieldMarkup.Apply(e.Configuration);
+            // A single checkbox shows its Text property next to the box
+            string? checkboxText = (e.FormComponent as CheckBoxComponent)?.Properties.Text;
+
+            FormCheckFieldMarkup.Apply(e.Configuration, componentIdentifier, checkboxText);
         }
     }
 }
