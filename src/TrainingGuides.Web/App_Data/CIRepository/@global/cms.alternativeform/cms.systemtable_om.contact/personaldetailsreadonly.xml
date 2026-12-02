@@ -186,8 +186,7 @@
           <controlname>Kentico.Administration.TextWithLabel</controlname>
         </settings>
       </field>
-      <field column="TrainingGuidesContactInterest" guid="fd184fa2-a56b-49e0-8527-6e4c41438a26" enabled="" order="43" />
-      <field column="TrainingGuidesContactCrmSyncStatus" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" visible="true" enabled="" order="44">
+      <field column="TrainingGuidesContactCrmSyncStatus" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" visible="true" enabled="" order="43">
         <settings>
           <controlname>Kentico.Administration.TextInput</controlname>
         </settings>
@@ -197,7 +196,7 @@
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
-      <field column="TrainingGuidesContactCrmRecordId" enabled="true" guid="76364429-512d-453b-822f-bb33e71b7f0f" visible="true" order="45">
+      <field column="TrainingGuidesContactCrmRecordId" enabled="true" guid="76364429-512d-453b-822f-bb33e71b7f0f" visible="true" order="44">
         <settings>
           <controlname>Kentico.Administration.TextInput</controlname>
         </settings>
@@ -207,13 +206,23 @@
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
-      <field column="TrainingGuidesContactCrmSyncedOn" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" visible="true" enabled="" order="46">
+      <field column="TrainingGuidesContactCrmSyncedOn" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" visible="true" enabled="" order="45">
         <settings>
           <controlname>Kentico.Administration.DateTimeInput</controlname>
         </settings>
         <properties>
           <explanationtextashtml>False</explanationtextashtml>
           <fieldcaption>Synced to CRM on:</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactInterest" enabled="true" guid="ea91165c-e8dd-406a-a482-1b51847b313b" visible="true" order="46">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Contact interest</fieldcaption>
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
