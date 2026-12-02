@@ -35,7 +35,7 @@
   </FormClassID>
   <FormDisplayName>Nature spotlight subscribe</FormDisplayName>
   <FormGUID>7a770100-310e-4e05-8fc1-cf19c0fe7b8b</FormGUID>
-  <FormItems>0</FormItems>
+  <FormItems>4</FormItems>
   <FormLogActivity>True</FormLogActivity>
   <FormName>NatureSpotlightSubscribe</FormName>
 </cms.form>

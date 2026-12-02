@@ -8,9 +8,10 @@ using TrainingGuides.Admin.Automation.FormSubmissionLegitimateInterestTrigger;
 
 [assembly: RegisterAutomationTrigger<FormSubmissionLegitimateInterestTrigger>(
     identifier: FormSubmissionLegitimateInterestTrigger.IDENTIFIER,
-    displayName: "Form submission (Legitimate interest)",
-    Description = "Starts the process for any contact who submits the selected forms, including visitors without tracking consent. "
-        + "Use only for legitimate-interest actions such as confirmations. The standard Form submission trigger requires consent.",
+    displayName: "Forms submission (Legitimate interest)",
+    Description = "Starts a process for any contact who submits the selected forms, including visitors without tracking consent. "
+        + "Intended only for legitimate-interest actions, in scenarios where the built-in Form submission "
+        + "trigger does not suffice, for example when starting the process depends on more complex evaluation.",
     IconName = Icons.Form)]
 
 namespace TrainingGuides.Admin.Automation.FormSubmissionLegitimateInterestTrigger;
@@ -21,10 +22,16 @@ namespace TrainingGuides.Admin.Automation.FormSubmissionLegitimateInterestTrigge
 /// </summary>
 /// <remarks>
 /// <para>
-/// The built-in Form submission trigger only starts processes for visitors who consented to tracking. Xperience still logs
-/// form submission activities for everyone, based on legitimate interest
-/// (see https://docs.kentico.com/documentation/developers-and-admins/digital-marketing-setup/set-up-activities#activity-logging-based-on-legitimate-interest).
-/// This trigger starts processes from those activities. Use it only for legitimate-interest actions, never for unsolicited marketing.
+/// The built-in Form submission trigger already supports legitimate interest. A custom trigger has to obtain the contact
+/// itself, and a visitor who has not agreed to tracking may have no current contact to take it from. Xperience still logs
+/// form submission activities for such visitors, based on legitimate interest
+/// (see https://docs.kentico.com/documentation/developers-and-admins/digital-marketing-setup/set-up-activities#activity-logging-based-on-legitimate-interest),
+/// so this trigger reads the contact ID from those activities and loads the contact from it. Use it only for
+/// legitimate-interest actions, never for unsolicited marketing.
+/// </para>
+/// <para>
+/// Use it as a starting point when the built-in trigger does not suffice: extend <see cref="Evaluate"/> with your own
+/// conditions for when a submission starts a process.
 /// </para>
 /// <para>
 /// Flow: <see cref="FormSubmissionLegitimateInterestTriggerModule"/> listens to logged activities →

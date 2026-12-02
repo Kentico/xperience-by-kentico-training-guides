@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.workflowtransition>
+  <Parent>
+    <CodeName>FormsSubmission_LegitimateInterest</CodeName>
+    <GUID>8656d3b6-f98f-4e72-9beb-1c70ea1f2879</GUID>
+    <ObjectType>ma.automationstep</ObjectType>
+    <Parent>
+      <CodeName>FormsSubmissionTest</CodeName>
+      <GUID>a01ce2e6-7ebe-41cd-8826-6415da548199</GUID>
+      <ObjectType>ma.automationprocess</ObjectType>
+    </Parent>
+  </Parent>
+  <Bindings>
+    <Binding id="ma.automationstep_LogCustomActivity_ma.automationprocess_FormsSubmissionTest-ma.automationstep_LogCustomActivity_ma.automationprocess_FormsSubmissionTest">
+      <TransitionEndStepID>
+        <CodeName>LogCustomActivity</CodeName>
+        <GUID>157219ec-0900-49d7-963d-f6e41a3f5bcc</GUID>
+        <ObjectType>ma.automationstep</ObjectType>
+        <Parent>
+          <CodeName>FormsSubmissionTest</CodeName>
+          <GUID>a01ce2e6-7ebe-41cd-8826-6415da548199</GUID>
+          <ObjectType>ma.automationprocess</ObjectType>
+        </Parent>
+      </TransitionEndStepID>
+      <TransitionSourcePointGUID>b087e0b8-3ac4-4fde-9b68-6b3eb1554028</TransitionSourcePointGUID>
+      <TransitionType>1</TransitionType>
+      <TransitionWorkflowID>
+        <CodeName>FormsSubmissionTest</CodeName>
+        <GUID>a01ce2e6-7ebe-41cd-8826-6415da548199</GUID>
+        <ObjectType>ma.automationprocess</ObjectType>
+      </TransitionWorkflowID>
+    </Binding>
+  </Bindings>
+</cms.workflowtransition>

@@ -165,6 +165,19 @@
       <field column="TrainingGuidesContactishSegmentIdentifiers" guid="2d394b9e-49a2-45e9-b8b2-fbbd0f78ab1a" enabled="" />
       <field column="TrainingGuidesContactishLastSynced" guid="e5b14458-dcab-42a1-9e2c-3b1b0db192ae" enabled="" />
       <field column="TrainingGuidesContactishLastUpdated" guid="86c90422-7136-47c9-8785-dfe187617dae" enabled="" />
+      <field column="TrainingGuidesContactCrmSyncStatus" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" enabled="" />
+      <field column="TrainingGuidesContactCrmRecordId" guid="76364429-512d-453b-822f-bb33e71b7f0f" enabled="" />
+      <field column="TrainingGuidesContactCrmSyncedOn" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" enabled="" />
+      <field column="TrainingGuidesContactInterest" guid="fd184fa2-a56b-49e0-8527-6e4c41438a26" visible="true" enabled="">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Contact interest</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
     </form>
   </FormDefinition>
   <FormDisplayName>Set contact field value automation step</FormDisplayName>

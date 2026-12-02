@@ -70,6 +70,10 @@
           <defaultvalue>1/1/1950 5:00:00 AM</defaultvalue>
         </properties>
       </field>
+      <field allowempty="true" column="TrainingGuidesContactCrmSyncStatus" columnprecision="0" columnsize="20" columntype="text" enabled="true" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" />
+      <field allowempty="true" column="TrainingGuidesContactCrmRecordId" columnprecision="0" columnsize="100" columntype="text" enabled="true" guid="76364429-512d-453b-822f-bb33e71b7f0f" />
+      <field allowempty="true" column="TrainingGuidesContactCrmSyncedOn" columnprecision="7" columntype="datetime" enabled="true" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" />
+      <field allowempty="true" column="TrainingGuidesContactInterest" columnprecision="0" columnsize="200" columntype="text" enabled="true" guid="fd184fa2-a56b-49e0-8527-6e4c41438a26" />
     </form>
   </ClassFormDefinition>
   <ClassGUID>a7ca5324-19a5-4104-9579-ef54c7fca5fa</ClassGUID>
