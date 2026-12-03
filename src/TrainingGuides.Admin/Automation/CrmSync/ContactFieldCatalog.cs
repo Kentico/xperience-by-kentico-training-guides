@@ -44,25 +44,7 @@ public class ContactFieldCatalog(IProgressiveCache progressiveCache, ILocalizati
     /// </summary>
     private static readonly HashSet<string> excludedFields = new(StringComparer.OrdinalIgnoreCase)
     {
-        "ContactEmail",
-        "ContactFirstName",
-        "ContactLastName",
-        "ContactJobTitle",
-        "ContactMobilePhone",
-        "ContactBusinessPhone",
-        "ContactAddress1",
-        "ContactCity",
-        "ContactZIP",
-        "ContactCompanyName",
-        "ContactCreated",
-        "ContactLastModified",
-        "ContactMonitored",
-        "ContactBounces",
-        "ContactGender",
-        "ContactSalesForceLeadReplicationDateTime",
-        "ContactSalesForceLeadReplicationDisabled",
-        "ContactSalesForceLeadReplicationRequired",
-        "ContactSalesForceLeadReplicationSuspensionDateTime",
+        // Custom fields added to the training guides that should not be mapped again to the CRM record
         "TrainingGuidesContactishIdentifier",
         "TrainingGuidesContactishLastSynced",
         "TrainingGuidesContactishLastUpdated",
@@ -85,7 +67,7 @@ public class ContactFieldCatalog(IProgressiveCache progressiveCache, ILocalizati
         var captions = LoadCaptions();
 
         return FormHelper.GetFormInfo(CONTACT_CLASS_NAME, false)
-            .GetFields(true, true, includeDummyFields: false)
+            .GetFields(true, invisible: true, includeSystem: false, includeDummyFields: false)
             .Where(IsSelectable)
             // Fields without a caption in any alternative form fall back to the column name
             .Select(field => new ContactFieldDescriptor(
