@@ -196,7 +196,7 @@
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
-      <field column="TrainingGuidesContactCrmRecordId" enabled="true" guid="76364429-512d-453b-822f-bb33e71b7f0f" visible="true" order="44">
+      <field column="TrainingGuidesContactCrmRecordId" guid="76364429-512d-453b-822f-bb33e71b7f0f" visible="true" enabled="" order="44">
         <settings>
           <controlname>Kentico.Administration.TextInput</controlname>
         </settings>
@@ -216,7 +216,7 @@
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
-      <field column="TrainingGuidesContactInterest" enabled="true" guid="ea91165c-e8dd-406a-a482-1b51847b313b" visible="true" order="46">
+      <field column="TrainingGuidesContactInterest" guid="e5730324-1417-4189-8805-1517592cce3c" visible="true" enabled="" order="46">
         <settings>
           <controlname>Kentico.Administration.TextInput</controlname>
         </settings>

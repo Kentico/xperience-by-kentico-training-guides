@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.workflowtransition>
+  <Parent>
+    <CodeName>SyncedToCRM</CodeName>
+    <GUID>689ea346-0dfa-4bb0-9b60-36ad275a9bf5</GUID>
+    <ObjectType>ma.automationstep</ObjectType>
+    <Parent>
+      <CodeName>CustomStep_SyncToCRM</CodeName>
+      <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+      <ObjectType>ma.automationprocess</ObjectType>
+    </Parent>
+  </Parent>
+  <Bindings>
+    <Binding id="ma.automationstep_Finish_1_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_Finish_1_ma.automationprocess_CustomStep_SyncToCRM">
+      <TransitionEndStepID>
+        <CodeName>Finish_1</CodeName>
+        <GUID>c7bf5e6c-77d3-4a08-a0e7-be411010e91c</GUID>
+        <ObjectType>ma.automationstep</ObjectType>
+        <Parent>
+          <CodeName>CustomStep_SyncToCRM</CodeName>
+          <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+          <ObjectType>ma.automationprocess</ObjectType>
+        </Parent>
+      </TransitionEndStepID>
+      <TransitionSourcePointGUID>ede22fbe-d6fc-4877-986d-8c4e42ec833f</TransitionSourcePointGUID>
+      <TransitionType>1</TransitionType>
+      <TransitionWorkflowID>
+        <CodeName>CustomStep_SyncToCRM</CodeName>
+        <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+        <ObjectType>ma.automationprocess</ObjectType>
+      </TransitionWorkflowID>
+    </Binding>
+    <Binding id="ma.automationstep_SyncToDynamics365_1_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_SyncToDynamics365_1_ma.automationprocess_CustomStep_SyncToCRM">
+      <TransitionEndStepID>
+        <CodeName>SyncToDynamics365_1</CodeName>
+        <GUID>20f84fe2-b1ce-4158-83e7-1b57ffb95b1a</GUID>
+        <ObjectType>ma.automationstep</ObjectType>
+        <Parent>
+          <CodeName>CustomStep_SyncToCRM</CodeName>
+          <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+          <ObjectType>ma.automationprocess</ObjectType>
+        </Parent>
+      </TransitionEndStepID>
+      <TransitionSourcePointGUID>6cdefde1-001e-4d9c-84cf-2ef0e5acdce6</TransitionSourcePointGUID>
+      <TransitionType>1</TransitionType>
+      <TransitionWorkflowID>
+        <CodeName>CustomStep_SyncToCRM</CodeName>
+        <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+        <ObjectType>ma.automationprocess</ObjectType>
+      </TransitionWorkflowID>
+    </Binding>
+  </Bindings>
+</cms.workflowtransition>

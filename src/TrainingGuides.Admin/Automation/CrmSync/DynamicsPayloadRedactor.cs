@@ -65,10 +65,10 @@ public static class DynamicsPayloadRedactor
     /// What is left of a personal value: that it was set, and how long it was. The length is what makes a
     /// truncation or an empty template visible without the value.
     /// </summary>
-    private static object Marker(object? value) => value switch
+    private static string Marker(object? value) => value switch
     {
-        string text => $"<redacted: {text.Length} chars>",
-        null => "<empty>",
-        _ => "<redacted>",
+        string text => $"[redacted: {text.Length} chars]",
+        null => "[redacted: empty]",
+        _ => "[redacted]",
     };
 }

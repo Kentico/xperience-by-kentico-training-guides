@@ -110,7 +110,10 @@
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
-      <field column="TrainingGuidesContactInterest" enabled="true" guid="fd184fa2-a56b-49e0-8527-6e4c41438a26" visible="true" order="38">
+      <field column="TrainingGuidesContactCrmSyncStatus" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" enabled="" order="38" />
+      <field column="TrainingGuidesContactCrmRecordId" guid="76364429-512d-453b-822f-bb33e71b7f0f" enabled="" order="39" />
+      <field column="TrainingGuidesContactCrmSyncedOn" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" enabled="" order="40" />
+      <field column="TrainingGuidesContactInterest" enabled="true" guid="62e6baf0-7d59-46f0-b8a7-6677eb38fe84" visible="true" order="41">
         <settings>
           <controlname>Kentico.Administration.TextInput</controlname>
         </settings>
@@ -120,9 +123,6 @@
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
-      <field column="TrainingGuidesContactCrmSyncStatus" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" enabled="" order="39" />
-      <field column="TrainingGuidesContactCrmRecordId" guid="76364429-512d-453b-822f-bb33e71b7f0f" enabled="" order="40" />
-      <field column="TrainingGuidesContactCrmSyncedOn" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" enabled="" order="41" />
     </form>
   </FormDefinition>
   <FormDisplayName>Training guides fields edit</FormDisplayName>

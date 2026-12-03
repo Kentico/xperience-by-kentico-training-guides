@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationstep>
+  <StepActionParameters />
+  <StepDefinition>
+    <Step xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <TimeoutEnabled>false</TimeoutEnabled>
+      <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
+      <SourcePoints>
+        <SourcePoint Guid="ede22fbe-d6fc-4877-986d-8c4e42ec833f">
+          <Label>True path</Label>
+          <Condition>
+            <![CDATA[{%Rule("((!Contact.IsContactFieldEmpty(\"TrainingGuidesContactCrmRecordId\")) && (Contact.ContactFieldContainsValue(\"TrainingGuidesContactCrmSyncStatus\", \"Equals\", \"Skipped\"))) && ((Contact.ContactFieldContainsValue(\"TrainingGuidesContactCrmSyncStatus\", \"Equals\", \"Created\")) || (Contact.ContactFieldContainsValue(\"TrainingGuidesContactCrmSyncStatus\", \"Equals\", \"Updated\")))", "<rules><r pos=\"0\" par=\"\" op=\"and\" /><r pos=\"0\" par=\"0\" op=\"and\" n=\"CMSContactFieldValueIsEmpty\" ><p n=\"_is\"><t>#select operation</t><v>!</v><r>1</r><d>select operation</d><vt>text</vt><tv>0</tv></p><p n=\"field\"><t>#select field</t><v>TrainingGuidesContactCrmRecordId</v><r>1</r><d>select field</d><vt>text</vt><tv>0</tv></p></r><r pos=\"1\" par=\"0\" op=\"and\" n=\"CMSContactFieldContainsValue\" ><p n=\"value\"><t>#enter value</t><v>Skipped</v><r>1</r><d>enter value</d><vt>text</vt><tv>0</tv></p><p n=\"field\"><t>#select field</t><v>TrainingGuidesContactCrmSyncStatus</v><r>1</r><d>select field</d><vt>text</vt><tv>0</tv></p><p n=\"op\"><t>contains</t><v>Equals</v><r>1</r><d>select operator</d><vt>text</vt><tv>0</tv></p></r><r pos=\"1\" par=\"\" op=\"and\" /><r pos=\"0\" par=\"1\" op=\"or\" n=\"CMSContactFieldContainsValue\" ><p n=\"value\"><t>#enter value</t><v>Created</v><r>1</r><d>enter value</d><vt>text</vt><tv>0</tv></p><p n=\"field\"><t>#select field</t><v>TrainingGuidesContactCrmSyncStatus</v><r>1</r><d>select field</d><vt>text</vt><tv>0</tv></p><p n=\"op\"><t>contains</t><v>Equals</v><r>1</r><d>select operator</d><vt>text</vt><tv>0</tv></p></r><r pos=\"1\" par=\"1\" op=\"or\" n=\"CMSContactFieldContainsValue\" ><p n=\"value\"><t>#enter value</t><v>Updated</v><r>1</r><d>enter value</d><vt>text</vt><tv>0</tv></p><p n=\"field\"><t>#select field</t><v>TrainingGuidesContactCrmSyncStatus</v><r>1</r><d>select field</d><vt>text</vt><tv>0</tv></p><p n=\"op\"><t>contains</t><v>Equals</v><r>1</r><d>select operator</d><vt>text</vt><tv>0</tv></p></r></rules>")|(identity)GlobalAdministrator|(hash)de184f8d19b3041a9c46322abdb3e57da4baae6ea11508cbd1386c04f46dfa96%}]]>
+          </Condition>
+          <Type>1</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+        <SourcePoint Guid="6cdefde1-001e-4d9c-84cf-2ef0e5acdce6">
+          <Label>False path</Label>
+          <Type>2</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+      </SourcePoints>
+      <Position>
+        <X>-1</X>
+        <Y>-1</Y>
+      </Position>
+    </Step>
+  </StepDefinition>
+  <StepDisplayName>Synced to CRM?</StepDisplayName>
+  <StepGUID>689ea346-0dfa-4bb0-9b60-36ad275a9bf5</StepGUID>
+  <StepName>SyncedToCRM</StepName>
+  <StepRolesSecurity>0</StepRolesSecurity>
+  <StepType>6</StepType>
+  <StepUsersSecurity>0</StepUsersSecurity>
+  <StepWorkflowID>
+    <CodeName>CustomStep_SyncToCRM</CodeName>
+    <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </StepWorkflowID>
+  <StepWorkflowType>3</StepWorkflowType>
+</ma.automationstep>

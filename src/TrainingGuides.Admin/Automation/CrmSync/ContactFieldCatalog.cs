@@ -44,9 +44,21 @@ public class ContactFieldCatalog(IProgressiveCache progressiveCache, ILocalizati
     /// </summary>
     private static readonly HashSet<string> excludedFields = new(StringComparer.OrdinalIgnoreCase)
     {
+        "ContactEmail",
+        "ContactFirstName",
+        "ContactLastName",
+        "ContactJobTitle",
+        "ContactMobilePhone",
+        "ContactBusinessPhone",
+        "ContactAddress1",
+        "ContactCity",
+        "ContactZIP",
+        "ContactCompanyName",
         "ContactCreated",
         "ContactLastModified",
         "ContactMonitored",
+        "ContactBounces",
+        "ContactGender",
         "ContactSalesForceLeadReplicationDateTime",
         "ContactSalesForceLeadReplicationDisabled",
         "ContactSalesForceLeadReplicationRequired",
