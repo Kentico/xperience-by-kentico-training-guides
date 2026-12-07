@@ -55,7 +55,7 @@ public class ProductListingWidgetViewComponent(
         if (parentPageSelection.Any())
         {
             var selectedPageGuid = parentPageSelection.First().Identifier;
-            var selectedPage = await contentItemRetrieverService.RetrieveWebPageByContentItemGuid(selectedPageGuid, 0);
+            var selectedPage = await contentItemRetrieverService.RetrieveWebPageByContentItemGuid(selectedPageGuid);
             return selectedPage?.SystemFields.WebPageItemTreePath ?? string.Empty;
         }
 
@@ -64,8 +64,7 @@ public class ProductListingWidgetViewComponent(
         if (currentPageContext.WebPage != null)
         {
             var currentPage = await contentItemRetrieverService.RetrieveWebPageById(
-                currentPageContext.WebPage.WebPageItemID,
-                0);
+                currentPageContext.WebPage.WebPageItemID);
             return currentPage?.SystemFields.WebPageItemTreePath ?? string.Empty;
         }
 

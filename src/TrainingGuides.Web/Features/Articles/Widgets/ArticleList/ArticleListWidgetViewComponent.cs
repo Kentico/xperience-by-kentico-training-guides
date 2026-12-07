@@ -52,7 +52,7 @@ public class ArticleListWidgetViewComponent : ViewComponent
         var selectedPageGuid = parentPageSelection.Identifier;
 
         var selectedPage = selectedPageGuid != Guid.Empty
-            ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ArticlePage>(selectedPageGuid, 0)
+            ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ArticlePage>(selectedPageGuid)
             : null;
 
         string selectedPagePath = selectedPage?.SystemFields.WebPageItemTreePath ?? string.Empty;
