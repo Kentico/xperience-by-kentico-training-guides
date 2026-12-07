@@ -52,7 +52,7 @@ public class ArticleListWidgetViewComponent : ViewComponent
         var selectedPageGuid = parentPageSelection.Identifier;
 
         var selectedPage = selectedPageGuid != Guid.Empty
-            ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ArticlePage>(selectedPageGuid)
+            ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ArticlePage>(selectedPageGuid, 0)
             : null;
 
         string selectedPagePath = selectedPage?.SystemFields.WebPageItemTreePath ?? string.Empty;
@@ -64,7 +64,7 @@ public class ArticleListWidgetViewComponent : ViewComponent
 
         return await contentItemRetrieverService.RetrieveWebPageChildrenByPath<ArticlePage>(
             selectedPagePath,
-            3);
+            2);
     }
 
     private List<ArticlePageViewModel> GetArticlePageViewModels(IEnumerable<ArticlePage?>? articlePages)

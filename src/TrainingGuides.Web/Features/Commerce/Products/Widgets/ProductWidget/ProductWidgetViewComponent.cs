@@ -30,7 +30,7 @@ public class ProductWidgetViewComponent(IProductService productService) : ViewCo
 
         if (properties.DisplayCurrentPage)
         {
-            // Retrieve current page with depth 4 to include all nested content
+            // Retrieve current product page
             productPage = await productService.GetCurrentProductPage();
         }
         else
