@@ -28,7 +28,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
 
     /// <inheritdoc />
     public async Task<T?> RetrieveCurrentPage<T>(
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
         where T : IWebPageFieldsSource, new()
@@ -48,7 +48,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     /// <inheritdoc />
     public async Task<T?> RetrieveWebPageByContentItemGuid<T>(
         Guid contentItemGuid,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
         where T : IWebPageFieldsSource, new()
@@ -105,7 +105,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
         bool forPreview,
         bool includeSecuredItems,
         string channelName,
-        int depth,
+        int depth = 0,
         string? languageName = null)
     {
         Action<ContentTypesQueryParameters> contentTypesQueryParameters =
@@ -162,7 +162,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     /// <inheritdoc />
     public async Task<IEnumerable<T>> RetrieveWebPageChildrenByPath<T>(
         string path,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
         where T : IWebPageFieldsSource, new()
@@ -178,7 +178,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
         string referenceFieldName,
         IEnumerable<int> referenceIds,
         bool includeSecuredItems,
-        int depth,
+        int depth = 0,
         string? languageName = null)
         where T : IWebPageFieldsSource, new()
      => await RetrieveWebPageChildrenByPath<T>(
@@ -191,7 +191,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     /// <inheritdoc />
     public async Task<T?> RetrieveContentItemByGuid<T>(
         Guid contentItemGuid,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
         where T : IContentItemFieldsSource, new()
@@ -215,7 +215,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     public async Task<IContentItemFieldsSource?> RetrieveContentItemByGuid(
         Guid contentItemGuid,
         IEnumerable<string> contentTypeNames,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
     {
@@ -244,7 +244,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
         Guid smartFolderGuid,
         OrderByOption orderBy,
         int topN,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
         where T : IContentItemFieldsSource, new()
@@ -299,7 +299,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     public async Task<IEnumerable<T>> RetrieveContentItemsBySchemas<T>(
         IEnumerable<string> schemaNames,
         Action<RetrieveContentOfReusableSchemasQueryParameters> additionalQueryConfiguration,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         bool includeContentTypeFields = true,
         string? languageName = null)
@@ -327,7 +327,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
         string referenceFieldName,
         IEnumerable<int> referenceIds,
         bool includeSecuredItems,
-        int depth,
+        int depth = 0,
         bool includeContentTypeFields = true,
         string? languageName = null)
     {
@@ -383,7 +383,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     //      configureModel: null);
     public async Task<IWebPageFieldsSource?> RetrieveWebPageByContentItemGuid(
         Guid pageContentItemGuid,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
     {
@@ -402,7 +402,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     public async Task<IWebPageFieldsSource?> RetrieveWebPageByContentItemGuid(
         Guid pageContentItemGuid,
         IEnumerable<string> contentTypeNames,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
     {
@@ -478,7 +478,7 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     /// see comment at Task<IWebPageFieldsSource?> RetrieveWebPageByContentItemGuid
     public async Task<IWebPageFieldsSource?> RetrieveWebPageById(
         int webPageItemId,
-        int depth,
+        int depth = 0,
         bool includeSecuredItems = true,
         string? languageName = null)
     {

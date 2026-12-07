@@ -48,8 +48,7 @@ public class CallToActionWidgetViewComponent : ViewComponent
             var selectedId = properties.ContentItem?.Select(i => i.Identifier).ToList().FirstOrDefault();
             var selectedItem = selectedId != null
                 ? await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(
-                    selectedId.Value,
-                    depth: 0)
+                    selectedId.Value)
                 : null;
 
             if (selectedItem != null)

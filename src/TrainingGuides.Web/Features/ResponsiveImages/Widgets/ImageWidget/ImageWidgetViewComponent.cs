@@ -40,7 +40,7 @@ public class ImageWidgetViewComponent(
         var assetGuid = properties.Image.Select(item => item.Identifier).FirstOrDefault();
         var asset = assetGuid == Guid.Empty
             ? null
-            : await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(assetGuid, depth: 0);
+            : await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(assetGuid);
 
         bool isFixed = string.Equals(properties.SizeMode, ImageWidgetProperties.FIXED,
             StringComparison.OrdinalIgnoreCase);

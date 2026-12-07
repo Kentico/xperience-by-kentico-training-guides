@@ -57,8 +57,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
                 IProductSchema.REUSABLE_FIELD_SCHEMA_NAME,
                 nameof(IProductParentSchema.ProductParentSchemaVariants),
                 [variantItem.SystemFields.ContentItemID],
-                true,
-                depth: 0);
+                true);
 
         if (parents.Count() > 1)
         {
@@ -601,7 +600,6 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
         var items = await contentItemRetrieverService.RetrieveContentItemsBySchemas<IProductSchema>(
             schemaNames: [IProductSchema.REUSABLE_FIELD_SCHEMA_NAME, IMaterialSchema.REUSABLE_FIELD_SCHEMA_NAME, IColorPatternSchema.REUSABLE_FIELD_SCHEMA_NAME],
             additionalQueryConfiguration: query => filterFunc(query),
-            depth: 0,
             includeSecuredItems: includeSecuredItems,
             includeContentTypeFields: false
         );
@@ -628,7 +626,6 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
                 additionalQueryConfiguration: query => query
                     .LinkingSchemaField(nameof(IProductParentSchema.ProductParentSchemaVariants), filteredIds)
                     .Columns(nameof(ContentItemFields.ContentItemID)),
-                depth: 0,
                 includeSecuredItems: includeSecuredItems,
                 includeContentTypeFields: false);
 

@@ -97,7 +97,7 @@ public class ContentPromotionService(
 
         return imageGuid == Guid.Empty
             ? null
-            : GetImage(await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(imageGuid, depth: 0));
+            : GetImage(await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(imageGuid));
     }
 
     public async Task<LinkViewModel?> ResolveLink(
