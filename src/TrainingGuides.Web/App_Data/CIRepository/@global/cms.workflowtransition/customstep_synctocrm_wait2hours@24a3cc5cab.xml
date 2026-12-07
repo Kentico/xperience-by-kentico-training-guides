@@ -2,7 +2,7 @@
 <cms.workflowtransition>
   <Parent>
     <CodeName>Wait2Hours</CodeName>
-    <GUID>31fafb26-c5d8-4424-9132-69fa57529e7e</GUID>
+    <GUID>a173a9aa-c935-4bc6-846c-1549c0f83add</GUID>
     <ObjectType>ma.automationstep</ObjectType>
     <Parent>
       <CodeName>CustomStep_SyncToCRM</CodeName>
@@ -11,10 +11,10 @@
     </Parent>
   </Parent>
   <Bindings>
-    <Binding id="ma.automationstep_Finish_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_Finish_ma.automationprocess_CustomStep_SyncToCRM">
+    <Binding id="ma.automationstep_CRMSync_retry_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_CRMSync_retry_ma.automationprocess_CustomStep_SyncToCRM">
       <TransitionEndStepID>
-        <CodeName>Finish</CodeName>
-        <GUID>c7ffef57-403f-4ee5-bdb6-26b6d2368b74</GUID>
+        <CodeName>CRMSync_retry</CodeName>
+        <GUID>66910291-0f4c-4bf7-9019-5c22df9c4f3c</GUID>
         <ObjectType>ma.automationstep</ObjectType>
         <Parent>
           <CodeName>CustomStep_SyncToCRM</CodeName>
@@ -22,7 +22,7 @@
           <ObjectType>ma.automationprocess</ObjectType>
         </Parent>
       </TransitionEndStepID>
-      <TransitionSourcePointGUID>1c7c4c34-c2aa-4f25-a331-90a396465c98</TransitionSourcePointGUID>
+      <TransitionSourcePointGUID>d8af80cf-6be8-43f9-8442-902af767adc3</TransitionSourcePointGUID>
       <TransitionType>1</TransitionType>
       <TransitionWorkflowID>
         <CodeName>CustomStep_SyncToCRM</CodeName>

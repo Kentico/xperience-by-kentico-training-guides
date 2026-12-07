@@ -44,7 +44,7 @@ public class ContactFieldCatalog(IProgressiveCache progressiveCache, ILocalizati
     /// </summary>
     private static readonly HashSet<string> excludedFields = new(StringComparer.OrdinalIgnoreCase)
     {
-        // Custom fields added to the training guides that should not be mapped again to the CRM record
+        // Custom fields added to the training guides that should not be mapped to the CRM record
         "TrainingGuidesContactishIdentifier",
         "TrainingGuidesContactishLastSynced",
         "TrainingGuidesContactishLastUpdated",

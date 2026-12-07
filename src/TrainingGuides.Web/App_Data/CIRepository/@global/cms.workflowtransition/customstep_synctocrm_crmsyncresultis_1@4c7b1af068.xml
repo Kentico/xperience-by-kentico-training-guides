@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <cms.workflowtransition>
   <Parent>
-    <CodeName>SyncedToCRM</CodeName>
-    <GUID>689ea346-0dfa-4bb0-9b60-36ad275a9bf5</GUID>
+    <CodeName>CRMSyncResultIs_1</CodeName>
+    <GUID>568d6a89-2780-42c7-9498-b38b0d2f7cee</GUID>
     <ObjectType>ma.automationstep</ObjectType>
     <Parent>
       <CodeName>CustomStep_SyncToCRM</CodeName>
@@ -11,10 +11,10 @@
     </Parent>
   </Parent>
   <Bindings>
-    <Binding id="ma.automationstep_Finish_1_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_Finish_1_ma.automationprocess_CustomStep_SyncToCRM">
+    <Binding id="ma.automationstep_Finished_SkippedOnPurposed_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_Finished_SkippedOnPurposed_ma.automationprocess_CustomStep_SyncToCRM">
       <TransitionEndStepID>
-        <CodeName>Finish_1</CodeName>
-        <GUID>c7bf5e6c-77d3-4a08-a0e7-be411010e91c</GUID>
+        <CodeName>Finished_SkippedOnPurposed</CodeName>
+        <GUID>ecee0c21-20fd-49ae-847f-ea71a9879107</GUID>
         <ObjectType>ma.automationstep</ObjectType>
         <Parent>
           <CodeName>CustomStep_SyncToCRM</CodeName>
@@ -22,7 +22,7 @@
           <ObjectType>ma.automationprocess</ObjectType>
         </Parent>
       </TransitionEndStepID>
-      <TransitionSourcePointGUID>ede22fbe-d6fc-4877-986d-8c4e42ec833f</TransitionSourcePointGUID>
+      <TransitionSourcePointGUID>a82e93ba-ef05-4432-8864-10958d8e861a</TransitionSourcePointGUID>
       <TransitionType>1</TransitionType>
       <TransitionWorkflowID>
         <CodeName>CustomStep_SyncToCRM</CodeName>
@@ -30,10 +30,10 @@
         <ObjectType>ma.automationprocess</ObjectType>
       </TransitionWorkflowID>
     </Binding>
-    <Binding id="ma.automationstep_SyncToDynamics365_1_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_SyncToDynamics365_1_ma.automationprocess_CustomStep_SyncToCRM">
+    <Binding id="ma.automationstep_Wait2Hours_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_Wait2Hours_ma.automationprocess_CustomStep_SyncToCRM">
       <TransitionEndStepID>
-        <CodeName>SyncToDynamics365_1</CodeName>
-        <GUID>20f84fe2-b1ce-4158-83e7-1b57ffb95b1a</GUID>
+        <CodeName>Wait2Hours</CodeName>
+        <GUID>a173a9aa-c935-4bc6-846c-1549c0f83add</GUID>
         <ObjectType>ma.automationstep</ObjectType>
         <Parent>
           <CodeName>CustomStep_SyncToCRM</CodeName>
@@ -41,7 +41,7 @@
           <ObjectType>ma.automationprocess</ObjectType>
         </Parent>
       </TransitionEndStepID>
-      <TransitionSourcePointGUID>6cdefde1-001e-4d9c-84cf-2ef0e5acdce6</TransitionSourcePointGUID>
+      <TransitionSourcePointGUID>7d70b0e2-399d-4803-b01b-8c1cdbffb3ae</TransitionSourcePointGUID>
       <TransitionType>1</TransitionType>
       <TransitionWorkflowID>
         <CodeName>CustomStep_SyncToCRM</CodeName>

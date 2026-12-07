@@ -4,10 +4,10 @@
   <StepDefinition>
     <Step xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
       <TimeoutEnabled>true</TimeoutEnabled>
-      <TimeoutInterval>hour;1/1/0001 12:00:00 AM;2;00:00:00;00:00:00</TimeoutInterval>
+      <TimeoutInterval>minute;1/1/0001 12:00:00 AM;1;00:00:00;00:00:00</TimeoutInterval>
       <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
       <SourcePoints>
-        <SourcePoint Guid="1c7c4c34-c2aa-4f25-a331-90a396465c98">
+        <SourcePoint Guid="d8af80cf-6be8-43f9-8442-902af767adc3">
           <Label>workflowsourcepoint.standard</Label>
           <Type>0</Type>
           <StepRolesSecurity>0</StepRolesSecurity>
@@ -21,7 +21,7 @@
     </Step>
   </StepDefinition>
   <StepDisplayName>Wait 2 hours</StepDisplayName>
-  <StepGUID>31fafb26-c5d8-4424-9132-69fa57529e7e</StepGUID>
+  <StepGUID>a173a9aa-c935-4bc6-846c-1549c0f83add</StepGUID>
   <StepName>Wait2Hours</StepName>
   <StepRolesSecurity>0</StepRolesSecurity>
   <StepType>10</StepType>

@@ -11,10 +11,10 @@
     </Parent>
   </Parent>
   <Bindings>
-    <Binding id="ma.automationstep_SyncedToCRM_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_SyncedToCRM_ma.automationprocess_CustomStep_SyncToCRM">
+    <Binding id="ma.automationstep_CRMSyncResultIs_ma.automationprocess_CustomStep_SyncToCRM-ma.automationstep_CRMSyncResultIs_ma.automationprocess_CustomStep_SyncToCRM">
       <TransitionEndStepID>
-        <CodeName>SyncedToCRM</CodeName>
-        <GUID>689ea346-0dfa-4bb0-9b60-36ad275a9bf5</GUID>
+        <CodeName>CRMSyncResultIs</CodeName>
+        <GUID>2244795b-fe94-418c-a4ee-376ed4e87dc5</GUID>
         <ObjectType>ma.automationstep</ObjectType>
         <Parent>
           <CodeName>CustomStep_SyncToCRM</CodeName>

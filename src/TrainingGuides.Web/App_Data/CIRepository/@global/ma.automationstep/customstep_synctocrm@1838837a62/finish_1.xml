@@ -6,7 +6,7 @@
       <TimeoutEnabled>false</TimeoutEnabled>
       <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
       <SourcePoints />
-      <DefinitionPoint Guid="94186a1d-839f-4c07-b965-51c65c08a9e4">
+      <DefinitionPoint Guid="af13f3e9-2c28-492b-b375-554044f00cfe">
         <Label>workflowsourcepoint.standard</Label>
         <Type>0</Type>
         <StepRolesSecurity>0</StepRolesSecurity>
@@ -19,7 +19,7 @@
     </Step>
   </StepDefinition>
   <StepDisplayName>Finish</StepDisplayName>
-  <StepGUID>c7bf5e6c-77d3-4a08-a0e7-be411010e91c</StepGUID>
+  <StepGUID>a5e18145-722f-4cee-9166-1b1e8864bce4</StepGUID>
   <StepName>Finish_1</StepName>
   <StepRolesSecurity>0</StepRolesSecurity>
   <StepType>99</StepType>
