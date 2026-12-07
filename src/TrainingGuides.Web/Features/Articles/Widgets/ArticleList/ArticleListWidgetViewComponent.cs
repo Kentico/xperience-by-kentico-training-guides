@@ -50,7 +50,7 @@ public class ArticleListWidgetViewComponent(
         var selectedPageGuid = parentPageSelection.Identifier;
 
         var selectedPage = selectedPageGuid != Guid.Empty
-            ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid(selectedPageGuid)
+            ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid(selectedPageGuid, depth: 0)
             : null;
 
         string selectedPagePath = selectedPage?.SystemFields.WebPageItemTreePath ?? string.Empty;
@@ -64,7 +64,7 @@ public class ArticleListWidgetViewComponent(
         {
             return await contentItemRetrieverService.RetrieveWebPageChildrenByPath<ArticlePage>(
                 selectedPagePath,
-                3,
+                2,
                 includeSecuredItems);
         }
         else
@@ -84,7 +84,7 @@ public class ArticleListWidgetViewComponent(
                 nameof(ArticlePage.ArticlePageArticleContent),
                 taggedArticleIds,
                 includeSecuredItems,
-                3);
+                2);
         }
     }
 

@@ -58,7 +58,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
                 nameof(IProductParentSchema.ProductParentSchemaVariants),
                 [variantItem.SystemFields.ContentItemID],
                 true,
-                depth: 4);
+                depth: 0);
 
         if (parents.Count() > 1)
         {
@@ -446,7 +446,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
     /// <inheritdoc/>
     public async Task<ProductPage?> GetCurrentProductPage() =>
         await contentItemRetrieverService.RetrieveCurrentPage<ProductPage>(
-            depth: 4,
+            depth: 3,
             includeSecuredItems: true);
 
     /// <inheritdoc/>
@@ -459,7 +459,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
 
         return await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ProductPage>(
             contentItemGuid,
-            depth: 4,
+            depth: 3,
             includeSecuredItems: true);
     }
 
@@ -557,7 +557,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
 
             return await contentItemRetrieverService.RetrieveWebPageChildrenByPath<ProductPage>(
                 path: parentPagePath,
-                depth: 3,
+                depth: 2,
                 includeSecuredItems: includeSecuredItems,
                 additionalQueryConfiguration: query => query
                     .Linking(nameof(ProductPage.ProductPageProducts), allProductIds));
@@ -565,7 +565,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
 
         return await contentItemRetrieverService.RetrieveWebPageChildrenByPath<ProductPage>(
             path: parentPagePath,
-            depth: 3,
+            depth: 2,
             includeSecuredItems: includeSecuredItems);
     }
 
@@ -628,7 +628,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
                 additionalQueryConfiguration: query => query
                     .LinkingSchemaField(nameof(IProductParentSchema.ProductParentSchemaVariants), filteredIds)
                     .Columns(nameof(ContentItemFields.ContentItemID)),
-                depth: 3,
+                depth: 0,
                 includeSecuredItems: includeSecuredItems,
                 includeContentTypeFields: false);
 

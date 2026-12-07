@@ -35,7 +35,8 @@ public class PageLikeController : Controller
             return Content(BAD_PAGE_DATA_MESSAGE);
 
         var webPage = await contentItemRetrieverService.RetrieveWebPageById(
-            webPageItemID);
+            webPageItemID,
+            depth: 0);
 
         if (webPage is null)
             return Content(BAD_PAGE_DATA_MESSAGE);
