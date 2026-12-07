@@ -42,7 +42,8 @@ public class PageLikeWidgetViewComponent : ViewComponent
         var currentContact = ContactManagementContext.GetCurrentContact(false);
 
         var webPage = await contentItemRetrieverService.RetrieveWebPageById(
-            properties.Page.WebPageItemID);
+            properties.Page.WebPageItemID,
+            depth: 0);
 
         var likesOfThisPage = currentContact != null
             ? await activityInfoProvider.Get()

@@ -64,7 +64,8 @@ public class ContentItemRetrieverServiceTests
 
         await contentItemRetrieverService.RetrieveContentItemsBySchemas<IContentItemFieldsSource>(
             ["SomeSchema"],
-            query => { });
+            query => { },
+            depth: 0);
 
         var capturedParameters = getCapturedParameters();
         Assert.NotNull(capturedParameters);
@@ -79,6 +80,7 @@ public class ContentItemRetrieverServiceTests
         await contentItemRetrieverService.RetrieveContentItemsBySchemas<IContentItemFieldsSource>(
             ["SomeSchema"],
             query => { },
+            depth: 0,
             includeContentTypeFields: false);
 
         var capturedParameters = getCapturedParameters();

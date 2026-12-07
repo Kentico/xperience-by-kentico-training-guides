@@ -62,7 +62,7 @@ public class ServiceComparatorWidgetViewComponent(
     {
         var servicePage = await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ServicePage>(
                             guid,
-                            4);
+                            2);
 
         if (servicePage == null)
         {

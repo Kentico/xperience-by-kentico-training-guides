@@ -22,7 +22,7 @@ public class LandingPageController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var landingPage = await contentItemRetriever.RetrieveCurrentPage<LandingPage>();
+        var landingPage = await contentItemRetriever.RetrieveCurrentPage<LandingPage>(1);
 
         var model = LandingPageViewModel.GetViewModel(landingPage);
 

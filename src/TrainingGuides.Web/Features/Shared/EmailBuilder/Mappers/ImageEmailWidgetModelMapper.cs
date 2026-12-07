@@ -23,6 +23,7 @@ public class ImageEmailWidgetModelMapper : IComponentModelMapper<ImageWidgetMode
 
         var asset = await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(
                 itemGuid,
+                depth: 0,
                 languageName: languageName);
 
         if (asset is null)

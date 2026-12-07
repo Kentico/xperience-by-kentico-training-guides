@@ -19,7 +19,7 @@ public class TrainingGuidesProductDataRetriever<TProductIdentifier, TProductData
             [IProductPriceSchema.REUSABLE_FIELD_SCHEMA_NAME],
             query => query.Where(where => where
                 .WhereIn(nameof(ContentItemFields.ContentItemID), productIdentifiers.Select(x => x.Identifier))),
-            depth: 2,
+            depth: 0,
             includeSecuredItems: true,
             languageName: languageName);
 

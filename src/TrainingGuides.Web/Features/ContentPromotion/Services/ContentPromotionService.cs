@@ -20,7 +20,8 @@ public class ContentPromotionService(
     IProductService productService)
     : IContentPromotionService
 {
-    private const int LINKED_ITEMS_DEPTH = 3;
+    private const int PAGE_LINKED_ITEMS_DEPTH = 3;
+    private const int CONTENT_ITEM_LINKED_ITEMS_DEPTH = 2;
 
     public async Task<PromotedItemResult> ResolvePromotedItem(ContentPromotionWidgetProperties properties)
     {
@@ -43,9 +44,9 @@ public class ContentPromotionService(
         // Naming the selector's content types is what makes their type-specific fields available.
         object? item = fromContentHub
             ? await contentItemRetrieverService.RetrieveContentItemByGuid(
-                selectedGuid, ContentPromotionContentTypes.CONTENT_ITEMS, LINKED_ITEMS_DEPTH)
+                selectedGuid, ContentPromotionContentTypes.CONTENT_ITEMS, CONTENT_ITEM_LINKED_ITEMS_DEPTH)
             : await contentItemRetrieverService.RetrieveWebPageByContentItemGuid(
-                selectedGuid, ContentPromotionContentTypes.PAGES, LINKED_ITEMS_DEPTH);
+                selectedGuid, ContentPromotionContentTypes.PAGES, PAGE_LINKED_ITEMS_DEPTH);
 
         if (item is null)
         {
@@ -96,7 +97,7 @@ public class ContentPromotionService(
 
         return imageGuid == Guid.Empty
             ? null
-            : GetImage(await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(imageGuid));
+            : GetImage(await contentItemRetrieverService.RetrieveContentItemByGuid<Asset>(imageGuid, depth: 0));
     }
 
     public async Task<LinkViewModel?> ResolveLink(
