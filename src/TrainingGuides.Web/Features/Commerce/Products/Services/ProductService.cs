@@ -55,8 +55,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
                 IProductSchema.REUSABLE_FIELD_SCHEMA_NAME,
                 nameof(IProductParentSchema.ProductParentSchemaVariants),
                 [variantItem.SystemFields.ContentItemID],
-                true,
-                depth: 0);
+                true);
 
         if (parents.Count() > 1)
         {
