@@ -1,63 +1,60 @@
-# Sync to Dynamics 365: custom automation step
+# CRM sync after a form submission
 
-A custom automation **action** that sends a contact to Microsoft Dynamics 365 as a lead or contact, and a
-custom **condition** that branches on how the sync went. The CRM is **simulated**: no request leaves the
-application. Everything else (consent check, mapping, duplicate handling, outcome recording, branching)
-is real and is the part to learn from.
+When a visitor submits the *Content preference* form, the built-in **Form** trigger can start an automation process for that contact. In Automation Builder, a marketer adds **Sync to Dynamics 365** to prepare a lead or contact for sales. A separate condition, **CRM sync result is**, lets the marketer choose what happens next.
+
+You can run the sample without a Dynamics account. The action reads Xperience data and records the outcome in Xperience, but its `ICrmClient` implementation simulates the CRM write. To connect a live CRM, you replace the client rather than rewriting the automation process.
 
 - Code: `src/TrainingGuides.Admin/Automation/CrmSync/`
 - Xperience version: 31.9.1
 - Demo process (CI repository): *Custom step: Sync to CRM*, disabled by default
 - Tests: `src/TrainingGuides.Admin.Tests/Automation/CrmSync/`
 
-Read this document before you change the step, copy it into another project, or replace the simulated
-client with a real one. Class-level detail lives in the XML comments of each file.
-
 ## How the action works
 
-`SyncContactToDynamicsAction.Execute` runs five phases in order:
+Marketers see one sync step. Its properties describe what they want to send: a lead or a contact, which details to include, and what to do with a duplicate. At runtime, `SyncContactToDynamicsAction.Execute` applies those choices to the contact and the submission that triggered this particular run.
 
 | Phase | Class | What it does |
 |---|---|---|
-| Guard | `SyncContactToDynamicsAction` | Ends with `Skipped` when sync is disabled, the contact has no e-mail address, or consent is required and missing. |
-| Gather | `CrmSyncSubjectGatherer` | Reads the consent, the form submission that started the process, the selected contact fields, and the activity summary. Read-only. |
-| Build | `DynamicsRecordBuilder` | Pure function: `CrmSyncSubject` + step properties → `DynamicsRecord` (attribute names from `DynamicsSchema` in `DynamicsRecord.cs`). |
-| Send | `ICrmClient` → `SimulatedDynamicsCrmClient` | Upserts the record. A `CrmClientException` becomes the `Failed` outcome; any other exception is a bug and propagates. |
-| Record | `SyncContactToDynamicsAction.Record` | Writes the outcome to every store (see below). Runs on every exit path, including the guard's. |
+| Guard | `SyncContactToDynamicsAction` | Checks whether sync is enabled, the contact has an email address, and any required marketing consent is present. If a check fails, the action goes straight to Record with `Skipped`; it never calls the client. |
+| Gather | `CrmSyncSubjectGatherer` | Uses the trigger's form and submission IDs to find the original inquiry, even if the visitor has submitted another form since. It gathers the contact values, form answers, and activity summary the step needs. |
+| Build | `DynamicsRecordBuilder` | Maps those values and the marketer's settings to a `DynamicsRecord`. To change which Dynamics attribute receives a value, start here. The builder doesn't query Xperience or call the CRM. |
+| Send | `ICrmClient` | Receives the record, match keys, and duplicate policy. `SimulatedDynamicsCrmClient` simulates creating, updating, or leaving a matching record alone. The action turns an expected `CrmClientException` into `Failed`; unexpected exceptions propagate. |
+| Record | `SyncContactToDynamicsAction.Record` | Saves the outcome for the next step, including deliberate skips. It also updates the available sync fields on the contact and optionally logs a timeline activity. |
 
 Before sending, the action logs the payload through `DynamicsPayloadRedactor`, which keeps attribute
 names, option set codes and value lengths, and replaces personal values with a marker.
 
-## The outcome contract
+## How the process decides whether to retry
 
-The action produces one of four results (`CrmSyncResults`): `Created`, `Updated`, `Skipped` (a decision
-the step made; retrying won't change it) and `Failed` (the CRM refused; worth a retry).
+The action does the work; the condition reads what happened. **The sync** selects the outcome to test. `Created` and `Updated` both count as reaching Dynamics. `Skipped` means the step deliberately made no write, for example because required consent was missing. `Failed` means the CRM call failed. A false answer to “Did the sync reach Dynamics?” does **not** by itself justify a retry.
 
-`Record` writes the result to:
+**Judge by** selects which attempt the condition checks:
+
+- **The last sync step in this process** (default) checks this process instance. If no sync step has run here, the condition returns false without falling back to contact history. Use this source and test for `Failed` to retry a failed call without retrying a deliberate skip.
+- **The contact's record right now** checks the latest sync status stored on the contact, which another process may have written. It does not query Dynamics.
+
+> For example, yesterday's inquiry may have created a lead and today's attempt may have failed. The contact still has yesterday's CRM record ID. That ID identifies the lead; it doesn't tell you whether today's update succeeded.
+
+### Where to inspect an outcome
 
 | Store | Content | Scope |
 |---|---|---|
 | Process data, `CrmSyncResultData` | Result, record ID, record type, attempt time (UTC), reason | This process instance; the latest sync step overwrites earlier ones |
 | Contact field `TrainingGuidesContactCrmSyncStatus` | Result, on every attempt | The contact, across all processes |
 | Contact fields `TrainingGuidesContactCrmRecordId`, `TrainingGuidesContactCrmSyncedOn` | Record ID, time (server local) | Written on success only, so a failed attempt keeps the pointer to the existing CRM record |
-| Activity `crm-sync` | Result as the activity title and value | Only when *Record this sync in the contact's activity log* is on |
-| Event log | Information on success, warning with the reason otherwise | – |
+| Activity `crm-sync` | Timeline entry describing the outcome | When activity logging is on and the contact has a previous activity with a channel |
+| Event log | Redacted payload before a send; diagnostic details for CRM errors | Use for troubleshooting, not for branching |
 
-The **CRM sync result is** condition (`CrmSyncResultCondition`) reads one store, picked by *Judge by*:
+## Run the sample
 
-- **The last sync step in this process** (default): reads the process data. Use it for a retry branch.
-  When no sync step has run in this process yet, it logs a warning and returns false.
-- **The contact's record right now**: reads `TrainingGuidesContactCrmSyncStatus`. Use it to ask whether
-  the person is in the CRM at all, however they got there.
+1. Restore the Continuous Integration repository for `TrainingGuides.Web`. In **Automation**, enable *Custom step: Sync to CRM*.
+2. On the live site, submit the *Content preference* form with an email address and agree to `TrainingGuides.CrmConsent`.
+3. Check the contact's CRM status for the outcome. If the step logged an activity, you'll also see `crm-sync` on the contact's timeline. To inspect what the client received, look for the redacted payload in the event log.
+4. To exercise the retry branch, set `Simulation:FailureRatePercent` to `100` in the [environment settings](#environment-settings), restart the application, and submit again. Both the initial call and its retry will fail at this setting. Restore the previous value and restart after the test.
 
-*The sync* picks the result to test: *Reached Dynamics* (`Created` or `Updated`) or one exact result.
-Everything else, including "no result", takes the false branch, and so does a condition that throws or
-times out. With *Reached Dynamics*, false means "retry", which is the safe default.
+## What to bring into another project
 
-## Setup
-
-In this repository, a continuous integration restore of `TrainingGuides.Web` creates all the data
-below. When you copy the step into another project, create it yourself:
+Registering the action makes it available in Automation Builder. It doesn't create the contact fields, activity type, or form that the sample uses. When adapting the step, check the following alongside the C# code:
 
 | Object | Where | Details |
 |---|---|---|
@@ -72,11 +69,9 @@ below. When you copy the step into another project, create it yourself:
 Give every custom contact field a caption: the *Include contact fields* selector and the CRM record show
 the caption, and fall back to the column name without one.
 
-### Configuration
+### Environment settings
 
-`TrainingGuides:CrmSyncAutomation` in `src/TrainingGuides.Web/appsettings.json`.
-`CrmSyncAutomationOptionsValidator` checks it on startup, so an invalid value stops the application with
-a message naming the key.
+Step properties apply to one action on the marketer's canvas. Environment settings apply to every sync action in the application. Set them under `TrainingGuides:CrmSyncAutomation` in `src/TrainingGuides.Web/appsettings.json`. At startup, `CrmSyncAutomationOptionsValidator` checks the consent code name and simulation settings and reports invalid values by key.
 
 | Key | Purpose |
 |---|---|
@@ -90,19 +85,7 @@ a message naming the key.
 
 The section holds no credentials. A real client reads them from user secrets or a key vault.
 
-## Try it
-
-1. Restore the CI repository, then enable the process *Custom step: Sync to CRM* in *Automation*.
-2. Submit the *Content preference* form (the process's Form submission trigger) on the live site as a
-   visitor who agrees to `TrainingGuides.CrmConsent`.
-3. Check the outcome:
-   - the contact's *CRM* fields
-   - the `crm-sync` activity on the contact's timeline
-   - the redacted payload entry in the event log
-4. Set `Simulation:FailureRatePercent` to `100`, restart, and submit again to follow the failure and
-   retry branch. Set it back to `0` afterwards.
-
-## Changing the step
+## Where to make a change
 
 | Goal | Change |
 |---|---|
@@ -110,12 +93,11 @@ The section holds no credentials. A real client reads them from user secrets or 
 | Map a value to its own Dynamics attribute | Add the attribute to `DynamicsSchema`, set it in `DynamicsRecordBuilder.Build`, add it to the redactor's personal attributes when it identifies a person, and exclude the source field in `ContactFieldCatalog`. |
 | Add a step setting | Add a property to `SyncContactToDynamicsActionProperties` with a default value, read it in the builder or the action. |
 | Add a result | Add a constant to `CrmSyncResults`, produce it in the action or client, add an option to `CrmSyncResultConditionProperties.Result`. |
-| Connect a real Dynamics 365 | See [Going to production](#going-to-production). |
+| Connect a live CRM | Replace the simulated client; see [Connect a live CRM](#connect-a-live-crm). |
 
 Keep these properties of the design when you change it:
 
-- **Every exit path calls `Record`.** The condition reads what `Record` wrote; an exit that skips it looks like
-  "no sync ran".
+- **Record each expected outcome, including a skip.** Otherwise the condition has no result for this attempt and may read an earlier result if another sync step already ran in this process.
 - **The builder stays pure.** It takes `CrmSyncSubject` and the properties and returns a record. Queries go
   in `CrmSyncSubjectGatherer`. This is what lets `DynamicsRecordBuilderTests` run without Xperience.
 - **Process data holds outcomes, never personal data.** It is stored as JSON for the life of the process
@@ -128,15 +110,17 @@ Keep these properties of the design when you change it:
 Run `dotnet test src/TrainingGuides.Admin.Tests` after a change. The tests cover the builder, the redactor,
 contact value formatting and the contact field selector.
 
-## Going to production
+## Connect a live CRM
 
-Replace the `ICrmClient` registration with a client that calls the Dataverse Web API. The client must:
+Implement `ICrmClient` and register your implementation in place of `SimulatedDynamicsCrmClient`. For Dynamics 365, the client can call the Dataverse Web API. For another CRM, translate the sample's record fields and match keys to the target system. Keep the same outcome values so the marketer's condition still works. Your client must:
 
 - authenticate with credentials from user secrets or a key vault
 - map the CRM's duplicate detection to `CrmSyncRequest.MatchKeys` and `DuplicateHandling`
 - throw `CrmClientException` for failures a retry can fix (timeouts, throttling with HTTP 429, 5xx), so the
   process can branch on `Failed`
 - respect a timeout budget, because automation steps run in a background queue
+
+If a request times out, the remote system may already have written the record. When retrying is appropriate, match and update the existing record rather than unconditionally creating another.
 
 Check the official Kentico CRM integration packages first; they may already cover your case. The Dataverse
 tables also need the custom `tg_*` columns listed in `DynamicsSchema`.
