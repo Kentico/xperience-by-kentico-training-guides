@@ -64,7 +64,7 @@ public class ArticleListWidgetViewComponent : ViewComponent
 
         return await contentItemRetrieverService.RetrieveWebPageChildrenByPath<ArticlePage>(
             selectedPagePath,
-            3);
+            2);
     }
 
     private List<ArticlePageViewModel> GetArticlePageViewModels(IEnumerable<ArticlePage?>? articlePages)

@@ -55,8 +55,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
                 IProductSchema.REUSABLE_FIELD_SCHEMA_NAME,
                 nameof(IProductParentSchema.ProductParentSchemaVariants),
                 [variantItem.SystemFields.ContentItemID],
-                true,
-                depth: 4);
+                true);
 
         if (parents.Count() > 1)
         {
@@ -353,7 +352,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
     /// <inheritdoc/>
     public async Task<ProductPage?> GetCurrentProductPage() =>
         await contentItemRetrieverService.RetrieveCurrentPage<ProductPage>(
-            depth: 4);
+            depth: 3);
     //      includeSecuredItems: true);
 
     /// <inheritdoc/>
@@ -366,7 +365,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
 
         return await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ProductPage>(
             contentItemGuid,
-            depth: 4);
+            depth: 3);
         //  includeSecuredItems: true);
     }
 
@@ -385,7 +384,7 @@ public class ProductService(IContentItemRetrieverService contentItemRetrieverSer
 
         return await contentItemRetrieverService.RetrieveWebPageChildrenByPath<ProductPage>(
             path: parentPagePath,
-            depth: 3);
+            depth: 2);
         //  includeSecuredItems: includeSecuredItems);
     }
 
