@@ -435,7 +435,6 @@ internal class ProductPageWrapperService
                 customContentQueryParameters: customContentQueryParameters,
                 forPreview: true,
                 includeSecuredItems: true,
-                depth: 0,
                 languageName: languageName,
                 channelName: CHANNEL_NAME);
     }
@@ -464,7 +463,6 @@ internal class ProductPageWrapperService
                     .TopN(1),
                 forPreview: true,
                 includeSecuredItems: true,
-                depth: 0,
                 languageName: null,
                 channelName: CHANNEL_NAME);
 

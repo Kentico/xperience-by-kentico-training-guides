@@ -35,7 +35,7 @@ public class FeaturedArticleWidgetViewComponent : ViewComponent
         var articlePage = guid.HasValue && guid.Value != Guid.Empty
             ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ArticlePage>(
                 guid.Value,
-                3)
+                2)
             : null;
 
         var model = articlePage != null
