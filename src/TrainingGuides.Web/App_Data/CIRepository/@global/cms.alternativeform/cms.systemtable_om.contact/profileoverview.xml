@@ -159,6 +159,10 @@
       <field column="TrainingGuidesContactishSegmentIdentifiers" guid="2d394b9e-49a2-45e9-b8b2-fbbd0f78ab1a" enabled="" order="37" />
       <field column="TrainingGuidesContactishLastSynced" guid="e5b14458-dcab-42a1-9e2c-3b1b0db192ae" enabled="" order="38" />
       <field column="TrainingGuidesContactishLastUpdated" guid="86c90422-7136-47c9-8785-dfe187617dae" enabled="" order="39" />
+      <field column="TrainingGuidesContactCrmSyncStatus" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" enabled="" order="40" />
+      <field column="TrainingGuidesContactCrmRecordId" guid="76364429-512d-453b-822f-bb33e71b7f0f" enabled="" order="41" />
+      <field column="TrainingGuidesContactCrmSyncedOn" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" enabled="" order="42" />
+      <field column="TrainingGuidesContactInterest" guid="62e6baf0-7d59-46f0-b8a7-6677eb38fe84" enabled="" order="43" />
     </form>
   </FormDefinition>
   <FormDisplayName>Profile overview - personal details</FormDisplayName>

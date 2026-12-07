@@ -12,7 +12,7 @@
   </ContentItemCommonDataContentLanguageID>
   <ContentItemCommonDataGUID>bae62ea1-c2f8-43c6-852f-680cb2645724</ContentItemCommonDataGUID>
   <ContentItemCommonDataIsLatest>True</ContentItemCommonDataIsLatest>
-  <ContentItemCommonDataLastPublishedWhen>2024-08-29 17:25:10Z</ContentItemCommonDataLastPublishedWhen>
+  <ContentItemCommonDataLastPublishedWhen>2026-12-03 10:43:27Z</ContentItemCommonDataLastPublishedWhen>
   <ContentItemCommonDataVersionStatus>2</ContentItemCommonDataVersionStatus>
   <ContentItemCommonDataVisualBuilderTemplateConfiguration>
 <![CDATA[
@@ -75,7 +75,7 @@
   <ContentItemReferences>
     <cms.contentitemreference>
       <ContentItemReferenceGroupGUID>133d8674-12ff-40b6-b552-560e01989c56</ContentItemReferenceGroupGUID>
-      <ContentItemReferenceGUID>73bdf73a-01d8-4bde-bc3e-22537ac4f5ef</ContentItemReferenceGUID>
+      <ContentItemReferenceGUID>6b85afcd-3b16-44f7-9d37-0a020d99c04b</ContentItemReferenceGUID>
       <ContentItemReferenceSourceCommonDataID>
         <GUID>bae62ea1-c2f8-43c6-852f-680cb2645724</GUID>
         <ObjectType>cms.contentitemcommondata</ObjectType>

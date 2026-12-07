@@ -186,6 +186,46 @@
           <controlname>Kentico.Administration.TextWithLabel</controlname>
         </settings>
       </field>
+      <field column="TrainingGuidesContactCrmSyncStatus" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" visible="true" enabled="" order="43">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>CRM sync status</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactCrmRecordId" guid="76364429-512d-453b-822f-bb33e71b7f0f" visible="true" enabled="" order="44">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>CRM Record ID</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactCrmSyncedOn" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" visible="true" enabled="" order="45">
+        <settings>
+          <controlname>Kentico.Administration.DateTimeInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Synced to CRM on:</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactInterest" guid="e5730324-1417-4189-8805-1517592cce3c" visible="true" enabled="" order="46">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Contact interest</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
     </form>
   </FormDefinition>
   <FormDisplayName>Personal details - read only</FormDisplayName>

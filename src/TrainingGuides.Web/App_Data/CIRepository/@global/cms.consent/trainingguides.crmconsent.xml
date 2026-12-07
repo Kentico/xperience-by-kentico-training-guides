@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.consent>
+  <ConsentContent>
+    <ConsentContent xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+      <ConsentLanguageVersions>
+        <ConsentLanguageVersion>
+          <FullText>
+            <![CDATA[We pass your name, contact details and the answers you submit to our sales team's CRM so that a person can follow up on your enquiry. You can withdraw this consent at any time on our privacy page.]]>
+          </FullText>
+          <LanguageName>en</LanguageName>
+          <ShortText>
+            <![CDATA[I agree that my contact details and enquiry may be shared with the sales team.]]>
+          </ShortText>
+        </ConsentLanguageVersion>
+        <ConsentLanguageVersion>
+          <FullText>
+            <![CDATA[Enviamos su nombre, sus datos de contacto y las respuestas que envíe al CRM de nuestro equipo de ventas para que una persona pueda dar seguimiento a su consulta. Puede retirar este consentimiento en cualquier momento en nuestra página de privacidad.]]>
+          </FullText>
+          <LanguageName>es</LanguageName>
+          <ShortText>
+            <![CDATA[Acepto que mis datos de contacto y mi consulta se compartan con el equipo de ventas.]]>
+          </ShortText>
+        </ConsentLanguageVersion>
+      </ConsentLanguageVersions>
+    </ConsentContent>
+  </ConsentContent>
+  <ConsentDisplayName>Share my details with sales</ConsentDisplayName>
+  <ConsentGuid>81cea4d3-2a3a-4716-95ad-efef82253312</ConsentGuid>
+  <ConsentHash>
+    <![CDATA[a1189711113f0e83eb3c193fdf63578d3acba51948541bac94ea451bbd43e04c]]>
+  </ConsentHash>
+  <ConsentName>TrainingGuides.CrmConsent</ConsentName>
+</cms.consent>

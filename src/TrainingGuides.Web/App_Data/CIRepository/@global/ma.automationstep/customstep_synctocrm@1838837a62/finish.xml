@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationstep>
+  <StepActionParameters />
+  <StepDefinition>
+    <Step xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <TimeoutEnabled>false</TimeoutEnabled>
+      <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
+      <SourcePoints />
+      <DefinitionPoint Guid="5c0c5fec-7620-424a-bd06-28d97970581d">
+        <Label>workflowsourcepoint.standard</Label>
+        <Type>0</Type>
+        <StepRolesSecurity>0</StepRolesSecurity>
+        <StepUsersSecurity>0</StepUsersSecurity>
+      </DefinitionPoint>
+      <Position>
+        <X>-1</X>
+        <Y>-1</Y>
+      </Position>
+    </Step>
+  </StepDefinition>
+  <StepDisplayName>Finish</StepDisplayName>
+  <StepGUID>cfa77591-48aa-4e50-9e43-5431395e19fc</StepGUID>
+  <StepName>Finish</StepName>
+  <StepRolesSecurity>0</StepRolesSecurity>
+  <StepType>99</StepType>
+  <StepUsersSecurity>0</StepUsersSecurity>
+  <StepWorkflowID>
+    <CodeName>CustomStep_SyncToCRM</CodeName>
+    <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </StepWorkflowID>
+  <StepWorkflowType>3</StepWorkflowType>
+</ma.automationstep>
