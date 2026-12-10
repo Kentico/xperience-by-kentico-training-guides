@@ -202,6 +202,26 @@
       </field>
       <field column="TrainingGuidesContactishLastSynced" guid="e5b14458-dcab-42a1-9e2c-3b1b0db192ae" enabled="" />
       <field column="TrainingGuidesContactishLastUpdated" guid="86c90422-7136-47c9-8785-dfe187617dae" enabled="" />
+      <field column="TrainingGuidesContactLeadScore" guid="a3c0f9cd-a4c5-461e-af54-3aca984eb1be" visible="true" enabled="">
+        <settings>
+          <controlname>Kentico.Administration.NumberInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Lead score</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactLeadScoreTier" guid="6488ee74-f4dc-4e52-8652-41e4c6e1c70c" visible="true" enabled="">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Lead score tier</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
     </form>
   </FormDefinition>
   <FormDisplayName>Contact edit</FormDisplayName>

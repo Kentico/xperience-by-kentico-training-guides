@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.workflowtransition>
+  <Parent>
+    <CodeName>Form</CodeName>
+    <GUID>d06dbb49-ef15-46b9-b5e5-a67b13a6e969</GUID>
+    <ObjectType>ma.automationstep</ObjectType>
+    <Parent>
+      <CodeName>LeadScoring-NewsletterSubscribed</CodeName>
+      <GUID>442e23fa-baa1-48f4-8d68-915fb304f111</GUID>
+      <ObjectType>ma.automationprocess</ObjectType>
+    </Parent>
+  </Parent>
+  <Bindings>
+    <Binding id="ma.automationstep_AdjustLeadScore_ma.automationprocess_LeadScoring-NewsletterSubscribed-ma.automationstep_AdjustLeadScore_ma.automationprocess_LeadScoring-NewsletterSubscribed">
+      <TransitionEndStepID>
+        <CodeName>AdjustLeadScore</CodeName>
+        <GUID>f7fe80e7-53b5-48fd-8b68-4744c60b0250</GUID>
+        <ObjectType>ma.automationstep</ObjectType>
+        <Parent>
+          <CodeName>LeadScoring-NewsletterSubscribed</CodeName>
+          <GUID>442e23fa-baa1-48f4-8d68-915fb304f111</GUID>
+          <ObjectType>ma.automationprocess</ObjectType>
+        </Parent>
+      </TransitionEndStepID>
+      <TransitionSourcePointGUID>a379c6b4-f7fa-4bd2-a624-777f8b6568b6</TransitionSourcePointGUID>
+      <TransitionType>1</TransitionType>
+      <TransitionWorkflowID>
+        <CodeName>LeadScoring-NewsletterSubscribed</CodeName>
+        <GUID>442e23fa-baa1-48f4-8d68-915fb304f111</GUID>
+        <ObjectType>ma.automationprocess</ObjectType>
+      </TransitionWorkflowID>
+    </Binding>
+  </Bindings>
+</cms.workflowtransition>

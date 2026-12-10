@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationstep>
+  <StepActionID>
+    <CodeName>Custom_condition</CodeName>
+    <GUID>ff6da34e-71d4-49f2-a828-b53c16142980</GUID>
+    <ObjectType>ma.automationaction</ObjectType>
+  </StepActionID>
+  <StepActionParameters>
+    <Parameters>
+      <CustomConditionIdentifier>TrainingGuides.LeadTierChanged</CustomConditionIdentifier>
+      <OnlyWhenImproved>true</OnlyWhenImproved>
+    </Parameters>
+  </StepActionParameters>
+  <StepDefinition>
+    <Step xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <TimeoutEnabled>false</TimeoutEnabled>
+      <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
+      <SourcePoints>
+        <SourcePoint Guid="f8fad6a1-74da-407d-b9d2-204bc2d5a160">
+          <Label>True path</Label>
+          <Condition />
+          <Type>1</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+        <SourcePoint Guid="81fc7eea-727e-4c61-af87-339ce9f069c8">
+          <Label>False path</Label>
+          <Type>2</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+      </SourcePoints>
+      <Position>
+        <X>-1</X>
+        <Y>-1</Y>
+      </Position>
+    </Step>
+  </StepDefinition>
+  <StepDisplayName>Lead tier changed</StepDisplayName>
+  <StepGUID>e179b648-552e-4389-90e7-81887ae9fb0c</StepGUID>
+  <StepName>LeadTierChanged</StepName>
+  <StepRolesSecurity>0</StepRolesSecurity>
+  <StepType>6</StepType>
+  <StepUsersSecurity>0</StepUsersSecurity>
+  <StepWorkflowID>
+    <CodeName>LeadScoring-FavouriteCoffee</CodeName>
+    <GUID>f5c6dbe7-115a-4870-b6ac-9cba3295b374</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </StepWorkflowID>
+  <StepWorkflowType>3</StepWorkflowType>
+</ma.automationstep>

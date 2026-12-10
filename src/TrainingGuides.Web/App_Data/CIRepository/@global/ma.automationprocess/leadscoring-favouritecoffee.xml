@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationprocess>
+  <WorkflowAllowedObjects>;om.contact;</WorkflowAllowedObjects>
+  <WorkflowAutomationType>0</WorkflowAutomationType>
+  <WorkflowDisplayName>Lead scoring - Favourite coffee</WorkflowDisplayName>
+  <WorkflowEnabled>True</WorkflowEnabled>
+  <WorkflowGUID>f5c6dbe7-115a-4870-b6ac-9cba3295b374</WorkflowGUID>
+  <WorkflowName>LeadScoring-FavouriteCoffee</WorkflowName>
+  <WorkflowRecurrenceType>1</WorkflowRecurrenceType>
+  <WorkflowType>3</WorkflowType>
+</ma.automationprocess>

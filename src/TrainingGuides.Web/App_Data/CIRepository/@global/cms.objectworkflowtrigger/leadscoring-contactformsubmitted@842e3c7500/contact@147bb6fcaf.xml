@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.objectworkflowtrigger>
+  <TriggerDisplayName>Contact</TriggerDisplayName>
+  <TriggerGUID>7ba62d13-d6f0-4c91-ab8f-0bf04bb3997d</TriggerGUID>
+  <TriggerObjectType>cms.form</TriggerObjectType>
+  <TriggerParameters />
+  <TriggerTargetObjectID>
+    <CodeName>Contact</CodeName>
+    <GUID>af0af8d7-38f1-4b13-814b-fff891fa9246</GUID>
+    <ObjectType>cms.form</ObjectType>
+  </TriggerTargetObjectID>
+  <TriggerTargetObjectType>cms.form</TriggerTargetObjectType>
+  <TriggerType>0</TriggerType>
+  <TriggerWorkflowID>
+    <CodeName>LeadScoring-ContactFormSubmitted</CodeName>
+    <GUID>d1a4a840-f471-4849-897b-f80b65206e1b</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </TriggerWorkflowID>
+</cms.objectworkflowtrigger>

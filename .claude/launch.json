@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "training-guides",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "src/TrainingGuides.Web/TrainingGuides.Web.csproj",
+        "--launch-profile",
+        "TrainingGuides.Web"
+      ],
+      "port": 53415,
+      "url": "https://localhost:53415"
+    }
+  ]
+}

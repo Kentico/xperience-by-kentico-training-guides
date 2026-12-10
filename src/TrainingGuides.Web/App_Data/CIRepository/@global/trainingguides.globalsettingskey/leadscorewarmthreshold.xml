@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<trainingguides.globalsettingskey>
+  <GlobalSettingsKeyDisplayName>Lead score - Warm threshold</GlobalSettingsKeyDisplayName>
+  <GlobalSettingsKeyName>LeadScoreWarmThreshold</GlobalSettingsKeyName>
+  <GlobalSettingsKeyNote>
+<![CDATA[
+The lead score at which a contact stops being Cold and becomes Warm.
+Whole numbers only. Changes take effect on the next scoring event, with no restart.
+This number is an example. Pick your own.
+]]>
+  </GlobalSettingsKeyNote>
+  <GlobalSettingsKeyValue>30</GlobalSettingsKeyValue>
+</trainingguides.globalsettingskey>

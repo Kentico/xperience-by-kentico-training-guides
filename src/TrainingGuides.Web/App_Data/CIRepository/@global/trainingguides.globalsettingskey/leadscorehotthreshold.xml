@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<trainingguides.globalsettingskey>
+  <GlobalSettingsKeyDisplayName>Lead score - Hot threshold</GlobalSettingsKeyDisplayName>
+  <GlobalSettingsKeyName>LeadScoreHotThreshold</GlobalSettingsKeyName>
+  <GlobalSettingsKeyNote>
+<![CDATA[
+The lead score at which a contact becomes Hot, and sales are notified once.
+Whole numbers only. Changes take effect on the next scoring event, with no restart.
+This number is an example. Pick your own.
+]]>
+  </GlobalSettingsKeyNote>
+  <GlobalSettingsKeyValue>80</GlobalSettingsKeyValue>
+</trainingguides.globalsettingskey>

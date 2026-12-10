@@ -18,6 +18,7 @@ using TrainingGuides.Web.OneTimeCode;
 using TrainingGuides.Web.Features.ContactImport;
 using TrainingGuides.Web.Commerce.Products.Services;
 using TrainingGuides.Web.Features.Commerce.Products.Services;
+using TrainingGuides.Web.Features.LeadScoring.Services;
 using CMS.Commerce;
 
 namespace TrainingGuides.Web;
@@ -40,6 +41,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICountryService, CountryService>();
         services.AddSingleton<IEnumStringService, EnumStringService>();
         services.AddSingleton<IContactImportService, ContactishContactImportService>();
+        services.AddSingleton<ILeadScoreCalculator, LeadScoreCalculator>();
+        services.AddSingleton<ILeadScoringService, LeadScoringService>();
 
 
         services.AddScoped<IArticlePageService, ArticlePageService>();

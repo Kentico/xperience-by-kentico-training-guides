@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<om.contactgroup>
+  <ContactGroupDisplayName>Lead - Warm</ContactGroupDisplayName>
+  <ContactGroupDynamicCondition>
+    <![CDATA[{%Rule("(Contact.ContactFieldContainsValue(\"TrainingGuidesContactLeadScoreTier\", \"Equals\", \"Warm\"))", "<rules><r pos=\"0\" par=\"\" op=\"and\" /><r pos=\"0\" par=\"0\" op=\"and\" n=\"CMSContactFieldContainsValue\" ><p n=\"field\"><t>#select field</t><v>TrainingGuidesContactLeadScoreTier</v><r>1</r><d>select field</d><vt>text</vt><tv>0</tv></p><p n=\"op\"><t>contains</t><v>Equals</v><r>1</r><d>select operator</d><vt>text</vt><tv>0</tv></p><p n=\"value\"><t>#enter value</t><v>Warm</v><r>1</r><d>enter value</d><vt>text</vt><tv>0</tv></p></r></rules>")|(identity)GlobalAdministrator|(hash)6547718858b31a845c826d59e1da0011afc077bc4621d811835faba32345091b%}]]>
+  </ContactGroupDynamicCondition>
+  <ContactGroupEnabled>True</ContactGroupEnabled>
+  <ContactGroupGUID>4d16831e-6997-4291-ac2d-27227aabe9f7</ContactGroupGUID>
+  <ContactGroupIsRecipientList>False</ContactGroupIsRecipientList>
+  <ContactGroupIsSegment>False</ContactGroupIsSegment>
+  <ContactGroupName>Lead-Warm</ContactGroupName>
+</om.contactgroup>

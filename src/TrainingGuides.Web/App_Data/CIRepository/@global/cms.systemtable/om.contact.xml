@@ -70,6 +70,16 @@
           <defaultvalue>1/1/1950 5:00:00 AM</defaultvalue>
         </properties>
       </field>
+      <field allowempty="true" column="TrainingGuidesContactLeadScore" columnprecision="0" columntype="integer" enabled="true" guid="a3c0f9cd-a4c5-461e-af54-3aca984eb1be">
+        <properties>
+          <defaultvalue>0</defaultvalue>
+        </properties>
+      </field>
+      <field allowempty="true" column="TrainingGuidesContactLeadScoreTier" columnprecision="0" columnsize="200" columntype="text" enabled="true" guid="6488ee74-f4dc-4e52-8652-41e4c6e1c70c">
+        <properties>
+          <defaultvalue>Cold</defaultvalue>
+        </properties>
+      </field>
     </form>
   </ClassFormDefinition>
   <ClassGUID>a7ca5324-19a5-4104-9579-ef54c7fca5fa</ClassGUID>

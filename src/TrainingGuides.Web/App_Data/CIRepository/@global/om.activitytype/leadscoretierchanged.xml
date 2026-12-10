@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<om.activitytype>
+  <ActivityTypeDescription>The contact moved to a different lead score tier.</ActivityTypeDescription>
+  <ActivityTypeDisplayName>Lead score tier changed</ActivityTypeDisplayName>
+  <ActivityTypeEnabled>True</ActivityTypeEnabled>
+  <ActivityTypeIsCustom>True</ActivityTypeIsCustom>
+  <ActivityTypeName>leadscoretierchanged</ActivityTypeName>
+</om.activitytype>

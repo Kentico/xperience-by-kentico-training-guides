@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationprocess>
+  <WorkflowAllowedObjects>;om.contact;</WorkflowAllowedObjects>
+  <WorkflowAutomationType>0</WorkflowAutomationType>
+  <WorkflowDisplayName>Lead scoring - Contact form submitted</WorkflowDisplayName>
+  <WorkflowEnabled>True</WorkflowEnabled>
+  <WorkflowGUID>d1a4a840-f471-4849-897b-f80b65206e1b</WorkflowGUID>
+  <WorkflowName>LeadScoring-ContactFormSubmitted</WorkflowName>
+  <WorkflowRecurrenceType>1</WorkflowRecurrenceType>
+  <WorkflowType>3</WorkflowType>
+</ma.automationprocess>

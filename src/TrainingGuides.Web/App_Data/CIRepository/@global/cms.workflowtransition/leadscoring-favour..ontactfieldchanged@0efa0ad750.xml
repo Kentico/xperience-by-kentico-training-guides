@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.workflowtransition>
+  <Parent>
+    <CodeName>ContactFieldChanged</CodeName>
+    <GUID>52da3dd4-1b7c-4eab-b71c-bafc9915ffd5</GUID>
+    <ObjectType>ma.automationstep</ObjectType>
+    <Parent>
+      <CodeName>LeadScoring-FavouriteCoffee</CodeName>
+      <GUID>f5c6dbe7-115a-4870-b6ac-9cba3295b374</GUID>
+      <ObjectType>ma.automationprocess</ObjectType>
+    </Parent>
+  </Parent>
+  <Bindings>
+    <Binding id="ma.automationstep_AdjustLeadScore_ma.automationprocess_LeadScoring-FavouriteCoffee-ma.automationstep_AdjustLeadScore_ma.automationprocess_LeadScoring-FavouriteCoffee">
+      <TransitionEndStepID>
+        <CodeName>AdjustLeadScore</CodeName>
+        <GUID>4ac60601-0490-4946-888a-98a77f3e4ecb</GUID>
+        <ObjectType>ma.automationstep</ObjectType>
+        <Parent>
+          <CodeName>LeadScoring-FavouriteCoffee</CodeName>
+          <GUID>f5c6dbe7-115a-4870-b6ac-9cba3295b374</GUID>
+          <ObjectType>ma.automationprocess</ObjectType>
+        </Parent>
+      </TransitionEndStepID>
+      <TransitionSourcePointGUID>482c285c-e97e-4694-b2cb-cee05fa329a6</TransitionSourcePointGUID>
+      <TransitionType>1</TransitionType>
+      <TransitionWorkflowID>
+        <CodeName>LeadScoring-FavouriteCoffee</CodeName>
+        <GUID>f5c6dbe7-115a-4870-b6ac-9cba3295b374</GUID>
+        <ObjectType>ma.automationprocess</ObjectType>
+      </TransitionWorkflowID>
+    </Binding>
+  </Bindings>
+</cms.workflowtransition>

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.workflowtransition>
+  <Parent>
+    <CodeName>Form</CodeName>
+    <GUID>5d19b441-4f86-457f-b9b5-9a5fa4732a4c</GUID>
+    <ObjectType>ma.automationstep</ObjectType>
+    <Parent>
+      <CodeName>LeadScoring-ContactFormSubmitted</CodeName>
+      <GUID>d1a4a840-f471-4849-897b-f80b65206e1b</GUID>
+      <ObjectType>ma.automationprocess</ObjectType>
+    </Parent>
+  </Parent>
+  <Bindings>
+    <Binding id="ma.automationstep_AdjustLeadScore_ma.automationprocess_LeadScoring-ContactFormSubmitted-ma.automationstep_AdjustLeadScore_ma.automationprocess_LeadScoring-ContactFormSubmitted">
+      <TransitionEndStepID>
+        <CodeName>AdjustLeadScore</CodeName>
+        <GUID>1a5d7da7-343b-4404-b488-ee491b64c8b5</GUID>
+        <ObjectType>ma.automationstep</ObjectType>
+        <Parent>
+          <CodeName>LeadScoring-ContactFormSubmitted</CodeName>
+          <GUID>d1a4a840-f471-4849-897b-f80b65206e1b</GUID>
+          <ObjectType>ma.automationprocess</ObjectType>
+        </Parent>
+      </TransitionEndStepID>
+      <TransitionSourcePointGUID>f0c09e93-7ace-44fe-8b49-3ab66957680d</TransitionSourcePointGUID>
+      <TransitionType>1</TransitionType>
+      <TransitionWorkflowID>
+        <CodeName>LeadScoring-ContactFormSubmitted</CodeName>
+        <GUID>d1a4a840-f471-4849-897b-f80b65206e1b</GUID>
+        <ObjectType>ma.automationprocess</ObjectType>
+      </TransitionWorkflowID>
+    </Binding>
+  </Bindings>
+</cms.workflowtransition>

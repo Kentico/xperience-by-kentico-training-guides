@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.objectworkflowtrigger>
+  <TriggerDisplayName>Contact field changed</TriggerDisplayName>
+  <TriggerGUID>3fc71b87-3c20-4af5-b536-5225b1fda682</TriggerGUID>
+  <TriggerObjectType>om.contact</TriggerObjectType>
+  <TriggerParameters>
+    <Parameters>
+      <CustomTrigger>TrainingGuides.ContactFieldChanged</CustomTrigger>
+      <ExpectedValue>
+        <![CDATA["Espresso"]]>
+      </ExpectedValue>
+      <FieldName>
+        <![CDATA["TrainingGuidesContactFavoriteCoffee"]]>
+      </FieldName>
+    </Parameters>
+  </TriggerParameters>
+  <TriggerType>3</TriggerType>
+  <TriggerWorkflowID>
+    <CodeName>LeadScoring-FavouriteCoffee</CodeName>
+    <GUID>f5c6dbe7-115a-4870-b6ac-9cba3295b374</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </TriggerWorkflowID>
+</cms.objectworkflowtrigger>

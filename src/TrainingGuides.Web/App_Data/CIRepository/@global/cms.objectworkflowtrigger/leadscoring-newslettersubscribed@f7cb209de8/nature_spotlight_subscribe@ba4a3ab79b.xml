@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.objectworkflowtrigger>
+  <TriggerDisplayName>Nature spotlight subscribe</TriggerDisplayName>
+  <TriggerGUID>374ab0b7-1f2c-4f05-8655-d46cb37eec67</TriggerGUID>
+  <TriggerObjectType>cms.form</TriggerObjectType>
+  <TriggerParameters />
+  <TriggerTargetObjectID>
+    <CodeName>NatureSpotlightSubscribe</CodeName>
+    <GUID>7a770100-310e-4e05-8fc1-cf19c0fe7b8b</GUID>
+    <ObjectType>cms.form</ObjectType>
+  </TriggerTargetObjectID>
+  <TriggerTargetObjectType>cms.form</TriggerTargetObjectType>
+  <TriggerType>0</TriggerType>
+  <TriggerWorkflowID>
+    <CodeName>LeadScoring-NewsletterSubscribed</CodeName>
+    <GUID>442e23fa-baa1-48f4-8d68-915fb304f111</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </TriggerWorkflowID>
+</cms.objectworkflowtrigger>

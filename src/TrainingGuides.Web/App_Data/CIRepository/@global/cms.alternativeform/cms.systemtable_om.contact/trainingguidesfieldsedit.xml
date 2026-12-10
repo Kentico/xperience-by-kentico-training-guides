@@ -57,6 +57,28 @@
           <fielddescriptionashtml>False</fielddescriptionashtml>
         </properties>
       </field>
+      <field column="TrainingGuidesContactLeadScore" enabled="" guid="a3c0f9cd-a4c5-461e-af54-3aca984eb1be" visible="true">
+        <settings>
+          <controlname>Kentico.Administration.NumberInput</controlname>
+        </settings>
+        <properties>
+          <explanationtext>Maintained by the lead scoring automation steps.</explanationtext>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Lead score</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactLeadScoreTier" enabled="" guid="6488ee74-f4dc-4e52-8652-41e4c6e1c70c" visible="true">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtext>Cold, Warm or Hot. Worked out from the lead score.</explanationtext>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Lead score tier</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
       <field column="TrainingGuidesContactLastCommunitationDate" enabled="true" guid="4bca4c08-a464-4dc6-8f30-ce18a3fde2a4" visible="true">
         <settings>
           <controlname>Kentico.Administration.DateTimeInput</controlname>
