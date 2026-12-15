@@ -149,10 +149,10 @@ public static class DynamicsRecordBuilder
             Add(DynamicsSchema.COMPANY_NAME,
                 Clean(contact.ContactCompanyName) is { Length: > 0 } company ? company : properties.CompanyFallback);
 
-            Add(DynamicsSchema.LEAD_QUALITY_CODE, OptionSet(DynamicsSchema.LeadQualityCodes, properties.Rating));
+            Add(DynamicsSchema.LEAD_QUALITY_CODE, CrmOptionSets.GetCode(CrmOptionSets.Ratings, properties.Rating, nameof(properties.Rating)));
         }
 
-        Add(DynamicsSchema.LEAD_SOURCE_CODE, OptionSet(DynamicsSchema.LeadSourceCodes, properties.LeadSource));
+        Add(DynamicsSchema.LEAD_SOURCE_CODE, CrmOptionSets.GetCode(CrmOptionSets.LeadSources, properties.LeadSource, nameof(properties.LeadSource)));
 
         if (properties.OwningTeam != SyncContactToDynamicsActionProperties.OWNING_TEAM_ROUTING_RULES)
         {
@@ -317,9 +317,6 @@ public static class DynamicsRecordBuilder
 
         return text.ToString().TrimEnd();
     }
-
-    private static int? OptionSet(IReadOnlyDictionary<string, int> optionSet, string? codeName) =>
-        codeName is not null && optionSet.TryGetValue(codeName, out int value) ? value : null;
 
     private static string Clean(string? value) => value?.Trim() ?? string.Empty;
 

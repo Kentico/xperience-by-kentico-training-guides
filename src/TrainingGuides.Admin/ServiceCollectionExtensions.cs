@@ -36,6 +36,8 @@ public static class ServiceCollectionExtensions
         services.AddTransient<CrmSyncActivityLogger>();
         services.AddTransient<CrmSyncSubjectGatherer>();
         services.AddSingleton<IContactFieldCatalog, ContactFieldCatalog>();
+        services.AddTransient<CrmLeadSourceOptionsProvider>();
+        services.AddTransient<CrmRatingOptionsProvider>();
         services.AddTransient<DynamicsOwningTeamOptionsProvider>();
         services.AddTransient<ContactFieldSelectorDataProvider>();
 

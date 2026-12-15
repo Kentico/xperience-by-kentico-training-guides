@@ -33,6 +33,9 @@ public class SyncContactToDynamicsActionProperties : IAutomationActionProperties
     public const string MATCH_ON_EMAIL = "email";
     public const string MATCH_ON_EMAIL_OR_PHONE = "email-or-phone";
 
+    public const string LEAD_SOURCE_WEB = "web";
+    public const string RATING_WARM = "warm";
+
     /// <summary>
     /// Send no owner and let the Dynamics assignment rules place the record. Not an empty string, so the
     /// drop-down has a real option to show rather than an empty first row.
@@ -63,27 +66,16 @@ public class SyncContactToDynamicsActionProperties : IAutomationActionProperties
     public string Topic { get; set; } = "Website enquiry - {FormName}";
 
     [DropDownComponent(Label = "Lead source", Order = 130,
-        Options = "web;Web\n" +
-            "advertisement;Advertisement\n" +
-            "employee-referral;Employee referral\n" +
-            "external-referral;External referral\n" +
-            "partner;Partner\n" +
-            "public-relations;Public relations\n" +
-            "seminar;Seminar\n" +
-            "trade-show;Trade show\n" +
-            "word-of-mouth;Word of mouth\n" +
-            "other;Other",
+        DataProviderType = typeof(CrmLeadSourceOptionsProvider),
         ExplanationText = "Where the enquiry came from, as Dynamics reports it.")]
-    public string LeadSource { get; set; } = "web";
+    public string LeadSource { get; set; } = LEAD_SOURCE_WEB;
 
     [DropDownComponent(Label = "Rating", Order = 140,
-        Options = "hot;Hot\n" +
-            "warm;Warm\n" +
-            "cold;Cold",
+        DataProviderType = typeof(CrmRatingOptionsProvider),
         ExplanationText = "How ready to buy this enquiry is. Set it per form: a mortgage application is " +
             "hot, a newsletter sign-up is not.")]
     [VisibleIfEqualTo(nameof(RecordType), RECORD_TYPE_LEAD)]
-    public string Rating { get; set; } = "warm";
+    public string Rating { get; set; } = RATING_WARM;
 
     [TextInputComponent(Label = "Originating campaign", Order = 150,
         ExplanationText = "Optional. The campaign name sales should see against the record.")]

@@ -62,7 +62,7 @@ Registering the action makes it available in Automation Builder. It doesn't crea
 | Activity type | *Contact management* → Activity types | Code name `crm-sync` (`CrmSyncActivityLogger.ACTIVITY_TYPE`), enabled |
 | Consent | *Data protection* → Consents | `TrainingGuides.CrmConsent`. `CrmConsentInstaller` creates it on startup when it is missing. |
 | Consent field | The form that starts the process | A consent agreement field for `TrainingGuides.CrmConsent` |
-| Optional contact field | Contact class | `TrainingGuidesContactInterest` (text, 200, caption *Interest*), used by the demo process to show *Include contact fields* |
+| Optional contact field | Contact class | `TrainingGuidesContactInterest` (text, 200, caption *Contact interest*), used by the demo process to show *Include contact fields* |
 | Configuration | `appsettings.json` | Section `TrainingGuides:CrmSyncAutomation` (below) |
 | Services | `ServiceCollectionExtensions.cs` in `TrainingGuides.Admin` | The `CrmSync` block, plus `TimeProvider.System` |
 
@@ -73,16 +73,16 @@ the caption, and fall back to the column name without one.
 
 Step properties apply to one action on the marketer's canvas. Environment settings apply to every sync action in the application. Set them under `TrainingGuides:CrmSyncAutomation` in `src/TrainingGuides.Web/appsettings.json`. At startup, `CrmSyncAutomationOptionsValidator` checks the consent code name and simulation settings and reports invalid values by key.
 
-| Key | Purpose |
+*| Key | Purpose |
 |---|---|
 | `Enabled` | `false` makes every sync step end with `Skipped`. Use it to switch the integration off per environment. |
-| `OrganizationUrl` | Dynamics organization. Unused by the simulator; kept for a real client. |
+| `OrganizationUrl` | Dynamics organization. The simulator includes it in create and update logs but does not connect to it. Intended for a real client. |
 | `MarketingConsentCodeName` | Consent the step checks. Required. |
 | `OwningTeams` | Options of the step's *Assign to* drop-down. |
 | `Simulation:LatencyMs` | Simulated response time. |
 | `Simulation:ExistingRecordRatePercent` | Share of contacts the simulator treats as already in the CRM (0–100). |
 | `Simulation:FailureRatePercent` | Share of calls that fail (0–100). Set to 100 to exercise the retry branch. |
-
+*
 The section holds no credentials. A real client reads them from user secrets or a key vault.
 
 ## Where to make a change
@@ -91,6 +91,7 @@ The section holds no credentials. A real client reads them from user secrets or 
 |---|---|
 | Send another contact value | Pick it in the step's *Include contact fields*: no code. It arrives in `tg_contactdetails` as a `Label: value` line. |
 | Map a value to its own Dynamics attribute | Add the attribute to `DynamicsSchema`, set it in `DynamicsRecordBuilder.Build`, add it to the redactor's personal attributes when it identifies a person, and exclude the source field in `ContactFieldCatalog`. |
+| Change a lead source or rating option | Update its entry in `CrmOptionSets`: saved value, label and CRM integer. The sample uses Dynamics codes; adapt them for the target CRM. Keep existing saved values stable for configured processes. |
 | Add a step setting | Add a property to `SyncContactToDynamicsActionProperties` with a default value, read it in the builder or the action. |
 | Add a result | Add a constant to `CrmSyncResults`, produce it in the action or client, add an option to `CrmSyncResultConditionProperties.Result`. |
 | Connect a live CRM | Replace the simulated client; see [Connect a live CRM](#connect-a-live-crm). |
@@ -100,6 +101,9 @@ Keep these properties of the design when you change it:
 - **Record each expected outcome, including a skip.** Otherwise the condition has no result for this attempt and may read an earlier result if another sync step already ran in this process.
 - **The builder stays pure.** It takes `CrmSyncSubject` and the properties and returns a record. Queries go
   in `CrmSyncSubjectGatherer`. This is what lets `DynamicsRecordBuilderTests` run without Xperience.
+- **Keep saved option values stable.** Lead source and rating providers and the record builder use the same
+  `CrmOptionSets` catalog. Changing or removing a saved value can break existing processes; an unknown
+  value stops the step before sending.
 - **Process data holds outcomes, never personal data.** It is stored as JSON for the life of the process
   instance. Reasons are generic; exception details go to the event log.
 - **Identifiers are permanent.** `SyncContactToDynamicsAction.IDENTIFIER`, `CrmSyncResultCondition.IDENTIFIER`

@@ -19,7 +19,7 @@ public record DynamicsRecord(
     IReadOnlyDictionary<string, object?> Attributes);
 
 /// <summary>
-/// Dataverse logical names and option set values for the two tables this project writes to.
+/// Dataverse logical names and maximum lengths for the two tables this project writes to.
 /// </summary>
 /// <remarks>
 /// These are the out-of-the-box names and codes from the Dynamics 365 Sales schema, so a payload logged by
@@ -93,31 +93,5 @@ public static class DynamicsSchema
         [TG_KEYWORDS] = 250,
         [TG_FORM_ANSWERS] = 2000,
         [TG_CONTACT_DETAILS] = 2000,
-    };
-
-    /// <summary>
-    /// The stock <c>leadsourcecode</c> option set. The step stores the code name; the integer is what
-    /// Dataverse takes.
-    /// </summary>
-    public static readonly IReadOnlyDictionary<string, int> LeadSourceCodes = new Dictionary<string, int>
-    {
-        ["advertisement"] = 1,
-        ["employee-referral"] = 2,
-        ["external-referral"] = 3,
-        ["partner"] = 4,
-        ["public-relations"] = 5,
-        ["seminar"] = 6,
-        ["trade-show"] = 7,
-        ["web"] = 8,
-        ["word-of-mouth"] = 9,
-        ["other"] = 10,
-    };
-
-    /// <summary>The stock <c>leadqualitycode</c> option set.</summary>
-    public static readonly IReadOnlyDictionary<string, int> LeadQualityCodes = new Dictionary<string, int>
-    {
-        ["hot"] = 1,
-        ["warm"] = 2,
-        ["cold"] = 3,
     };
 }
