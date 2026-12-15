@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationstep>
+  <StepActionID>
+    <CodeName>Log_custom_activity</CodeName>
+    <GUID>f0af7b2e-a311-4467-beaf-51968e9520a2</GUID>
+    <ObjectType>ma.automationaction</ObjectType>
+  </StepActionID>
+  <StepActionParameters>
+    <Parameters>
+      <ActivityChannelGuid>5ba9c1e8-b61e-4570-b666-87a9b92bbe3b</ActivityChannelGuid>
+      <ActivityTitle>Forms submission test</ActivityTitle>
+      <ActivityType>customactivity</ActivityType>
+      <ActivityValue>Forms submission trigger test</ActivityValue>
+    </Parameters>
+  </StepActionParameters>
+  <StepDefinition>
+    <Step xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <TimeoutEnabled>false</TimeoutEnabled>
+      <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
+      <SourcePoints>
+        <SourcePoint Guid="4d2e7027-1c8e-4705-b430-836ae0a62014">
+          <Label>workflowsourcepoint.standard</Label>
+          <Type>0</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+      </SourcePoints>
+      <Position>
+        <X>-1</X>
+        <Y>-1</Y>
+      </Position>
+    </Step>
+  </StepDefinition>
+  <StepDisplayName>Log custom activity</StepDisplayName>
+  <StepGUID>157219ec-0900-49d7-963d-f6e41a3f5bcc</StepGUID>
+  <StepName>LogCustomActivity</StepName>
+  <StepRolesSecurity>0</StepRolesSecurity>
+  <StepType>11</StepType>
+  <StepUsersSecurity>0</StepUsersSecurity>
+  <StepWorkflowID>
+    <CodeName>FormsSubmissionTest</CodeName>
+    <GUID>a01ce2e6-7ebe-41cd-8826-6415da548199</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </StepWorkflowID>
+  <StepWorkflowType>3</StepWorkflowType>
+</ma.automationstep>

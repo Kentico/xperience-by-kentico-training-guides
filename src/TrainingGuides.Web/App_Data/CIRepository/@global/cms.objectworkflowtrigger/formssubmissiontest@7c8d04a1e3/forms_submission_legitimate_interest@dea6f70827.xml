@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.objectworkflowtrigger>
+  <TriggerDisplayName>Forms submission (Legitimate interest)</TriggerDisplayName>
+  <TriggerGUID>bb2487ba-7950-4aba-8b12-2619156cf837</TriggerGUID>
+  <TriggerObjectType>om.contact</TriggerObjectType>
+  <TriggerParameters>
+    <Parameters>
+      <CustomTrigger>
+        <![CDATA[TrainingGuides.FormSubmissionLegitimateInterestTrigger]]>
+      </CustomTrigger>
+      <Forms>
+        <![CDATA[[{"ObjectGuid":null,"ObjectCodeName":"NatureSpotlightSubscribe"}]]]>
+      </Forms>
+    </Parameters>
+  </TriggerParameters>
+  <TriggerType>3</TriggerType>
+  <TriggerWorkflowID>
+    <CodeName>FormsSubmissionTest</CodeName>
+    <GUID>a01ce2e6-7ebe-41cd-8826-6415da548199</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </TriggerWorkflowID>
+</cms.objectworkflowtrigger>

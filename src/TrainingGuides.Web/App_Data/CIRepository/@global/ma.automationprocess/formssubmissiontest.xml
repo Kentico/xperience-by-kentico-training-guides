@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationprocess>
+  <WorkflowAllowedObjects>;om.contact;</WorkflowAllowedObjects>
+  <WorkflowAutomationType>0</WorkflowAutomationType>
+  <WorkflowDisplayName>Custom trigger: Forms submission</WorkflowDisplayName>
+  <WorkflowEnabled>False</WorkflowEnabled>
+  <WorkflowGUID>a01ce2e6-7ebe-41cd-8826-6415da548199</WorkflowGUID>
+  <WorkflowName>FormsSubmissionTest</WorkflowName>
+  <WorkflowRecurrenceType>3</WorkflowRecurrenceType>
+  <WorkflowType>3</WorkflowType>
+</ma.automationprocess>

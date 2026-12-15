@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.form>
+  <FormBuilderLayout>
+<![CDATA[
+{
+  "editableAreas": [
+    {
+      "identifier": "DefaultFormBuilderArea",
+      "sections": [
+        {
+          "identifier": "00000000-0000-0000-0000-000000000000",
+          "type": "Kentico.DefaultSection",
+          "zones": [
+            {
+              "identifier": "57a86788-8f97-4021-a185-2ae2fe1e0255",
+              "formComponents": [
+                {
+                  "identifier": "0c9bedf4-889d-42a3-b654-0f9070987483"
+                },
+                {
+                  "identifier": "d3b4d391-00df-4912-abd8-b75803267841"
+                },
+                {
+                  "identifier": "1d8ec7a7-287b-493e-a582-affb351f681e"
+                },
+                {
+                  "identifier": "cfab80aa-91bd-4e5e-b022-b0d1aa8637c0"
+                },
+                {
+                  "identifier": "01bfb264-de06-4c27-b11a-13d83ed94248"
+                },
+                {
+                  "identifier": "4b9b2828-fac2-4b1e-9d87-7cc042873d6f"
+                }
+              ]
+            }
+          ],
+          "properties": null
+        }
+      ]
+    }
+  ]
+}
+]]>
+  </FormBuilderLayout>
+  <FormClassID>
+    <CodeName>BizForm.ContentPreference</CodeName>
+    <GUID>24f43559-d967-4cf8-934a-c8f97cb04620</GUID>
+    <ObjectType>cms.formclass</ObjectType>
+  </FormClassID>
+  <FormDisplayName>Content preference</FormDisplayName>
+  <FormGUID>0565b8d9-8e55-40ec-98ba-602bc99df3f4</FormGUID>
+  <FormItems>0</FormItems>
+  <FormLogActivity>True</FormLogActivity>
+  <FormName>ContentPreference</FormName>
+</cms.form>

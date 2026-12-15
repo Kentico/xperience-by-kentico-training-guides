@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.formclass>
+  <ClassContactMapping>
+    <form>
+      <field column="ContactFirstName" enabled="true" guid="8fca17c7-b4c9-4fe3-8c4b-a27778892e17" mappedtofield="firstname" visible="true" />
+      <field column="ContactLastName" enabled="true" guid="add483aa-e45d-49c3-84ad-6a7a8e7b2ca4" mappedtofield="lastname" visible="true" />
+      <field column="ContactEmail" enabled="true" guid="1aa9a50f-c30a-4871-bf39-2866d5f8f65b" mappedtofield="email" visible="true" />
+      <field column="ContactBusinessPhone" enabled="true" guid="15555889-6504-4619-aeb0-2ea0b5652610" mappedtofield="businessphone" visible="true" />
+      <field column="TrainingGuidesContactInterest" enabled="true" guid="ad3d4d35-aad3-4663-bd36-7d6fafa53d37" mappedtofield="contactinterest" visible="true" />
+    </form>
+  </ClassContactMapping>
+  <ClassContactOverwriteEnabled>False</ClassContactOverwriteEnabled>
+  <ClassDisplayName>Content preference</ClassDisplayName>
+  <ClassFormDefinition>
+    <form>
+      <field column="Form_2026_12_02_08_31_54_856ID" columntype="integer" enabled="true" guid="5b3f4d1d-b646-47d0-a7b4-af0fe331940c" isPK="true" />
+      <field column="FormInserted" columnprecision="7" columntype="datetime" enabled="true" guid="af80c15e-2baf-40a6-84e0-0a9d74e820df" system="true">
+        <properties>
+          <fieldcaption>Form inserted</fieldcaption>
+        </properties>
+      </field>
+      <field column="FormUpdated" columnprecision="7" columntype="datetime" enabled="true" guid="aecae2c2-8aba-4e18-8703-84f25e44c94f" system="true">
+        <properties>
+          <fieldcaption>Form updated</fieldcaption>
+        </properties>
+      </field>
+      <field allowempty="true" column="FirstName" columnsize="500" columntype="text" enabled="true" guid="0c9bedf4-889d-42a3-b654-0f9070987483" visible="true">
+        <properties>
+          <fieldcaption>First name</fieldcaption>
+          <smart>False</smart>
+        </properties>
+        <settings>
+          <componentidentifier>Kentico.TextInput</componentidentifier>
+        </settings>
+        <validationrulesdata>
+          <FormValidationRuleConfiguration>
+            <ValidationRuleIdentifier>Kentico.MaximumStringLengthFormValidationRule</ValidationRuleIdentifier>
+            <RuleValues>
+              <ErrorMessage>Maximum allowed length of the input text is 100.</ErrorMessage>
+              <MaximumLength>100</MaximumLength>
+            </RuleValues>
+          </FormValidationRuleConfiguration>
+        </validationrulesdata>
+      </field>
+      <field allowempty="true" column="LastName" columnsize="500" columntype="text" enabled="true" guid="d3b4d391-00df-4912-abd8-b75803267841" visible="true">
+        <properties>
+          <fieldcaption>Last name</fieldcaption>
+          <smart>False</smart>
+        </properties>
+        <settings>
+          <componentidentifier>Kentico.TextInput</componentidentifier>
+        </settings>
+        <validationrulesdata>
+          <FormValidationRuleConfiguration>
+            <ValidationRuleIdentifier>Kentico.MaximumStringLengthFormValidationRule</ValidationRuleIdentifier>
+            <RuleValues>
+              <ErrorMessage>Maximum allowed length of the input text is 100.</ErrorMessage>
+              <MaximumLength>100</MaximumLength>
+            </RuleValues>
+          </FormValidationRuleConfiguration>
+        </validationrulesdata>
+      </field>
+      <field allowempty="true" column="Email" columnsize="500" columntype="text" enabled="true" guid="1d8ec7a7-287b-493e-a582-affb351f681e" visible="true">
+        <properties>
+          <fieldcaption>Email</fieldcaption>
+          <smart>False</smart>
+        </properties>
+        <settings>
+          <componentidentifier>Kentico.EmailInput</componentidentifier>
+        </settings>
+        <validationrulesdata>
+          <FormValidationRuleConfiguration>
+            <ValidationRuleIdentifier>Kentico.MaximumStringLengthFormValidationRule</ValidationRuleIdentifier>
+            <RuleValues>
+              <ErrorMessage>Maximum allowed length of the input text is 254.</ErrorMessage>
+              <MaximumLength>254</MaximumLength>
+            </RuleValues>
+          </FormValidationRuleConfiguration>
+        </validationrulesdata>
+      </field>
+      <field allowempty="true" column="ContactInterest" columnsize="200" columntype="text" enabled="true" guid="cfab80aa-91bd-4e5e-b022-b0d1aa8637c0" visible="true">
+        <properties>
+          <fieldcaption>
+            <![CDATA[I'm interested in:]]>
+          </fieldcaption>
+          <smart>False</smart>
+        </properties>
+        <settings>
+          <componentidentifier>Kentico.DropDown</componentidentifier>
+          <DataSource>
+<![CDATA[
+Nature;Nature
+Interviews;Interviews
+RestaurantServices;Restaurant services
+]]>
+          </DataSource>
+          <DataSourceValueSeparator>;</DataSourceValueSeparator>
+          <OptionLabel>Select topic you want to hear about</OptionLabel>
+        </settings>
+      </field>
+      <field allowempty="true" column="BusinessPhone" columnsize="500" columntype="text" enabled="true" guid="01bfb264-de06-4c27-b11a-13d83ed94248" visible="true">
+        <properties>
+          <fieldcaption>Business phone</fieldcaption>
+          <smart>False</smart>
+        </properties>
+        <settings>
+          <componentidentifier>Kentico.TextInput</componentidentifier>
+        </settings>
+      </field>
+      <field allowempty="true" column="ConsentAgreement" columntype="guid" enabled="true" guid="4b9b2828-fac2-4b1e-9d87-7cc042873d6f" visible="true">
+        <properties>
+          <fieldcaption>Consent agreement</fieldcaption>
+          <smart>False</smart>
+        </properties>
+        <settings>
+          <componentidentifier>Kentico.ConsentAgreement</componentidentifier>
+          <ConsentCodeName>TrainingGuides.CrmConsent</ConsentCodeName>
+        </settings>
+      </field>
+    </form>
+  </ClassFormDefinition>
+  <ClassGUID>24f43559-d967-4cf8-934a-c8f97cb04620</ClassGUID>
+  <ClassHasUnmanagedDbSchema>False</ClassHasUnmanagedDbSchema>
+  <ClassName>BizForm.ContentPreference</ClassName>
+  <ClassTableName>Form_Form_2026_12_02_08_31_54_856</ClassTableName>
+  <ClassType>Form</ClassType>
+  <ClassXmlSchema>
+<![CDATA[
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Form_Form_2026_12_02_08_31_54_856">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Form_2026_12_02_08_31_54_856ID" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="FormInserted" type="xs:dateTime" />
+              <xs:element name="FormUpdated" type="xs:dateTime" />
+              <xs:element name="FirstName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LastName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Email" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BusinessPhone" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ConsentAgreement" msdata:DataType="System.Guid, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e" type="xs:string" minOccurs="0" />
+              <xs:element name="ContactInterest" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//Form_Form_2026_12_02_08_31_54_856" />
+      <xs:field xpath="Form_2026_12_02_08_31_54_856ID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
+]]>
+  </ClassXmlSchema>
+</cms.formclass>

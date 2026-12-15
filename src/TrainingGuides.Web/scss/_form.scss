@@ -27,6 +27,13 @@
     font-weight: 700;
 }
 
+// Kentico renders each option of a Checkboxes or Radio buttons field in an inline <span>,
+// while Bootstrap's form-check expects one block per option, so each option gets its own line
+.form form .ktc-checkbox-list .ktc-checkbox,
+.form form .ktc-radio-list .ktc-radio {
+    display: block;
+}
+
 .form form .form-field .field-validation-error {
     position: absolute;
     bottom: -17px;

@@ -105,6 +105,11 @@ builder.Services
         ];
     });
 
+builder.Services.Configure<SystemEmailOptions>(options =>
+{
+    options.ServiceDomain = builder.Configuration["SystemEmailOptions:ServiceDomain"];
+});
+
 builder.Services.AddXperienceSmtp(options =>
 {
     options.Server = new SmtpServer { Host = "localhost", Port = 25 };

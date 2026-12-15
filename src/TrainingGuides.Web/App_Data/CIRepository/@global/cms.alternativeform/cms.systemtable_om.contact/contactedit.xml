@@ -202,6 +202,46 @@
       </field>
       <field column="TrainingGuidesContactishLastSynced" guid="e5b14458-dcab-42a1-9e2c-3b1b0db192ae" enabled="" />
       <field column="TrainingGuidesContactishLastUpdated" guid="86c90422-7136-47c9-8785-dfe187617dae" enabled="" />
+      <field column="TrainingGuidesContactCrmSyncStatus" enabled="true" guid="c392fd3f-4468-4307-ae1f-d19d5546d536" visible="true">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>CRM Sync status</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactCrmSyncedOn" enabled="true" guid="f0f563c4-4244-4d25-a07a-3ddecca7c27c" visible="true" order="38">
+        <settings>
+          <controlname>Kentico.Administration.DateTimeString</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>CRM synced on</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactCrmRecordId" guid="76364429-512d-453b-822f-bb33e71b7f0f" visible="true" enabled="" order="39">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>CRM Record ID</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
+      <field column="TrainingGuidesContactInterest" enabled="true" guid="1cf1b1ce-14b9-4816-aa85-66070f4674eb" visible="true">
+        <settings>
+          <controlname>Kentico.Administration.TextInput</controlname>
+        </settings>
+        <properties>
+          <explanationtextashtml>False</explanationtextashtml>
+          <fieldcaption>Contact interest</fieldcaption>
+          <fielddescriptionashtml>False</fielddescriptionashtml>
+        </properties>
+      </field>
     </form>
   </FormDefinition>
   <FormDisplayName>Contact edit</FormDisplayName>

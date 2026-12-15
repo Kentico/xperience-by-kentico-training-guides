@@ -13,6 +13,8 @@
   <ItemGroup>
     <AssemblyAttribute Include="CMS.AssemblyDiscoverableAttribute">
     </AssemblyAttribute>
+    <!-- Lets unit tests reach internal helpers (e.g. TriggerDispatchThrottle) without making them public API -->
+    <InternalsVisibleTo Include="TrainingGuides.Admin.Tests" />
   </ItemGroup>
 
   <ItemGroup>

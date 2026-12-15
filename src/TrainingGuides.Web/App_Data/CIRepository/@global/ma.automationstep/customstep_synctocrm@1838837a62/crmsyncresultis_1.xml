@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationstep>
+  <StepActionID>
+    <CodeName>Custom_condition</CodeName>
+    <GUID>ff6da34e-71d4-49f2-a828-b53c16142980</GUID>
+    <ObjectType>ma.automationaction</ObjectType>
+  </StepActionID>
+  <StepActionParameters>
+    <Parameters>
+      <CustomConditionIdentifier>TrainingGuides.CrmSyncResultCondition</CustomConditionIdentifier>
+      <Result>
+        <![CDATA["Failed"]]>
+      </Result>
+      <Source>
+        <![CDATA["process"]]>
+      </Source>
+    </Parameters>
+  </StepActionParameters>
+  <StepDefinition>
+    <Step xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <TimeoutEnabled>false</TimeoutEnabled>
+      <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
+      <SourcePoints>
+        <SourcePoint Guid="7d70b0e2-399d-4803-b01b-8c1cdbffb3ae">
+          <Label>True path</Label>
+          <Condition />
+          <Type>1</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+        <SourcePoint Guid="a82e93ba-ef05-4432-8864-10958d8e861a">
+          <Label>False path</Label>
+          <Type>2</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+      </SourcePoints>
+      <Position>
+        <X>-1</X>
+        <Y>-1</Y>
+      </Position>
+    </Step>
+  </StepDefinition>
+  <StepDisplayName>CRM sync failed</StepDisplayName>
+  <StepGUID>568d6a89-2780-42c7-9498-b38b0d2f7cee</StepGUID>
+  <StepName>CRMSyncResultIs_1</StepName>
+  <StepRolesSecurity>0</StepRolesSecurity>
+  <StepType>6</StepType>
+  <StepUsersSecurity>0</StepUsersSecurity>
+  <StepWorkflowID>
+    <CodeName>CustomStep_SyncToCRM</CodeName>
+    <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </StepWorkflowID>
+  <StepWorkflowType>3</StepWorkflowType>
+</ma.automationstep>

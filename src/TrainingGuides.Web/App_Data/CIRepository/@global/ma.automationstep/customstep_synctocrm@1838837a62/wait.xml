@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ma.automationstep>
+  <StepActionParameters />
+  <StepDefinition>
+    <Step xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <TimeoutEnabled>true</TimeoutEnabled>
+      <TimeoutInterval>minute;1/1/0001 12:00:00 AM;1;00:00:00;00:00:00</TimeoutInterval>
+      <TimeoutTarget>00000000-0000-0000-0000-000000000000</TimeoutTarget>
+      <SourcePoints>
+        <SourcePoint Guid="1ccfdedb-0e14-417d-9abd-ec456ce4eec0">
+          <Label>workflowsourcepoint.standard</Label>
+          <Type>0</Type>
+          <StepRolesSecurity>0</StepRolesSecurity>
+          <StepUsersSecurity>0</StepUsersSecurity>
+        </SourcePoint>
+      </SourcePoints>
+      <Position>
+        <X>-1</X>
+        <Y>-1</Y>
+      </Position>
+    </Step>
+  </StepDefinition>
+  <StepDisplayName>Wait 1 minute</StepDisplayName>
+  <StepGUID>a5b89adc-479e-4ccc-950d-590b8c726c7d</StepGUID>
+  <StepName>Wait</StepName>
+  <StepRolesSecurity>0</StepRolesSecurity>
+  <StepType>10</StepType>
+  <StepUsersSecurity>0</StepUsersSecurity>
+  <StepWorkflowID>
+    <CodeName>CustomStep_SyncToCRM</CodeName>
+    <GUID>a5755b06-1bc8-4500-9b87-952f7e0b7d9b</GUID>
+    <ObjectType>ma.automationprocess</ObjectType>
+  </StepWorkflowID>
+  <StepWorkflowType>3</StepWorkflowType>
+</ma.automationstep>
