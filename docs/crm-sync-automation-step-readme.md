@@ -42,14 +42,14 @@ The action does the work; the condition reads what happened. **The sync** select
 | Process data, `CrmSyncResultData` | Result, record ID, record type, attempt time (UTC), reason | This process instance; the latest sync step overwrites earlier ones |
 | Contact field `TrainingGuidesContactCrmSyncStatus` | Result, on every attempt | The contact, across all processes |
 | Contact fields `TrainingGuidesContactCrmRecordId`, `TrainingGuidesContactCrmSyncedOn` | Record ID, time (server local) | Written on success only, so a failed attempt keeps the pointer to the existing CRM record |
-| Activity `crm-sync` | Timeline entry describing the outcome | When activity logging is on and the contact has a previous activity with a channel |
+| Activity `CRMSync` | Timeline entry describing the outcome | When activity logging is on and the contact has a previous activity with a channel |
 | Event log | Redacted payload before a send; diagnostic details for CRM errors | Use for troubleshooting, not for branching |
 
 ## Run the sample
 
 1. Restore the Continuous Integration repository for `TrainingGuides.Web`. In **Automation**, enable *Custom step: Sync to CRM*.
 2. On the live site, submit the *Content preference* form with an email address and agree to `TrainingGuides.CrmConsent`.
-3. Check the contact's CRM status for the outcome. If the step logged an activity, you'll also see `crm-sync` on the contact's timeline. To inspect what the client received, look for the redacted payload in the event log.
+3. Check the contact's CRM status for the outcome. If the step logged an activity, you'll also see a **CRM sync** activity (`CRMSync`) on the contact's timeline. To inspect what the client received, look for the redacted payload in the event log.
 4. To exercise the retry branch, set `Simulation:FailureRatePercent` to `100` in the [environment settings](#environment-settings), restart the application, and submit again. Both the initial call and its retry will fail at this setting. Restore the previous value and restart after the test.
 
 ## What to bring into another project
@@ -59,7 +59,7 @@ Registering the action makes it available in Automation Builder. It doesn't crea
 | Object | Where | Details |
 |---|---|---|
 | Contact fields | *Contact management* → Contact class | `TrainingGuidesContactCrmSyncStatus` (text, 20), `TrainingGuidesContactCrmRecordId` (text, 100), `TrainingGuidesContactCrmSyncedOn` (date and time). Field names are constants in `CrmSyncResults`. Show them in the read-only contact UI forms only; the step owns their values. |
-| Activity type | *Contact management* → Activity types | Code name `crm-sync` (`CrmSyncActivityLogger.ACTIVITY_TYPE`), enabled |
+| Activity type | *Contact management* → Activity types | Code name `CRMSync` (`CrmSyncActivityLogger.ACTIVITY_TYPE`), enabled |
 | Consent | *Data protection* → Consents | `TrainingGuides.CrmConsent`. `CrmConsentInstaller` creates it on startup when it is missing. |
 | Consent field | The form that starts the process | A consent agreement field for `TrainingGuides.CrmConsent` |
 | Optional contact field | Contact class | `TrainingGuidesContactInterest` (text, 200, caption *Contact interest*), used by the demo process to show *Include contact fields* |

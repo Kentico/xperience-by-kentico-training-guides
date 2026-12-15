@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 namespace TrainingGuides.Admin.Automation.CrmSync;
 
 /// <summary>
-/// Writes the <c>crm-sync</c> custom activity that puts a sync on the contact's timeline.
+/// Writes the <c>CRMSync</c> custom activity that puts a sync on the contact's timeline.
 /// </summary>
 /// <remarks>
 /// Inserts <see cref="ActivityInfo"/> directly rather than going through <c>ICustomActivityLogger</c>,
@@ -33,7 +33,7 @@ public class CrmSyncActivityLogger(
     /// Code name of the custom activity type. Registered in the admin UI under
     /// <c>Contact management - Activity types</c>, and captured in continuous integration.
     /// </summary>
-    public const string ACTIVITY_TYPE = "crm-sync";
+    public const string ACTIVITY_TYPE = "CRMSync";
 
     public async Task Log(
         ContactInfo contact,
