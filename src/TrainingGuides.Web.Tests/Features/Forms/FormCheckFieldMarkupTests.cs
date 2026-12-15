@@ -53,6 +53,7 @@ public class FormCheckFieldMarkupTests
 
         FormCheckFieldMarkup.Apply(configuration, ConsentAgreementComponent.IDENTIFIER);
 
+        Assert.NotNull(configuration.ComponentWrapperConfiguration);
         Assert.Equal("div", configuration.ComponentWrapperConfiguration.ElementName);
         Assert.Equal("form-check", configuration.ComponentWrapperConfiguration.HtmlAttributes["class"]);
     }
