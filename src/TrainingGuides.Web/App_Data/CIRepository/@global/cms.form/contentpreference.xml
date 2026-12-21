@@ -50,7 +50,12 @@
   </FormClassID>
   <FormDisplayName>Content preference</FormDisplayName>
   <FormGUID>0565b8d9-8e55-40ec-98ba-602bc99df3f4</FormGUID>
-  <FormItems>0</FormItems>
+  <FormItems>14</FormItems>
   <FormLogActivity>True</FormLogActivity>
   <FormName>ContentPreference</FormName>
+  <FormWorkspaceID>
+    <CodeName>KenticoDefault</CodeName>
+    <GUID>43f674d6-540d-4f91-8c19-608b5bddb2f2</GUID>
+    <ObjectType>cms.workspace</ObjectType>
+  </FormWorkspaceID>
 </cms.form>

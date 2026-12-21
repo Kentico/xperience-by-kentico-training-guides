@@ -35,7 +35,6 @@
     <GUID>0d650be6-b050-46c5-8a4c-b1e8afe2b052</GUID>
     <ObjectType>cms.resource</ObjectType>
   </ClassResourceID>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>Integration_SyncLog</ClassTableName>
   <ClassType>Other</ClassType>
 </cms.class>
