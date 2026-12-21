@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.settingskey>
+  <KeyCategoryID>
+    <CodeName>CMS.System.Channels</CodeName>
+    <ObjectType>cms.settingscategory</ObjectType>
+  </KeyCategoryID>
+  <KeyDescription>
+    <![CDATA[{$base.settings.settingskey.cmschanneltypefolderthreshold.description$}]]>
+  </KeyDescription>
+  <KeyDisplayName>
+    <![CDATA[{$base.settings.settingskey.cmschanneltypefolderthreshold$}]]>
+  </KeyDisplayName>
+  <KeyExplanationText />
+  <KeyGUID>3c43f503-7d79-4fd9-95f8-de628bf96fc5</KeyGUID>
+  <KeyIsCustom>False</KeyIsCustom>
+  <KeyIsHidden>False</KeyIsHidden>
+  <KeyName>CMSChannelTypeFolderThreshold</KeyName>
+  <KeyOrder>2</KeyOrder>
+  <KeyType>int</KeyType>
+  <KeyValidation>\d+</KeyValidation>
+  <KeyValue>3</KeyValue>
+</cms.settingskey>

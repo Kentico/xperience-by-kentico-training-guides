@@ -40,7 +40,6 @@
     <GUID>b1640241-8905-4845-ac9a-0301cb60cb63</GUID>
     <ObjectType>cms.resource</ObjectType>
   </ClassResourceID>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>Staging_Synchronization</ClassTableName>
   <ClassType>Other</ClassType>
 </cms.class>

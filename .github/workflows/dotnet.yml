@@ -1,4 +1,4 @@
-# This workflow will build a .NET project
+# This workflow builds the solution and runs all unit tests
 # For more information, see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
 
 name: Build and run unit tests
@@ -20,19 +20,38 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+
+    # Uses the SDK pinned in src/global.json, so CI builds with the same SDK as the repository
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        global-json-file: src/global.json
+
+    # Learners create a database with the dbmanager tool and restore the CI data into it,
+    # so the Xperience packages, the dbmanager tool and the CI data must be on the same version
+    - name: Check Xperience version consistency
+      shell: bash
+      run: |
+        tool=$(grep -A1 '"kentico.xperience.dbmanager"' .config/dotnet-tools.json | grep -oP '"version":\s*"\K[^"]+')
+        ci=$(grep -oP '<KeyValue>\K[^<]+' src/TrainingGuides.Web/App_Data/CIRepository/@global/cms.settingskey/cmsdbversion.xml)
+        echo "dbmanager tool: $tool, CI data: $ci"
+        status=0
+        if [ "$tool" != "$ci" ]; then echo "::error::The CI data is on $ci, the dbmanager tool on $tool"; status=1; fi
+        # Product packages only: integrations released on their own schedule are not listed here
+        while read -r package version; do
+          echo "$package: $version"
+          if [ "$version" != "$tool" ]; then echo "::error::$package is $version, expected $tool"; status=1; fi
+        done < <(grep -ioP '<PackageVersion\s+Include="\Kkentico\.xperience\.(admin|azurestorage|core|imageprocessing|managementapi|mjml|webapp)"\s+Version="[^"]+' src/Directory.Packages.props | sed -E 's/"\s+Version="/ /')
+        exit $status
+
+    # Not --locked-mode: on finished, the lock file pins Microsoft.AspNetCore.App.Internal.Assets, an implicit
+    # package whose version follows the .NET SDK patch, so a locked restore fails whenever the runner's SDK differs
     - name: Restore dependencies
-      run: |
-        cd src/TrainingGuides.Web
-        dotnet restore
+      run: dotnet restore src/TrainingGuides.sln
+
     - name: Build
-      run: |
-        cd src/TrainingGuides.Web
-        dotnet build --no-restore
+      run: dotnet build src/TrainingGuides.sln --no-restore
+
+    # Runs every test project in the solution
     - name: Test
-      run: |
-        cd src/TrainingGuides.Web.Tests
-        dotnet test --verbosity normal
+      run: dotnet test src/TrainingGuides.sln --no-build --verbosity normal

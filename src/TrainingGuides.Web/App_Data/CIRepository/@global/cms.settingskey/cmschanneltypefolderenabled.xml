@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cms.settingskey>
+  <KeyCategoryID>
+    <CodeName>CMS.System.Channels</CodeName>
+    <ObjectType>cms.settingscategory</ObjectType>
+  </KeyCategoryID>
+  <KeyDescription>
+    <![CDATA[{$base.settings.settingskey.cmschanneltypefolderenabled.description$}]]>
+  </KeyDescription>
+  <KeyDisplayName>
+    <![CDATA[{$base.settings.settingskey.cmschanneltypefolderenabled$}]]>
+  </KeyDisplayName>
+  <KeyExplanationText />
+  <KeyGUID>11e8007e-1816-4161-814c-273805ce870c</KeyGUID>
+  <KeyIsCustom>False</KeyIsCustom>
+  <KeyIsHidden>False</KeyIsHidden>
+  <KeyName>CMSChannelTypeFolderEnabled</KeyName>
+  <KeyOrder>1</KeyOrder>
+  <KeyType>boolean</KeyType>
+  <KeyValue>True</KeyValue>
+</cms.settingskey>
