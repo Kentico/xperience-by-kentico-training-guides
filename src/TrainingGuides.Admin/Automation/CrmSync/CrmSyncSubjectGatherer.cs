@@ -123,10 +123,10 @@ public class CrmSyncSubjectGatherer(
             return (null, null, null);
         }
 
-        // Static and synchronous, because this project runs Xperience 31.9.1, which does not register
-        // IInfoProvider<DataClassInfo>. A later refresh adds it ("Injectable provider for data classes",
-        // https://docs.kentico.com/changelog); after updating, inject IInfoProvider<DataClassInfo> and call
-        // GetAsync(form.FormClassID, cancellationToken) instead.
+        // Static and synchronous. This code was written against Xperience 31.9.1, which did not register
+        // IInfoProvider<DataClassInfo>. Current versions do ("Injectable provider for data classes",
+        // https://docs.kentico.com/changelog), so this can be replaced by injecting IInfoProvider<DataClassInfo>
+        // and calling GetAsync(form.FormClassID, cancellationToken) instead.
         var formClass = DataClassInfoProvider.GetDataClassInfo(form.FormClassID);
 
         // BizFormItemProvider is the documented API for reading form records, and the docs show no asynchronous or

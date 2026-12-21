@@ -5,7 +5,7 @@ When a visitor submits the *Content preference* form, the built-in **Form** trig
 You can run the sample without a Dynamics account. The action reads Xperience data and records the outcome in Xperience, but its `ICrmClient` implementation simulates the CRM write. To connect a live CRM, you replace the client rather than rewriting the automation process.
 
 - Code: `src/TrainingGuides.Admin/Automation/CrmSync/`
-- Xperience version: 31.9.1
+- Xperience version: 32.0.1
 - Demo process (CI repository): *Custom step: Sync to CRM*, disabled by default
 - Tests: `src/TrainingGuides.Admin.Tests/Automation/CrmSync/`
 
@@ -131,9 +131,11 @@ tables also need the custom `tg_*` columns listed in `DynamicsSchema`.
 
 ## Known limitations
 
-- **Static data class provider.** `CrmSyncSubjectGatherer` calls `DataClassInfoProvider.GetDataClassInfo`,
-  because Xperience 31.9.1 does not register `IInfoProvider<DataClassInfo>`. After updating to a version
-  that does, inject it and call `GetAsync`.
+- **Static data class provider.** `CrmSyncSubjectGatherer` calls `DataClassInfoProvider.GetDataClassInfo`.
+  The sample was written against Xperience 31.9.1, which did not register `IInfoProvider<DataClassInfo>`.
+  Current versions do (see *Injectable provider for data classes* in the
+  [changelog](https://docs.kentico.com/changelog)), so this call can be replaced by injecting
+  `IInfoProvider<DataClassInfo>` and calling `GetAsync(form.FormClassID, cancellationToken)`.
 - **Form data comes from the built-in trigger's data.** The source form and form answers are read from
   `FormSubmissionTriggerData`. A process started by another trigger sends the record without them.
 - **Concurrent edits.** `Record` reloads the contact before saving to narrow the window in which it could
