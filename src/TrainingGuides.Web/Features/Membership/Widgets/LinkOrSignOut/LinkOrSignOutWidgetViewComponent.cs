@@ -61,7 +61,7 @@ public class LinkOrSignOutWidgetViewComponent : ViewComponent
         if (isAuthenticated)
         {
             string baseUrl = httpRequestService.GetBaseUrl();
-            string currentPageUrl = await httpRequestService.GetCurrentPageUrlForLanguage(preferredLanguageCode);
+            string? currentPageUrl = await httpRequestService.GetCurrentPageUrlForLanguage(preferredLanguageCode);
 
             model = new LinkOrSignOutWidgetViewModel()
             {

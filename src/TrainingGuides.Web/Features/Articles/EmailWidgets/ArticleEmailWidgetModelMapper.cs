@@ -36,7 +36,7 @@ public class ArticleEmailWidgetModelMapper : IComponentModelMapper<ArticleEmailW
 
         var articlePage = await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ArticlePage>(contentItemGuid, 2, true, languageName);
 
-        string articlePageUrl = articlePage.GetUrl().AbsoluteUrl;
+        string articlePageUrl = articlePage?.GetUrl().AbsoluteUrl ?? string.Empty;
 
         var schemaArticle = articlePage?.ArticlePageArticleContent.FirstOrDefault();
         var oldArticle = articlePage?.ArticlePageContent.FirstOrDefault();

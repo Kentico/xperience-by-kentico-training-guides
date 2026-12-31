@@ -1,21 +1,24 @@
 using Kentico.Content.Web.Mvc.Routing;
 using Microsoft.Extensions.Localization;
+using TrainingGuides.Web.Features.Membership.Controllers;
 using TrainingGuides.Web.Features.Shared.Helpers;
-using TrainingGuides.Web.Features.Shared.Services;
 
 namespace TrainingGuides.Web.Features.Membership.Profile;
 
 public class UpdateProfileService : IUpdateProfileService
 {
-    private readonly IHttpRequestService httpRequestService;
+    private readonly IHttpContextAccessor httpContextAccessor;
+    private readonly LinkGenerator linkGenerator;
     private readonly IPreferredLanguageRetriever preferredLanguageRetriever;
     private readonly IStringLocalizer<SharedResources> stringLocalizer;
 
-    public UpdateProfileService(IHttpRequestService httpRequestService,
+    public UpdateProfileService(IHttpContextAccessor httpContextAccessor,
+        LinkGenerator linkGenerator,
         IPreferredLanguageRetriever preferredLanguageRetriever,
         IStringLocalizer<SharedResources> stringLocalizer)
     {
-        this.httpRequestService = httpRequestService;
+        this.httpContextAccessor = httpContextAccessor;
+        this.linkGenerator = linkGenerator;
         this.preferredLanguageRetriever = preferredLanguageRetriever;
         this.stringLocalizer = stringLocalizer;
     }
@@ -44,9 +47,21 @@ public class UpdateProfileService : IUpdateProfileService
             FullName = guidesMember?.FullName ?? string.Empty,
             Created = guidesMember?.Created ?? DateTime.MinValue,
             Roles = roleViewModels,
-            ActionUrl = httpRequestService.GetAbsoluteUrlForPath(ApplicationConstants.UPDATE_PROFILE_ACTION_PATH, true),
+            ActionUrl = GetActionUrl(),
             SubmitButtonText = stringLocalizer["Submit"],
             Title = stringLocalizer["Update profile"]
         };
     }
+
+    // The language route value fills the language segment of the action's route
+    private string GetActionUrl() =>
+        linkGenerator.GetPathByAction(
+            httpContextAccessor.HttpContext!,
+            nameof(MemberManagementController.UpdateProfile),
+            "MemberManagement",
+            new RouteValueDictionary
+            {
+                [ApplicationConstants.LANGUAGE_KEY] = preferredLanguageRetriever.Get()
+            })
+        ?? string.Empty;
 }

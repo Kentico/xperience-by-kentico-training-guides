@@ -1,8 +1,11 @@
 using Kentico.Content.Web.Mvc.Routing;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Routing;
+using Microsoft.AspNetCore.Routing;
 using Moq;
 using TrainingGuides.Web.Features.Membership.Services;
 using TrainingGuides.Web.Features.Membership.Widgets.Registration;
-using TrainingGuides.Web.Features.Shared.Services;
+using TrainingGuides.Web.Features.Shared.Helpers;
 using Xunit;
 
 namespace TrainingGuides.Web.Tests.Features.Membership.Widgets.Registration;
@@ -10,7 +13,7 @@ namespace TrainingGuides.Web.Tests.Features.Membership.Widgets.Registration;
 public class RegistrationWidgetViewComponentTests
 {
     private readonly RegistrationWidgetViewComponent viewComponent;
-    private readonly Mock<IHttpRequestService> httpRequestServiceMock;
+    private readonly Mock<IUrlHelper> urlHelperMock;
     private readonly Mock<IMembershipService> membershipServiceMock;
     private readonly Mock<IPreferredLanguageRetriever> preferredLanguageRetrieverMock;
     private readonly RegistrationWidgetProperties referenceProperties;
@@ -25,13 +28,13 @@ public class RegistrationWidgetViewComponentTests
     private const string FAMILY_NAME_LABEL = "Family Name";
     private const string FAMILY_NAME_FIRST_LABEL = "Family Name First";
     private const string FAVORITE_COFFEE_LABEL = "Favorite Coffee";
-    private const string BASE_URL = "http://localhost:5000";
 
     public RegistrationWidgetViewComponentTests()
     {
-        httpRequestServiceMock = new Mock<IHttpRequestService>();
-        httpRequestServiceMock.Setup(x => x.GetAbsoluteUrlForPath(It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<Microsoft.AspNetCore.Http.QueryString?>()))
-            .Returns((string path, bool alwaysIncludeLanguage, Microsoft.AspNetCore.Http.QueryString? queryString) => $"{BASE_URL}{path}");
+        urlHelperMock = new Mock<IUrlHelper>();
+        urlHelperMock.Setup(x => x.Action(It.IsAny<UrlActionContext>()))
+            .Returns((UrlActionContext context) =>
+                $"/{new RouteValueDictionary(context.Values)[ApplicationConstants.LANGUAGE_KEY]}/{context.Controller}/{context.Action}");
 
         preferredLanguageRetrieverMock = new Mock<IPreferredLanguageRetriever>();
         preferredLanguageRetrieverMock.Setup(x => x.Get()).Returns("en");
@@ -39,7 +42,10 @@ public class RegistrationWidgetViewComponentTests
         membershipServiceMock = new Mock<IMembershipService>();
         membershipServiceMock.Setup(x => x.IsMemberAuthenticated()).ReturnsAsync(true);
 
-        viewComponent = new RegistrationWidgetViewComponent(httpRequestServiceMock.Object, membershipServiceMock.Object);
+        viewComponent = new RegistrationWidgetViewComponent(preferredLanguageRetrieverMock.Object, membershipServiceMock.Object)
+        {
+            Url = urlHelperMock.Object
+        };
 
         referenceProperties = new RegistrationWidgetProperties()
         {
@@ -59,10 +65,12 @@ public class RegistrationWidgetViewComponentTests
     }
 
     [Fact]
-    public async Task BuildWidgetViewModel_ReturnsWidgetViewModel_WithBaseUrlSet()
+    public async Task BuildWidgetViewModel_SetsActionUrl_ToRegisterAction_InPreferredLanguage()
     {
+        preferredLanguageRetrieverMock.Setup(x => x.Get()).Returns("es");
+
         var viewModel = await viewComponent.BuildWidgetViewModel(referenceProperties);
-        Assert.NotEmpty(viewModel.ActionUrl);
+        Assert.Equal($"/es{ApplicationConstants.REGISTER_ACTION_PATH}", viewModel.ActionUrl);
     }
 
     [Fact]

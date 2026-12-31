@@ -371,16 +371,8 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
     }
 
     /// <inheritdoc />
-    /// using the "old way" of retrieving content here, because we don't know the exact page type of the webpage item requested. Most of the new ContentRetriever API methods require a specific type and won't accept an interface,
-    /// e.g., contentRetriever.RetrieveContentByGuids<IWebPageFieldsSource>.
-    ///
-    /// An alternative method could be implemented using the ContentRetriever API, but it would still require a listing of all page types:
-    /// var pages = await contentRetriever.RetrievePagesOfContentTypes<IWebPageFieldsSource>(
-    //      [ List of all pages content types ],
-    //      parameters,
-    //      query => query.Where(where => where.WhereEquals(nameof(ContentItemFields.ContentItemGUID), pageContentItemGuid)),
-    //      RetrievalCacheSettings.CacheDisabled,
-    //      configureModel: null);
+    /// This method shows a content item query, which loads the page without knowing its content type.
+    /// The ContentRetriever API can do the same with RetrieveAllPages<IWebPageFieldsSource>, see RetrieveWebPageForUrlByContentItemGuid.
     public async Task<IWebPageFieldsSource?> RetrieveWebPageByContentItemGuid(
         Guid pageContentItemGuid,
         int depth = 2,
@@ -461,7 +453,9 @@ public class ContentItemRetrieverService : IContentItemRetrieverService
         var builder = new ContentItemQueryBuilder()
             .ForContentTypes(query => query
                 .WithLinkedItems(depth, options => options.IncludeWebPageData(true))
-                .ForWebsite(webSiteChannelContext.WebsiteChannelName))
+                .ForWebsite(webSiteChannelContext.WebsiteChannelName)
+                // Builds URLs of fallback pages in the requested language
+                .SetUrlLanguageBehavior(UrlLanguageBehavior.UseRequestedLanguage))
         .Parameters(parameters)
         .InLanguage(languageName ?? preferredLanguageRetriever.Get());
 

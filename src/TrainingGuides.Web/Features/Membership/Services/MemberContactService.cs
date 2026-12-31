@@ -53,7 +53,7 @@ public class MemberContactService : IMemberContactService
             _ = newContact.SetValue(FAVORITE_COFFEE_FIELD_NAME, guidesMember.FavoriteCoffee);
         }
 
-        // Sets the Member ID of the current contact
+        // Sets the member ID of the new contact
         _ = newContact.SetValue(MEMBER_ID_FIELD_NAME, guidesMember.Id);
 
         // For data security, do not overwrite contact email address if it is already set

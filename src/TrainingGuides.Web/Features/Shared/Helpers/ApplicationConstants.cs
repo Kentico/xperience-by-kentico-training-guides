@@ -6,6 +6,7 @@ internal static class ApplicationConstants
     public const string LANGUAGE_KEY = "language";
 
     //Membership
+    public const string EXPECTED_HOME_PATH = "/Home";
     public const string EXPECTED_SIGN_IN_PATH = "/Membership/Sign_in";
     public const string EXPECTED_REGISTER_PATH = "/Membership/Register";
     public const string ACCESS_DENIED_ACTION_PATH = "/Authentication/AccessDenied";

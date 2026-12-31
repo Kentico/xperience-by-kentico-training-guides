@@ -10,7 +10,6 @@ using Microsoft.Extensions.Localization;
 using TrainingGuides.Web.Features.Membership.Profile;
 using TrainingGuides.Web.Features.Shared.Helpers;
 using TrainingGuides.Web.Features.Shared.Logging;
-using TrainingGuides.Web.Features.Shared.Services;
 
 namespace TrainingGuides.Web.Features.Membership.Services;
 
@@ -22,7 +21,6 @@ public class MembershipService(
     IMemberContactService memberContactService,
     IWebPageUrlRetriever webPageUrlRetriever,
     IWebsiteChannelContext websiteChannelContext,
-    IHttpRequestService httpRequestService,
     IStringLocalizer<SharedResources> stringLocalizer) : IMembershipService
 {
     /// <inheritdoc/>
@@ -98,7 +96,7 @@ public class MembershipService(
             return createResult;
         }
 
-        var addToBasicRoleResult = await userManager.AddToRoleAsync(guidesMember, GuidesRoleNames.BASIC_MEMBER);
+        var addToBasicRoleResult = await AddToBasicRole(guidesMember);
 
         if (addToBasicRoleResult.Succeeded)
         {
@@ -120,6 +118,29 @@ public class MembershipService(
         }
 
         return addToBasicRoleResult;
+    }
+
+    private async Task<IdentityResult> AddToBasicRole(GuidesMember guidesMember)
+    {
+        try
+        {
+            return await userManager.AddToRoleAsync(guidesMember, GuidesRoleNames.BASIC_MEMBER);
+        }
+        catch (InvalidOperationException ex)
+        {
+            // The member store throws an exception when the role does not exist.
+            logger.LogError(EventIds.MemberRegistration,
+                ex,
+                "An error occurred while assigning role {RoleName} to member {UserName}.",
+                GuidesRoleNames.BASIC_MEMBER,
+                guidesMember.UserName);
+
+            return IdentityResult.Failed(new IdentityError
+            {
+                Code = "RoleAssignmentFailed",
+                Description = stringLocalizer["Registration failed."]
+            });
+        }
     }
 
     private async Task<bool> UsernameEmailCollision(GuidesMember guidesMember)
@@ -209,6 +230,10 @@ public class MembershipService(
         await userManager.ResetPasswordAsync(member, token, password);
 
     /// <inheritdoc />
+    public async Task<string> GetHomeUrl(string language, bool absoluteURL = false)
+        => await GetPageUrl(ApplicationConstants.EXPECTED_HOME_PATH, language, absoluteURL);
+
+    /// <inheritdoc />
     public async Task<string> GetSignInUrl(string language, bool absoluteURL = false)
         => await GetPageUrl(ApplicationConstants.EXPECTED_SIGN_IN_PATH, language, absoluteURL);
 
@@ -253,14 +278,13 @@ public class MembershipService(
 
     private async Task<string> GetPageUrl(string expectedPagePath, string language, bool absoluteURL = false)
     {
-        var signInUrl = await webPageUrlRetriever.Retrieve(
+        var pageUrl = await webPageUrlRetriever.Retrieve(
             webPageTreePath: expectedPagePath,
             websiteChannelName: websiteChannelContext.WebsiteChannelName,
             languageName: language
         );
 
-        return absoluteURL ?
-            httpRequestService.GetAbsoluteUrlForPath(signInUrl.RelativePath.TrimStart('~'), false)
-            : signInUrl.RelativePath;
+        // The absolute URL carries the domain configured for the language of the page
+        return absoluteURL ? pageUrl.AbsoluteUrl : pageUrl.RelativePath;
     }
 }

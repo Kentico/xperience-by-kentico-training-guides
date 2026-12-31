@@ -1,3 +1,4 @@
+using CMS.ContentEngine;
 using CMS.Websites;
 using Kentico.Content.Web.Mvc.Routing;
 using Microsoft.AspNetCore.Html;
@@ -6,7 +7,6 @@ using Moq;
 using TrainingGuides.Web.Features.Articles;
 using TrainingGuides.Web.Features.Articles.Services;
 using TrainingGuides.Web.Features.Membership.Services;
-using TrainingGuides.Web.Features.Shared.Services;
 using Xunit;
 
 namespace TrainingGuides.Web.Tests.Features.Articles.Services;
@@ -14,7 +14,6 @@ namespace TrainingGuides.Web.Tests.Features.Articles.Services;
 public class ArticlePageServiceTests
 {
     private readonly Mock<IStringLocalizer<SharedResources>> stringLocalizerMock;
-    private readonly Mock<IHttpRequestService> httpRequestServiceMock;
     private readonly Mock<IMembershipService> membershipServiceMock;
     private readonly Mock<IPreferredLanguageRetriever> preferredLanguageRetrieverMock;
     private readonly Mock<ArticlePageService> articlePageServiceMock;
@@ -29,13 +28,12 @@ public class ArticlePageServiceTests
     public ArticlePageServiceTests()
     {
         stringLocalizerMock = new Mock<IStringLocalizer<SharedResources>>();
-        httpRequestServiceMock = new Mock<IHttpRequestService>();
+        stringLocalizerMock.Setup(x => x[It.IsAny<string>()]).Returns((string name) => new LocalizedString(name, name));
         membershipServiceMock = new Mock<IMembershipService>();
         preferredLanguageRetrieverMock = new Mock<IPreferredLanguageRetriever>();
 
         articlePageServiceMock = new Mock<ArticlePageService>(
             stringLocalizerMock.Object,
-            httpRequestServiceMock.Object,
             membershipServiceMock.Object,
             preferredLanguageRetrieverMock.Object);
 
@@ -155,5 +153,39 @@ public class ArticlePageServiceTests
         var articlePage = BuildSampleArticlePageWithNewRFSArticle();
         var articlePageViewModel = articlePageServiceMock.Object.GetArticlePageViewModel(articlePage);
         Assert.Equal(referenceArticleViewModel.Url, articlePageViewModel.Url);
+    }
+
+    // links for visitors who need to sign in
+
+    [Fact]
+    public async Task GetArticlePageViewModelWithSecurity_WhenSignInRequired_ReturnsModel_WithSignInUrl_OnDomainOfTheLanguage()
+    {
+        SetUpAnonymousVisitor(signInUrl: "https://es.example.com/membership/sign-in");
+
+        var articlePageViewModel = await articlePageServiceMock.Object.GetArticlePageViewModelWithSecurity(BuildSampleArticlePageWithNewRFSArticle());
+
+        var url = new Uri(articlePageViewModel.Url);
+        Assert.Equal("https://es.example.com/membership/sign-in", url.GetLeftPart(UriPartial.Path));
+        Assert.Equal($"?returnUrl={ARTICLE_URL}", url.Query);
+        Assert.True(articlePageViewModel.RequiresSignIn);
+    }
+
+    [Fact]
+    public async Task GetArticlePageViewModelWithSecurity_WhenSignInPageHasNoUrl_ReturnsModel_WithArticleUrlSet()
+    {
+        SetUpAnonymousVisitor(signInUrl: string.Empty);
+
+        var articlePageViewModel = await articlePageServiceMock.Object.GetArticlePageViewModelWithSecurity(BuildSampleArticlePageWithNewRFSArticle());
+
+        Assert.Equal(ARTICLE_URL, articlePageViewModel.Url);
+        Assert.True(articlePageViewModel.RequiresSignIn);
+    }
+
+    private void SetUpAnonymousVisitor(string signInUrl)
+    {
+        preferredLanguageRetrieverMock.Setup(x => x.Get()).Returns("es");
+        membershipServiceMock.Setup(x => x.CanCurrentUserAccessContentItem(It.IsAny<IContentItemFieldsSource>())).Returns(false);
+        membershipServiceMock.Setup(x => x.IsMemberAuthenticated()).ReturnsAsync(false);
+        membershipServiceMock.Setup(x => x.GetSignInUrl("es", true)).ReturnsAsync(signInUrl);
     }
 }

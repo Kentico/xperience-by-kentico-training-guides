@@ -52,14 +52,21 @@ public class AuthenticationController(
 
         string returnPath = string.IsNullOrWhiteSpace(returnUrl)
             ? (model.DefaultRedirectPageGuid == Guid.Empty
-                ? "/"
-                : (await httpRequestService.GetPageRelativeUrl(model.DefaultRedirectPageGuid, preferredLanguageRetriever.Get())).TrimStart('~'))
+                ? "~/"
+                : await httpRequestService.GetPageRelativeUrl(model.DefaultRedirectPageGuid, preferredLanguageRetriever.Get()))
             : EnsureRelativeReturnUrl(returnUrl);
 
-        string absoluteReturnUrl = httpRequestService.GetAbsoluteUrlForPath(returnPath, false);
+        // Resolves the ~ at the start of page paths to the path base of the application
+        string redirectUrl = Url.Content(returnPath);
+
+        // Uses the home page if the address leads to another site
+        if (!Url.IsLocalUrl(redirectUrl))
+        {
+            redirectUrl = Url.Content("~/");
+        }
 
         return signInResult.Succeeded
-            ? RenderSuccess(absoluteReturnUrl)
+            ? RenderSuccess(redirectUrl)
             : RenderError(model);
     }
 
@@ -72,9 +79,7 @@ public class AuthenticationController(
 
         string redirectPath = EnsureRelativeReturnUrl(model.RedirectUrl);
 
-        string redirectUrl = httpRequestService.GetAbsoluteUrlForPath(redirectPath, false);
-
-        return Redirect(redirectUrl);
+        return LocalRedirect(Url.Content(redirectPath));
     }
 
     [HttpGet(ApplicationConstants.EXPECTED_SIGN_IN_PATH)]
@@ -82,15 +87,20 @@ public class AuthenticationController(
     {
         string language = ResolveLanguageFromReturnUrlOrPreferred(returnUrl);
 
-        string signInUrl = await membershipService.GetSignInUrl(language, false);
+        string signInUrl = await membershipService.GetSignInUrl(language, true);
+
+        // The URL is empty when the sign-in page or the domain of the language doesn't exist
+        if (string.IsNullOrEmpty(signInUrl))
+        {
+            return NotFound();
+        }
 
         string query = string.IsNullOrWhiteSpace(returnUrl)
             ? string.Empty
             : QueryString.Create(ApplicationConstants.RETURN_URL_PARAMETER, returnUrl).ToString();
 
-        var redirectUrl = new UriBuilder(httpRequestService.GetBaseUrl())
+        var redirectUrl = new UriBuilder(signInUrl)
         {
-            Path = signInUrl.TrimStart('~'),
             Query = query
         };
 
@@ -143,7 +153,7 @@ public class AuthenticationController(
                 return language;
             }
         }
-        // Since this controller action has no language in its path, this will return the channel default.
+        // Without a language in the path, returns the primary language of the channel or the language of the domain.
         return preferredLanguageRetriever.Get();
     }
 
