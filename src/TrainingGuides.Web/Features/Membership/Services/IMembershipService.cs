@@ -103,11 +103,19 @@ public interface IMembershipService
     Task<IdentityResult> ResetPassword(GuidesMember member, string token, string newPassword);
 
     /// <summary>
+    /// Gets the URL of the expected home page in the provided language.
+    /// </summary>
+    /// <param name="language">The required language to retrieve.</param>
+    /// <param name="absoluteURL">Whether to return an absolute URL.</param>
+    /// <returns>The absolute URL or the relative path of the home page.</returns>
+    Task<string> GetHomeUrl(string language, bool absoluteURL = false);
+
+    /// <summary>
     /// Gets the URL of the expected sign in page in the provided language.
     /// </summary>
     /// <param name="language">The required language to retrieve.</param>
     /// <param name="absoluteURL">Whether to return an absolute URL.</param>
-    /// <returns>The relative path of the sign in page.</returns>
+    /// <returns>The absolute URL or the relative path of the sign in page.</returns>
     Task<string> GetSignInUrl(string language, bool absoluteURL = false);
 
     /// <summary>
@@ -115,7 +123,7 @@ public interface IMembershipService
     /// </summary>
     /// <param name="language">The required language to retrieve.</param>
     /// <param name="absoluteURL">Whether to return an absolute URL.</param>
-    /// <returns>The relative path of the sign in page.</returns>
+    /// <returns>The absolute URL or the relative path of the registration page.</returns>
     Task<string> GetRegisterUrl(string language, bool absoluteURL = false);
 
     /// <summary>

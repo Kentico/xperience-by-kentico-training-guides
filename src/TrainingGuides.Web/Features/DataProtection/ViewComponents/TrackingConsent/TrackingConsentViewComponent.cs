@@ -2,6 +2,7 @@
 using CMS.DataEngine;
 using CMS.DataProtection;
 using CMS.Helpers;
+using Kentico.Content.Web.Mvc;
 using Kentico.Content.Web.Mvc.Routing;
 using Kentico.Web.Mvc;
 using Microsoft.AspNetCore.Html;
@@ -16,6 +17,8 @@ namespace TrainingGuides.Web.Features.DataProtection.ViewComponents.TrackingCons
 
 public class TrackingConsentViewComponent : ViewComponent
 {
+    private const string COOKIE_POLICY_PAGE_PATH = "/Cookie_policy";
+
     private readonly IConsentAgreementService consentAgreementService;
     private readonly IInfoProvider<ConsentInfo> consentInfoProvider;
     private readonly IStringEncryptionService stringEncryptionService;
@@ -24,6 +27,7 @@ public class TrackingConsentViewComponent : ViewComponent
     private readonly ICookieConsentService cookieConsentService;
     private readonly IStringLocalizer<SharedResources> stringLocalizer;
     private readonly IHttpRequestService httpRequestService;
+    private readonly IContentRetriever contentRetriever;
 
     public TrackingConsentViewComponent(
         IConsentAgreementService consentAgreementService,
@@ -33,7 +37,8 @@ public class TrackingConsentViewComponent : ViewComponent
         IPreferredLanguageRetriever preferredLanguageRetriever,
         ICookieConsentService cookieConsentService,
         IStringLocalizer<SharedResources> stringLocalizer,
-        IHttpRequestService httpRequestService)
+        IHttpRequestService httpRequestService,
+        IContentRetriever contentRetriever)
     {
         this.consentAgreementService = consentAgreementService;
         this.consentInfoProvider = consentInfoProvider;
@@ -43,6 +48,7 @@ public class TrackingConsentViewComponent : ViewComponent
         this.cookieConsentService = cookieConsentService;
         this.stringLocalizer = stringLocalizer;
         this.httpRequestService = httpRequestService;
+        this.contentRetriever = contentRetriever;
     }
 
     /// <summary>
@@ -107,16 +113,13 @@ public class TrackingConsentViewComponent : ViewComponent
                 // Checks whether the current contact has given an agreement for a cookie level
                 IsAgreed = isAgreed,
 
-                RedirectUrl = "/cookie-policy",
+                RedirectUrl = await GetCookiePolicyUrl(),
 
                 ConfigureMessage = stringLocalizer["Configure cookies"],
 
                 ConsentMapping = stringEncryptionService.EncryptString(mapping),
 
-                BaseUrl = httpRequestService.GetBaseUrl(),
-
-                BaseUrlWithLanguage = httpRequestService.GetBaseUrlWithLanguage()
-
+                BaseUrl = httpRequestService.GetBaseUrl()
             };
 
             // Displays a view with tracking consent information and actions
@@ -124,6 +127,21 @@ public class TrackingConsentViewComponent : ViewComponent
         }
 
         return Content(string.Empty);
+    }
+
+    /// <summary>
+    /// Retrieves the URL of the cookie policy page in the language of the current visitor
+    /// </summary>
+    /// <returns>The relative path of the page, or an empty string if the page does not exist</returns>
+    private async Task<string> GetCookiePolicyUrl()
+    {
+        var cookiePolicyPages = await contentRetriever.RetrieveAllPages<IWebPageFieldsSource>(
+            new RetrieveAllPagesParameters
+            {
+                PathMatch = PathMatch.Single(COOKIE_POLICY_PAGE_PATH)
+            });
+
+        return cookiePolicyPages.FirstOrDefault()?.GetUrl().RelativePath ?? string.Empty;
     }
 
     /// <summary>

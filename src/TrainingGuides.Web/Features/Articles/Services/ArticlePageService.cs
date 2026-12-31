@@ -5,13 +5,11 @@ using Microsoft.Extensions.Localization;
 using TrainingGuides.Web.Features.Membership.Services;
 using TrainingGuides.Web.Features.Shared.Helpers;
 using TrainingGuides.Web.Features.Shared.Models;
-using TrainingGuides.Web.Features.Shared.Services;
 
 namespace TrainingGuides.Web.Features.Articles.Services;
 
 public class ArticlePageService(
     IStringLocalizer<SharedResources> stringLocalizer,
-    IHttpRequestService httpRequestService,
     IMembershipService membershipService,
     IPreferredLanguageRetriever preferredLanguageRetriever) : IArticlePageService
 {
@@ -86,18 +84,18 @@ public class ArticlePageService(
         if (!isAuthenticated)
         {
             string language = preferredLanguageRetriever.Get();
-            string signInUrl = await membershipService.GetSignInUrl(language);
+            string signInUrl = await membershipService.GetSignInUrl(language, true);
             string relativePath = originalViewModel.Url.TrimStart('~');
 
-            string baseUrl = httpRequestService.GetBaseUrl();
+            // Links to the article itself when the sign-in page has no URL
+            string signInLink = string.IsNullOrEmpty(signInUrl)
+                ? relativePath
+                : new UriBuilder(signInUrl)
+                {
+                    Query = QueryString.Create(ApplicationConstants.RETURN_URL_PARAMETER, relativePath).ToString()
+                }.ToString();
 
-            var signInUri = new UriBuilder(baseUrl)
-            {
-                Path = signInUrl.TrimStart('~'),
-                Query = QueryString.Create(ApplicationConstants.RETURN_URL_PARAMETER, relativePath).ToString()
-            };
-
-            string messageWithLinkString = $"<a href=\"{signInUri}\">{stringLocalizer["Sign in"]}</a> {stringLocalizer["to view this content."]}";
+            string messageWithLinkString = $"<a href=\"{signInLink}\">{stringLocalizer["Sign in"]}</a> {stringLocalizer["to view this content."]}";
 
             var message = new HtmlString(stringLocalizer["Sign in to view this content."]);
             var messageWithLink = new HtmlString(messageWithLinkString);
@@ -109,7 +107,7 @@ public class ArticlePageService(
                 TextHtml = messageWithLink,
                 CreatedOn = articlePage.ArticlePagePublishDate,
                 TeaserImage = originalViewModel.TeaserImage,
-                Url = signInUri.ToString(),
+                Url = signInLink,
                 Restricted = true,
                 RequiresSignIn = true
             };

@@ -39,7 +39,7 @@ public class SeoSettingsEditPage : InfoEditPage<SeoSettingsInfo>
                 .WhereEquals(nameof(SeoSettingsInfo.SeoSettingsWebChannelSettingID), WebChannelSettingsId)
                 .FirstOrDefault()?
                 .SeoSettingsID ?? 0;
-        // The UI will try to set the ObjectID to value of the parent WebChannelSettingsId, so we have to ignore that.
+        // The UI will try to set the ObjectId to the value of the parent WebChannelSettingsId, so we have to ignore that.
         set { }
     }
 

@@ -21,7 +21,10 @@ public class LanguageDropdownViewComponent : ViewComponent
         this.httpRequestService = httpRequestService;
     }
 
-    public async Task<LanguageDropdownViewModel> GetLanguageMenu()
+    /// <summary>
+    /// Creates the language menu for the current page, or returns null when no page from the content tree serves the current request.
+    /// </summary>
+    public async Task<LanguageDropdownViewModel?> GetLanguageMenu()
     {
         var allLanguages = contentLanguageInfoProvider.Get().ToList();
 
@@ -29,14 +32,19 @@ public class LanguageDropdownViewComponent : ViewComponent
 
         foreach (var language in allLanguages)
         {
-            string languageCode = language.ContentLanguageName;
+            string languageName = language.ContentLanguageName;
             string languageDisplayName = language.ContentLanguageDisplayName;
-            string url = await httpRequestService.GetCurrentPageUrlForLanguage(languageCode);
+            string? url = await httpRequestService.GetCurrentPageUrlForLanguage(languageName);
+
+            if (url is null)
+            {
+                return null;
+            }
 
             languagesDictionary.Add(
-                languageCode,
+                languageName,
                 new LanguageViewModel() { DisplayName = languageDisplayName, CurrentPageUrl = url });
-        };
+        }
 
         return new LanguageDropdownViewModel()
         {
@@ -48,6 +56,13 @@ public class LanguageDropdownViewComponent : ViewComponent
     public async Task<IViewComponentResult> InvokeAsync()
     {
         var model = await GetLanguageMenu();
+
+        // Renders nothing on pages served by custom controller actions
+        if (model is null)
+        {
+            return Content(string.Empty);
+        }
+
         return View("~/Features/Languages/LanguageDropdown.cshtml", model);
     }
 }

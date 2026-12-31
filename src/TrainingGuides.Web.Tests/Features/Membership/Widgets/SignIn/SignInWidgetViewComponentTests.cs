@@ -1,7 +1,11 @@
-using Microsoft.AspNetCore.Http;
+using Kentico.Content.Web.Mvc.Routing;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Routing;
+using Microsoft.AspNetCore.Routing;
 using Moq;
 using TrainingGuides.Web.Features.Membership.Services;
 using TrainingGuides.Web.Features.Membership.Widgets.SignIn;
+using TrainingGuides.Web.Features.Shared.Helpers;
 using TrainingGuides.Web.Features.Shared.Services;
 using Xunit;
 
@@ -11,10 +15,11 @@ public class SignInWidgetViewComponentTests
 {
     private readonly SignInWidgetViewComponent viewComponent;
     private readonly Mock<IHttpRequestService> httpRequestServiceMock;
+    private readonly Mock<IPreferredLanguageRetriever> preferredLanguageRetrieverMock;
     private readonly Mock<IMembershipService> membershipServiceMock;
+    private readonly Mock<IUrlHelper> urlHelperMock;
 
-    private const string BASE_URL = "http://localhost:5000";
-    private const string ACTION_URL = "http://localhost:5000/authenticate";
+    private const string ACTION_URL = $"/en{ApplicationConstants.AUTHENTICATE_ACTION_PATH}";
     private const string SIGN_IN = "Sign In";
     private const string SUBMIT = "Submit";
     private const string USERNAME = "Username";
@@ -26,13 +31,24 @@ public class SignInWidgetViewComponentTests
     public SignInWidgetViewComponentTests()
     {
         httpRequestServiceMock = new Mock<IHttpRequestService>();
-        httpRequestServiceMock.Setup(x => x.GetBaseUrl()).Returns(BASE_URL);
-        httpRequestServiceMock.Setup(x => x.GetAbsoluteUrlForPath(It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<QueryString?>())).Returns(ACTION_URL);
+        httpRequestServiceMock.Setup(x => x.GetQueryStringValue(It.IsAny<string>())).Returns(string.Empty);
+
+        preferredLanguageRetrieverMock = new Mock<IPreferredLanguageRetriever>();
+        preferredLanguageRetrieverMock.Setup(x => x.Get()).Returns("en");
 
         membershipServiceMock = new Mock<IMembershipService>();
         membershipServiceMock.Setup(x => x.IsMemberAuthenticated()).ReturnsAsync(true);
 
-        viewComponent = new SignInWidgetViewComponent(httpRequestServiceMock.Object, membershipServiceMock.Object);
+        urlHelperMock = new Mock<IUrlHelper>();
+        urlHelperMock.Setup(x => x.Action(It.IsAny<UrlActionContext>())).Returns(BuildActionUrl);
+
+        viewComponent = new SignInWidgetViewComponent(
+            httpRequestServiceMock.Object,
+            preferredLanguageRetrieverMock.Object,
+            membershipServiceMock.Object)
+        {
+            Url = urlHelperMock.Object
+        };
 
         referenceProperties = new SignInWidgetProperties()
         {
@@ -44,9 +60,37 @@ public class SignInWidgetViewComponentTests
         };
     }
 
-    [Fact]
-    public async Task BuildWidgetViewModel_SetsActionUrl_FromHttpRequestService()
+    private static string BuildActionUrl(UrlActionContext context)
     {
+        var values = new RouteValueDictionary(context.Values);
+        string url = $"/{values[ApplicationConstants.LANGUAGE_KEY]}/{context.Controller}/{context.Action}";
+
+        return values.TryGetValue(ApplicationConstants.RETURN_URL_PARAMETER, out object? returnUrl)
+            ? $"{url}?{ApplicationConstants.RETURN_URL_PARAMETER}={returnUrl}"
+            : url;
+    }
+
+    [Fact]
+    public async Task BuildWidgetViewModel_SetsActionUrl_ToAuthenticateAction_InPreferredLanguage()
+    {
+        var viewModel = await viewComponent.BuildWidgetViewModel(referenceProperties);
+        Assert.Equal(ACTION_URL, viewModel.ActionUrl);
+    }
+
+    [Fact]
+    public async Task BuildWidgetViewModel_WhenQueryStringHasRelativeReturnUrl_AddsReturnUrl_ToActionUrl()
+    {
+        httpRequestServiceMock.Setup(x => x.GetQueryStringValue(ApplicationConstants.RETURN_URL_PARAMETER)).Returns("/en/articles");
+
+        var viewModel = await viewComponent.BuildWidgetViewModel(referenceProperties);
+        Assert.Equal($"{ACTION_URL}?{ApplicationConstants.RETURN_URL_PARAMETER}=/en/articles", viewModel.ActionUrl);
+    }
+
+    [Fact]
+    public async Task BuildWidgetViewModel_WhenQueryStringHasAbsoluteReturnUrl_DoesNOTAddReturnUrl_ToActionUrl()
+    {
+        httpRequestServiceMock.Setup(x => x.GetQueryStringValue(ApplicationConstants.RETURN_URL_PARAMETER)).Returns("https://example.com/articles");
+
         var viewModel = await viewComponent.BuildWidgetViewModel(referenceProperties);
         Assert.Equal(ACTION_URL, viewModel.ActionUrl);
     }

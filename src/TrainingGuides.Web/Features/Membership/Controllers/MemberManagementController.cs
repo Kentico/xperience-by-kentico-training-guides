@@ -1,4 +1,3 @@
-using System.Web;
 using CMS.EmailEngine;
 using Kentico.Content.Web.Mvc.Routing;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +7,6 @@ using TrainingGuides.Web.Features.Membership.Profile;
 using TrainingGuides.Web.Features.Membership.Services;
 using TrainingGuides.Web.Features.Membership.Widgets.ResetPassword;
 using TrainingGuides.Web.Features.Shared.Helpers;
-using TrainingGuides.Web.Features.Shared.Services;
 
 namespace TrainingGuides.Web.Features.Membership.Controllers;
 
@@ -17,10 +15,10 @@ public class MemberManagementController : Controller
     private readonly IMembershipService membershipService;
     private readonly IEmailService emailService;
     private readonly IStringLocalizer<SharedResources> stringLocalizer;
-    private readonly IHttpRequestService httpRequestService;
     private readonly IPreferredLanguageRetriever preferredLanguageRetriever;
     private readonly SystemEmailOptions systemEmailOptions;
 
+    private const string RESET_PASSWORD_SUBMIT_ROUTE = "ResetPasswordSubmit";
     private const string INVALID_PASSWORD_RESET_REQUEST = "Your password reset request is expired or invalid.";
     private const string UPDATE_PROFILE_FORM_VIEW_PATH = "~/Features/Membership/Profile/ViewComponents/UpdateProfileForm.cshtml";
     private const string RESET_PASSWORD_FORM_VIEW_PATH = "~/Features/Membership/Widgets/ResetPassword/ResetPasswordForm.cshtml";
@@ -30,14 +28,12 @@ public class MemberManagementController : Controller
     public MemberManagementController(IMembershipService membershipService,
         IEmailService emailService,
         IStringLocalizer<SharedResources> stringLocalizer,
-        IHttpRequestService httpRequestService,
         IPreferredLanguageRetriever preferredLanguageRetriever,
         IOptions<SystemEmailOptions> systemEmailOptions)
     {
         this.membershipService = membershipService;
         this.emailService = emailService;
         this.stringLocalizer = stringLocalizer;
-        this.httpRequestService = httpRequestService;
         this.preferredLanguageRetriever = preferredLanguageRetriever;
         this.systemEmailOptions = systemEmailOptions.Value;
     }
@@ -102,13 +98,17 @@ public class MemberManagementController : Controller
         {
             string token = await membershipService.GeneratePasswordResetToken(guidesMember);
 
-            string encodedToken = HttpUtility.UrlEncode(token);
-
-            string encodedEmail = HttpUtility.UrlEncode(guidesMember.Email) ?? string.Empty;
-
-            string resetUrl = httpRequestService.GetAbsoluteUrlForPath(
-                httpRequestService.CombineUrlPaths(ApplicationConstants.PASSWORD_RESET_ACTION_PATH, encodedEmail, encodedToken),
-                true);
+            // Link generation encodes the route values, so the email and the token must not be encoded before
+            string? resetUrl = Url.Action(
+                nameof(ResetPassword),
+                "MemberManagement",
+                new RouteValueDictionary
+                {
+                    [ApplicationConstants.LANGUAGE_KEY] = preferredLanguageRetriever.Get(),
+                    ["email"] = guidesMember.Email,
+                    ["token"] = token
+                },
+                Request.Scheme);
 
             await emailService
                 .SendEmail(new EmailMessage()
@@ -173,7 +173,7 @@ public class MemberManagementController : Controller
         var model = new ResetPasswordViewModel
         {
             Title = stringLocalizer["Reset password"],
-            ActionUrl = httpRequestService.GetAbsoluteUrlForPath(ApplicationConstants.PASSWORD_RESET_ACTION_PATH, true),
+            ActionUrl = GetResetPasswordActionUrl(),
             Email = guidesMember?.Email ?? string.Empty,
             Token = decodedToken,
             DisplayForm = memberExists && validToken,
@@ -189,7 +189,7 @@ public class MemberManagementController : Controller
     /// </summary>
     /// <param name="model">The view model with information about whose password to reset and how</param>
     /// <returns>Model with errors or success message</returns>
-    [HttpPost($"{{{ApplicationConstants.LANGUAGE_KEY}}}{ApplicationConstants.PASSWORD_RESET_ACTION_PATH}")]
+    [HttpPost($"{{{ApplicationConstants.LANGUAGE_KEY}}}{ApplicationConstants.PASSWORD_RESET_ACTION_PATH}", Name = RESET_PASSWORD_SUBMIT_ROUTE)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
     {
@@ -229,6 +229,16 @@ public class MemberManagementController : Controller
         return PartialView(RESET_PASSWORD_FORM_VIEW_PATH, model);
     }
 
+    // Uses the route name, because both ResetPassword actions share the same action name
+    private string GetResetPasswordActionUrl() =>
+        Url.RouteUrl(
+            RESET_PASSWORD_SUBMIT_ROUTE,
+            new RouteValueDictionary
+            {
+                [ApplicationConstants.LANGUAGE_KEY] = preferredLanguageRetriever.Get()
+            })
+        ?? string.Empty;
+
     private async Task<ResetPasswordSuccessViewModel> GetResetPasswordSuccessViewModel()
     {
         string language = preferredLanguageRetriever.Get();
@@ -236,7 +246,7 @@ public class MemberManagementController : Controller
         return new ResetPasswordSuccessViewModel
         {
             SignInUrl = await membershipService.GetSignInUrl(language, true),
-            BaseUrl = httpRequestService.GetBaseUrlWithLanguage(true),
+            BaseUrl = await membershipService.GetHomeUrl(language, true),
             SuccessText = stringLocalizer["Success!"],
             SignInLinkText = stringLocalizer["Sign in"],
             HomeLinkText = stringLocalizer["Return to the home page"]

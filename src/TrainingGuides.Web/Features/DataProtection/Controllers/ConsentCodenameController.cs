@@ -3,16 +3,11 @@ using TrainingGuides.Web.Features.DataProtection.Services;
 
 namespace TrainingGuides.Web.Features.DataProtection.Controllers;
 
-public class ConsentCodenameController : Controller
+public class ConsentCodenameController(
+    ICookieConsentService cookieConsentService)
+    : Controller
 {
-    private readonly ICookieConsentService cookieConsentService;
-
-    public ConsentCodenameController(ICookieConsentService cookieConsentService)
-    {
-        this.cookieConsentService = cookieConsentService;
-    }
-
-    //Provides the name of the consent mapped to the Marketing cookie level for cross-site tracking.
+    // Provides the name of the consent mapped to the Marketing cookie level
     [HttpGet("consent/marketing")]
     public async Task<IActionResult> MarketingConsent()
     {

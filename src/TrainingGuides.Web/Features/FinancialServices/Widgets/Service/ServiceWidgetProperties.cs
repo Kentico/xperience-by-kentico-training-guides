@@ -139,7 +139,7 @@ public enum ContentAlignmentOption
 public static class ServiceWidgetModel
 {
     public const string CURRENT_PAGE = "currentServicePage";
-    public const string CURRENT_PAGE_DESCRIPTION = "Use the current service page. (If this widget is placed on existing Service page, automatically displays the correspongind Service data.)";
+    public const string CURRENT_PAGE_DESCRIPTION = "Use the current service page. (If this widget is placed on existing Service page, automatically displays the corresponding Service data.)";
 
     public const string SELECT_PAGE = "servicePage";
     public const string SELECT_PAGE_DESCRIPTION = "Select a service page.";

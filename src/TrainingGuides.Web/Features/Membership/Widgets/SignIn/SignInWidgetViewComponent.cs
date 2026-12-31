@@ -1,5 +1,7 @@
+using Kentico.Content.Web.Mvc.Routing;
 using Kentico.PageBuilder.Web.Mvc;
 using Microsoft.AspNetCore.Mvc;
+using TrainingGuides.Web.Features.Membership.Controllers;
 using TrainingGuides.Web.Features.Membership.Services;
 using TrainingGuides.Web.Features.Membership.Widgets.SignIn;
 using TrainingGuides.Web.Features.Shared.Helpers;
@@ -21,15 +23,18 @@ namespace TrainingGuides.Web.Features.Membership.Widgets.SignIn;
 public class SignInWidgetViewComponent : ViewComponent
 {
     private readonly IHttpRequestService httpRequestService;
+    private readonly IPreferredLanguageRetriever preferredLanguageRetriever;
     private readonly IMembershipService membershipService;
 
     public const string IDENTIFIER = "TrainingGuides.SignInWidget";
 
     public SignInWidgetViewComponent(
         IHttpRequestService httpRequestService,
+        IPreferredLanguageRetriever preferredLanguageRetriever,
         IMembershipService membershipService)
     {
         this.httpRequestService = httpRequestService;
+        this.preferredLanguageRetriever = preferredLanguageRetriever;
         this.membershipService = membershipService;
     }
 
@@ -50,11 +55,21 @@ public class SignInWidgetViewComponent : ViewComponent
 
     private string GetActionUrl()
     {
+        // The language route value fills the language segment of the action's route
+        var routeValues = new RouteValueDictionary
+        {
+            [ApplicationConstants.LANGUAGE_KEY] = preferredLanguageRetriever.Get()
+        };
+
         string? returnUrl = GetReturnUrlFromQueryString();
+        if (!string.IsNullOrWhiteSpace(returnUrl))
+        {
+            // Route values outside the route template become query string parameters
+            routeValues[ApplicationConstants.RETURN_URL_PARAMETER] = returnUrl;
+        }
 
-        QueryString? queryString = string.IsNullOrWhiteSpace(returnUrl) ? null : QueryString.Create(ApplicationConstants.RETURN_URL_PARAMETER, returnUrl);
-
-        return httpRequestService.GetAbsoluteUrlForPath(ApplicationConstants.AUTHENTICATE_ACTION_PATH, true, queryString);
+        return Url.Action(nameof(AuthenticationController.Authenticate), "Authentication", routeValues)
+            ?? string.Empty;
     }
 
     private string? GetReturnUrlFromQueryString()

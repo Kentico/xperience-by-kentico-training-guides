@@ -5,6 +5,8 @@ using CMS.DataEngine;
 using CMS.DataEngine.Query;
 using CMS.EmailMarketing;
 using CMS.Helpers;
+using CMS.MacroEngine;
+using CMS.Membership;
 using TrainingGuides.Web.Features.Shared.Logging;
 
 namespace TrainingGuides.Web.Features.ContactImport;
@@ -117,6 +119,12 @@ public class ContactishContactImportService(IInfoProvider<ContactInfo> contactIn
     {
         ContactGroupInfo contactGroup;
 
+        // The system does not sign macros that are saved through the API, so the signature has to be added here
+        string signedCondition = MacroSecurityProcessor.AddSecurityParameters(
+            ContactishValues.ContactGroupDynamicCondition,
+            MacroIdentityOption.FromUserInfo(UserInfoProvider.AdministratorUser),
+            signatures: null);
+
         var existingGroup = await GetContactGroup(ContactishValues.ContactGroupName);
 
         if (existingGroup is null)
@@ -126,7 +134,7 @@ public class ContactishContactImportService(IInfoProvider<ContactInfo> contactIn
                 ContactGroupName = ContactishValues.ContactGroupName,
                 ContactGroupDisplayName = ContactishValues.ContactGroupDisplayName,
                 ContactGroupDescription = ContactishValues.ContactGroupDescription,
-                ContactGroupDynamicCondition = ContactishValues.ContactGroupDynamicCondition,
+                ContactGroupDynamicCondition = signedCondition,
                 ContactGroupEnabled = true,
                 ContactGroupIsRecipientList = false
             };
@@ -137,7 +145,7 @@ public class ContactishContactImportService(IInfoProvider<ContactInfo> contactIn
         {
             existingGroup.ContactGroupName = ContactishValues.ContactGroupName;
             existingGroup.ContactGroupDescription = ContactishValues.ContactGroupDescription;
-            existingGroup.ContactGroupDynamicCondition = ContactishValues.ContactGroupDynamicCondition;
+            existingGroup.ContactGroupDynamicCondition = signedCondition;
             existingGroup.ContactGroupEnabled = true;
             existingGroup.ContactGroupIsRecipientList = false;
 

@@ -1,4 +1,3 @@
-using System.Web;
 using CMS.Core;
 using CMS.EmailEngine;
 using Kentico.Content.Web.Mvc;
@@ -13,7 +12,6 @@ using TrainingGuides.Web.Features.Membership.Services;
 using TrainingGuides.Web.Features.Membership.Widgets.Registration;
 using TrainingGuides.Web.Features.Shared.Helpers;
 using TrainingGuides.Web.Features.Shared.Logging;
-using TrainingGuides.Web.Features.Shared.Services;
 
 namespace TrainingGuides.Web.Features.Membership.Controllers;
 
@@ -23,7 +21,6 @@ public class RegistrationController(
     IStringLocalizer<SharedResources> stringLocalizer,
     IEmailService emailService,
     IOptions<SystemEmailOptions> systemEmailOptionsOptions,
-    IHttpRequestService httpRequestService,
     IPreferredLanguageRetriever preferredLanguageRetriever) : Controller
 {
     private readonly SystemEmailOptions systemEmailOptions = systemEmailOptionsOptions.Value;
@@ -98,7 +95,7 @@ public class RegistrationController(
         ActionButtonText = stringLocalizer["Register"],
         SignInOrRegisterPageUrl = await membershipService.GetRegisterUrl(preferredLanguageRetriever.Get(), true),
         HomePageButtonText = stringLocalizer["Return to the home page"],
-        HomePageUrl = httpRequestService.GetBaseUrlWithLanguage(true)
+        HomePageUrl = await membershipService.GetHomeUrl(preferredLanguageRetriever.Get(), true)
     };
 
     [HttpGet($"{{{ApplicationConstants.LANGUAGE_KEY}}}{ApplicationConstants.CONFIRM_REGISTRATION_ACTION_PATH}/{{memberEmail}}/{{confirmToken}}")]
@@ -129,7 +126,7 @@ public class RegistrationController(
                     ActionButtonText = stringLocalizer["Sign in"],
                     SignInOrRegisterPageUrl = await membershipService.GetSignInUrl(preferredLanguageRetriever.Get(), true),
                     HomePageButtonText = stringLocalizer["Return to the home page"],
-                    HomePageUrl = httpRequestService.GetBaseUrlWithLanguage(true)
+                    HomePageUrl = await membershipService.GetHomeUrl(preferredLanguageRetriever.Get(), true)
                 });
             }
 
@@ -152,7 +149,7 @@ public class RegistrationController(
                     ActionButtonText = stringLocalizer["Sign in"],
                     SignInOrRegisterPageUrl = await membershipService.GetSignInUrl(preferredLanguageRetriever.Get(), true),
                     HomePageButtonText = stringLocalizer["Return to the home page"],
-                    HomePageUrl = httpRequestService.GetBaseUrlWithLanguage(true)
+                    HomePageUrl = await membershipService.GetHomeUrl(preferredLanguageRetriever.Get(), true)
                 });
             }
 
@@ -180,15 +177,18 @@ public class RegistrationController(
         }
 
         string confirmToken = await membershipService.GenerateEmailConfirmationToken(member);
-        string memberEmail = member.Email;
 
-        string encodedMemberEmail = HttpUtility.UrlEncode(memberEmail) ?? string.Empty;
-        string encodedConfirmToken = HttpUtility.UrlEncode(confirmToken);
-
-
-        string confirmationURL = httpRequestService.GetAbsoluteUrlForPath(
-                httpRequestService.CombineUrlPaths(ApplicationConstants.CONFIRM_REGISTRATION_ACTION_PATH, encodedMemberEmail, encodedConfirmToken),
-                true);
+        // Link generation encodes the route values, so the email and the token must not be encoded before
+        string? confirmationURL = Url.Action(
+            nameof(Confirm),
+            "Registration",
+            new RouteValueDictionary
+            {
+                [ApplicationConstants.LANGUAGE_KEY] = preferredLanguageRetriever.Get(),
+                ["memberEmail"] = member.Email,
+                ["confirmToken"] = confirmToken
+            },
+            Request.Scheme);
 
         if (string.IsNullOrWhiteSpace(confirmationURL))
         {

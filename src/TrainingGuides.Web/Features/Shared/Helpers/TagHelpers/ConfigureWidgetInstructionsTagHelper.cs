@@ -18,8 +18,8 @@ public class ConfigureWidgetInstructionsTagHelper : TagHelper
 
     private const string P_TAG = "p";
     private const string INSTRUCTIONS_EDIT_MODE = "This widget needs some setup. Click the <strong>Configure widget</strong> gear icon in the top right to configure content and design for this widget.";
-    private const string INSTRUCTIONS_READONLY_MODE = "This widget needs some setup. Click <strong>Edit page</strong> and then the <strong>Configure widget</strong> gear icon in the top right to configure content and design for this widget.";
-    private const string INSTRUCTIONS_PREVIEW_MODE = "This widget needs some setup. Switch to the <strong>Page Builder</strong> and <strong>Edit page</strong>.<br/>Then click the <strong>Configure widget</strong> gear icon in the top right to configure content and design for this widget.";
+    private const string INSTRUCTIONS_READONLY_MODE = "This widget needs some setup. Click <strong>Create new version</strong> and then the <strong>Configure widget</strong> gear icon in the top right to configure content and design for this widget.";
+    private const string INSTRUCTIONS_PREVIEW_MODE = "This widget needs some setup. Switch to the <strong>Page Builder</strong> and click <strong>Create new version</strong>.<br/>Then click the <strong>Configure widget</strong> gear icon in the top right to configure content and design for this widget.";
 
     public ConfigureWidgetInstructionsTagHelper(IHttpContextAccessor accessor)
     {

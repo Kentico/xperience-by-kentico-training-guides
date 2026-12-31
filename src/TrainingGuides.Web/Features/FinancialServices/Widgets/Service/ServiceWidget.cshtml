@@ -8,13 +8,7 @@
 @using TrainingGuides.Web.Features.Shared.OptionProviders.ColorScheme
 @using TrainingGuides.Web.Features.Shared.Services
 
-@inject IHttpRequestService httpRequestService
-
 @model ServiceWidgetViewModel
-
-@{
-    var baseUrl = httpRequestService.GetBaseUrl();
-}
 
 @if (Model is null || Model.IsMisconfigured)
 {

@@ -1,9 +1,10 @@
+using Kentico.Content.Web.Mvc.Routing;
 using Kentico.PageBuilder.Web.Mvc;
 using Microsoft.AspNetCore.Mvc;
+using TrainingGuides.Web.Features.Membership.Controllers;
 using TrainingGuides.Web.Features.Membership.Services;
 using TrainingGuides.Web.Features.Membership.Widgets.Registration;
 using TrainingGuides.Web.Features.Shared.Helpers;
-using TrainingGuides.Web.Features.Shared.Services;
 
 // NOTE: For an example of localizing widget name and description,
 // see CallToActionWidgetViewComponent in Features/LandingPages/Widgets/CallToAction/
@@ -20,14 +21,14 @@ namespace TrainingGuides.Web.Features.Membership.Widgets.Registration;
 
 public class RegistrationWidgetViewComponent : ViewComponent
 {
-    private readonly IHttpRequestService httpRequestService;
+    private readonly IPreferredLanguageRetriever preferredLanguageRetriever;
     private readonly IMembershipService membershipService;
     public const string IDENTIFIER = "TrainingGuides.RegistrationWidget";
 
-    public RegistrationWidgetViewComponent(IHttpRequestService httpRequestService,
+    public RegistrationWidgetViewComponent(IPreferredLanguageRetriever preferredLanguageRetriever,
         IMembershipService membershipService)
     {
-        this.httpRequestService = httpRequestService;
+        this.preferredLanguageRetriever = preferredLanguageRetriever;
         this.membershipService = membershipService;
     }
 
@@ -57,6 +58,15 @@ public class RegistrationWidgetViewComponent : ViewComponent
         return View("~/Features/Membership/Widgets/Registration/RegistrationWidget.cshtml", registerModel);
     }
 
-    private string GetActionUrl() => httpRequestService.GetAbsoluteUrlForPath(ApplicationConstants.REGISTER_ACTION_PATH, true);
+    // The language route value fills the language segment of the action's route
+    private string GetActionUrl() =>
+        Url.Action(
+            nameof(RegistrationController.Register),
+            "Registration",
+            new RouteValueDictionary
+            {
+                [ApplicationConstants.LANGUAGE_KEY] = preferredLanguageRetriever.Get()
+            })
+        ?? string.Empty;
 
 }
