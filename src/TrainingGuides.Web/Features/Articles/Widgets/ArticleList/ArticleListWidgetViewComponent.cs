@@ -64,7 +64,7 @@ public class ArticleListWidgetViewComponent(
         {
             return await contentItemRetrieverService.RetrieveWebPageChildrenByPath<ArticlePage>(
                 selectedPagePath,
-                3,
+                2,
                 includeSecuredItems);
         }
         else
@@ -84,7 +84,7 @@ public class ArticleListWidgetViewComponent(
                 nameof(ArticlePage.ArticlePageArticleContent),
                 taggedArticleIds,
                 includeSecuredItems,
-                3);
+                2);
         }
     }
 

@@ -92,7 +92,7 @@ public class HeroBannerWidgetViewComponent : ViewComponent
 
                 var hero = heroGuid.HasValue
                     ? await contentItemRetrieverService
-                        .RetrieveContentItemByGuid<Hero>((Guid)heroGuid, 3)
+                        .RetrieveContentItemByGuid<Hero>((Guid)heroGuid, 2)
                     : null;
 
                 banner = GetModel(hero, properties);

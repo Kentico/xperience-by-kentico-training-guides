@@ -98,7 +98,7 @@ public class ServiceWidgetViewComponent(IContentItemRetrieverService contentItem
             servicePage = guid.HasValue && guid != Guid.Empty
                 ? await contentItemRetrieverService.RetrieveWebPageByContentItemGuid<ServicePage>(
                     (Guid)guid,
-                    4)
+                    3)
                 : null;
         }
 

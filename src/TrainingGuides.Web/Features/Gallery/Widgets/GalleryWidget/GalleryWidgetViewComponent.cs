@@ -52,7 +52,8 @@ public class GalleryWidgetViewComponent : ViewComponent
         await contentItemRetrieverService.RetrieveReusableContentItemsFromSmartFolder<GalleryImage>(
             smartFolderGuid,
             orderBy,
-            topN);
+            topN,
+            depth: 1);
 
     private AssetViewModel GetGalleryImageViewModel(GalleryImage galleryImage) =>
         AssetViewModel.GetViewModel(galleryImage.GalleryImageAsset.FirstOrDefault());

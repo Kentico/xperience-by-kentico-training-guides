@@ -50,13 +50,14 @@ public class ArticleConverter
     // We'll use this to get the old articles for migration, then later to retrieve new articles
     private async Task<IEnumerable<T>> RetrieveArticles<T>(
         Func<ContentTypeQueryParameters, ContentTypeQueryParameters> queryFilter,
-        string contentTypeName)
+        string contentTypeName,
+        int depth)
     {
         var builder = new ContentItemQueryBuilder()
             .ForContentType(
                 contentTypeName,
                 config => queryFilter(config)
-                    .WithLinkedItems(3)
+                    .WithLinkedItems(depth)
             );
 
         var queryExecutorOptions = new ContentQueryExecutionOptions
@@ -83,8 +84,6 @@ public class ArticleConverter
                     // Using the context is not necessary, especially if you want to change which web channel you are working with,
                     // or run this code from somewhere context is not available.
                     .ForWebsite(websiteChannelContext.WebsiteChannelName)
-                    // Retrieve items linked by article pages, and items linked by those items, in case we decide to work with that data.
-                    .WithLinkedItems(2)
             );
 
         var queryExecutorOptions = new ContentQueryExecutionOptions
@@ -379,9 +378,9 @@ public class ArticleConverter
             query => query
                 .Where(where => where.WhereIn(nameof(GeneralArticle.SystemFields.ContentItemID), conversionAttempts
                     .Where(attempt => attempt.NewArticleContentItemId is not null and > 0)
-                    .Select(attempt => attempt.NewArticleContentItemId!.Value)))
-                .WithLinkedItems(3),
-            GeneralArticle.CONTENT_TYPE_NAME);
+                    .Select(attempt => attempt.NewArticleContentItemId!.Value))),
+            GeneralArticle.CONTENT_TYPE_NAME,
+            depth: 1);
 
         // We want to skip this logic for schema articles that aren't related to old articles
         var applicableSchemaArticles = schemaArticles
@@ -536,7 +535,8 @@ public class ArticleConverter
             query => query
                 .Where(where => where.WhereEquals(nameof(Article.SystemFields.ContentItemName), newArticleCodeName))
                 .TopN(1),
-            GeneralArticle.CONTENT_TYPE_NAME)).FirstOrDefault();
+            GeneralArticle.CONTENT_TYPE_NAME,
+            depth: 0)).FirstOrDefault();
 
         // Return the GUID of the new article, or null if not found
         return newArticle?.SystemFields.ContentItemGUID;
@@ -554,7 +554,8 @@ public class ArticleConverter
             query => query
                 .Where(where => where.WhereEquals(nameof(Article.SystemFields.ContentItemID), articleItemId))
                 .TopN(1),
-            GeneralArticle.CONTENT_TYPE_NAME);
+            GeneralArticle.CONTENT_TYPE_NAME,
+            depth: 0);
 
         var article = articleQuery.FirstOrDefault();
 
@@ -722,7 +723,7 @@ public class ArticleConverter
     {
         // Implement batches using the Offset and OrderBy extensions if necessary to avoid timeouts or memory issues.
         // https://docs.kentico.com/documentation/developers-and-admins/api/content-item-api/reference-content-item-query#offset
-        var oldArticles = await RetrieveArticles<Article>(para => para, Article.CONTENT_TYPE_NAME);
+        var oldArticles = await RetrieveArticles<Article>(para => para, Article.CONTENT_TYPE_NAME, depth: 1);
 
         // Create new schema-based GeneralArticle items from old Article items
         var reusableAttempts = await ConvertReusableArticles(oldArticles);
