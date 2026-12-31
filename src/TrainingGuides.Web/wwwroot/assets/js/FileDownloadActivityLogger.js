@@ -9,10 +9,12 @@
 }
 
 function handleClick() {
+    const fileName = this.getAttribute("alt");
+
     kxt('customactivity', {
         type: 'filedownload',
         value: window.location.pathname,
-        title: 'File downloaded - ' + this.getAttribute("alt"),
+        title: fileName ? 'File downloaded - ' + fileName : 'File downloaded',
         onerror: t => console.log(t)
     });
 }
