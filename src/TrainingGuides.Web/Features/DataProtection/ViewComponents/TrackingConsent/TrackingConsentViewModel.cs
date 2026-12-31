@@ -12,5 +12,4 @@ public class TrackingConsentViewModel
     public string ConfigureMessage { get; set; } = string.Empty;
     public string ConsentMapping { get; set; } = string.Empty;
     public string BaseUrl { get; set; } = string.Empty;
-    public string BaseUrlWithLanguage { get; set; } = string.Empty;
 }

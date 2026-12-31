@@ -31,7 +31,7 @@ public static class ComponentIdentifiers
     {
         public const string SINGLE_COLUMN = SingleColumnSectionViewComponent.IDENTIFIER;
         public const string FORM_COLUMN = FormColumnSectionViewComponent.IDENTIFIER;
-        public const string FORM_COLUMN_CONSENT = FormColumnSectionViewComponent.IDENTIFIER;
+        public const string FORM_COLUMN_CONSENT = FormColumnSectionConsentViewComponent.IDENTIFIER;
         public const string GENERAL = GeneralSectionViewComponent.IDENTIFIER;
     }
 

@@ -1,6 +1,6 @@
 //Fetches the codename of the marketing consent
 function getConsentCodeName(){
-    return fetch("https://The-URL-of-your-Xperience-site.com/")
+    return fetch("https://The-URL-of-your-Xperience-site.com/consent/marketing")
         .then(response => response.json())
         .then(consentJson => JSON.stringify(consentJson).replace(/"+/g, ''));
 }

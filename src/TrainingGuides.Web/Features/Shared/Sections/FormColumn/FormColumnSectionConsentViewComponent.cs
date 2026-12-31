@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using TrainingGuides.Web.Features.DataProtection.Services;
 using TrainingGuides.Web.Features.Shared.Sections.FormColumn;
-using TrainingGuides.Web.Features.Shared.Services;
 
 [assembly: RegisterSection(
     identifier: FormColumnSectionConsentViewComponent.IDENTIFIER,
@@ -21,24 +20,26 @@ public class FormColumnSectionConsentViewComponent : ViewComponent
 {
     public const string IDENTIFIER = "TrainingGuides.FormColumnSectionConsent";
 
+    private const string COOKIE_POLICY_PAGE_PATH = "/Cookie_policy";
+
     private readonly ICookieConsentService cookieConsentService;
     private readonly IStringLocalizer<SharedResources> stringLocalizer;
-    private readonly IHttpRequestService httpRequestService;
+    private readonly IContentRetriever contentRetriever;
     private readonly IHttpContextAccessor httpContextAccessor;
 
 
     public FormColumnSectionConsentViewComponent(ICookieConsentService cookieConsentService,
         IStringLocalizer<SharedResources> stringLocalizer,
-        IHttpRequestService httpRequestService,
+        IContentRetriever contentRetriever,
         IHttpContextAccessor httpContextAccessor)
     {
         this.cookieConsentService = cookieConsentService;
         this.stringLocalizer = stringLocalizer;
-        this.httpRequestService = httpRequestService;
+        this.contentRetriever = contentRetriever;
         this.httpContextAccessor = httpContextAccessor;
     }
 
-    public IViewComponentResult Invoke(ComponentViewModel<FormColumnSectionProperties> sectionProperties)
+    public async Task<IViewComponentResult> InvokeAsync(ComponentViewModel<FormColumnSectionProperties> sectionProperties)
     {
         var httpContext = httpContextAccessor.HttpContext;
 
@@ -46,8 +47,12 @@ public class FormColumnSectionConsentViewComponent : ViewComponent
             || httpContext.Kentico().PageBuilder().GetMode() != PageBuilderMode.Off // Display if the page is in Page Builder mode.
             || httpContext.Kentico().Preview().Enabled; // Display if the page is in Preview mode.
 
-        var cookiePolicyUrlBuilder = new UriBuilder(httpRequestService.GetBaseUrlWithLanguage());
-        cookiePolicyUrlBuilder.Path = httpRequestService.CombineUrlPaths(cookiePolicyUrlBuilder.Path, "cookie-policy");
+        // Retrieves the cookie policy page in the language of the current visitor
+        var cookiePolicyPages = await contentRetriever.RetrieveAllPages<IWebPageFieldsSource>(
+            new RetrieveAllPagesParameters
+            {
+                PathMatch = PathMatch.Single(COOKIE_POLICY_PAGE_PATH)
+            });
 
         var model = new FormColumnSectionViewModel()
         {
@@ -55,7 +60,7 @@ public class FormColumnSectionConsentViewComponent : ViewComponent
             ShowContents = showContents,
             NoConsentMessage = stringLocalizer["The content of this section includes tracking functionality. To view it, please consent to Marketing cookies."],
             NoConsentLinkText = stringLocalizer["Configure cookies"],
-            NoConsentLinkUrl = cookiePolicyUrlBuilder.ToString()
+            NoConsentLinkUrl = cookiePolicyPages.FirstOrDefault()?.GetUrl().RelativePath ?? string.Empty
         };
 
         return View("~/Features/Shared/Sections/FormColumn/FormColumnSection.cshtml", model);
