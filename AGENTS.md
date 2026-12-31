@@ -82,7 +82,7 @@ After changing the model in the admin UI, also run `./scripts/CIStore.ps1` so th
 
 - `.mcp.json` (repository root) defines `xperience-management-mcp` for any MCP-capable client.
 - `.vscode/mcp.json` defines both the Docs MCP and the Management MCP for VS Code / GitHub Copilot.
-- The Docs MCP is **deliberately absent from the root `.mcp.json`**: the KentiCopilot plugins register it globally at CLI level, and adding it again per-workspace creates two instances and roughly doubles token usage when its tools run. If you are not using those plugins, add it yourself:
+- The Docs MCP is **deliberately absent from the root `.mcp.json`**: many developers register it globally, and adding it again per-workspace creates two instances and roughly doubles token usage when its tools run. The KentiCopilot plugins don't register it for you. If your client doesn't have it yet, add it yourself:
 
   ```json
   { "type": "http", "url": "https://docs.kentico.com/mcp" }
